@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Few-Shot Prompting for Classification | CCAR-F</title>
+<meta name="description" content="Use paired messages to distinguish cancellation requests from questions and quotations. Test your prompt on an unseen booking example.">
+<link rel="canonical" href="https://learningpathx.github.io/ccar-f-study-guide/notes/prompting-and-structured-output/teach-a-decision-with-examples/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Few-Shot Prompting for Classification | CCAR-F">
+<meta property="og:description" content="Use paired messages to distinguish cancellation requests from questions and quotations. Test your prompt on an unseen booking example.">
+<meta property="og:url" content="https://learningpathx.github.io/ccar-f-study-guide/notes/prompting-and-structured-output/teach-a-decision-with-examples/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Few-Shot Prompting for Classification | CCAR-F">
+<meta name="twitter:description" content="Use paired messages to distinguish cancellation requests from questions and quotations. Test your prompt on an unseen booking example.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Teach a decision with examples", "url": "https://learningpathx.github.io/ccar-f-study-guide/notes/prompting-and-structured-output/teach-a-decision-with-examples/", "description": "Use paired messages to distinguish cancellation requests from questions and quotations. Test your prompt on an unseen booking example.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/ccar-f-study-guide/notes/prompting-and-structured-output/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CCAR-F", "item": "https://learningpathx.github.io/ccar-f-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Prompt Engineering & Structured Output", "item": "https://learningpathx.github.io/ccar-f-study-guide/notes/prompting-and-structured-output/"}, {"@type": "ListItem", "position": 4, "name": "Teach a decision with examples", "item": "https://learningpathx.github.io/ccar-f-study-guide/notes/prompting-and-structured-output/teach-a-decision-with-examples/"}]}, "learningResourceType": "Lesson", "timeRequired": "PT8M", "isAccessibleForFree": true, "about": ["CCAR-F", "Prompt Engineering & Structured Output"], "teaches": "Teach a decision with examples", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../../assets/reading.css">
+<link rel="icon" href="../../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../../assets/navigation.css">
+<script defer src="../../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_header__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../../">Certifications</a><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_header__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="CCAR-F" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="CCAR-F pages"><div class="course-heading">CCAR-F study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search CCAR-F domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../agentic-architecture/"><span class="nav-index" aria-hidden="true">01</span><span>Agentic Architecture &amp; Orchestration</span></a>
+<details class="topic-branch" data-branch="agentic-architecture">
+  <summary aria-label="Topics in Agentic Architecture &amp; Orchestration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/choose-an-architecture/">Choose an architecture</a>
+  <details class="article-branch" data-branch="agentic-architecture/choose-an-architecture">
+    <summary aria-label="2 articles for Choose an architecture">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/choose-an-architecture/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/choose-an-architecture/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/choose-an-architecture/#practice">Practice</a></li><li><a href="../../agentic-architecture/choose-an-architecture/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/choosing-single-shot-workflow-and-agentic-claude-architectures.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Single-Shot, Workflow, and Agentic Claude Architectures</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccar-f-scope-and-the-claude-architecture-decision-map.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">CCAR-F Scope and the Claude Architecture Decision Map</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/design-workflows-and-agent-loops/">Design workflows and agent loops</a>
+  <details class="article-branch" data-branch="agentic-architecture/design-workflows-and-agent-loops">
+    <summary aria-label="3 articles for Design workflows and agent loops">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#practice">Practice</a></li><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-agent-loops-sessions-and-runtime-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Agent Loops, Sessions, and Runtime Controls</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-and-implement-agentic-loops-for-autonomous-task-execution.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design and implement agentic loops for autonomous task execution</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-multi-step-workflows-with-enforcement-and-handoff-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement multi-step workflows with enforcement and handoff patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/decompose-and-delegate-tasks/">Decompose and delegate tasks</a>
+  <details class="article-branch" data-branch="agentic-architecture/decompose-and-delegate-tasks">
+    <summary aria-label="4 articles for Decompose and delegate tasks">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#practice">Practice</a></li><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/delegation-and-subagent-orchestration-for-claude-systems.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Delegation and Subagent Orchestration for Claude Systems</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-task-decomposition-strategies-for-complex-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design task decomposition strategies for complex workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/configure-subagent-invocation-context-passing-and-spawning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure subagent invocation, context passing, and spawning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/orchestrate-multi-agent-systems-with-coordinator-subagent-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Orchestrate multi-agent systems with coordinator-subagent patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/control-runtime-and-session-state/">Control runtime and session state</a>
+  <details class="article-branch" data-branch="agentic-architecture/control-runtime-and-session-state">
+    <summary aria-label="2 articles for Control runtime and session state">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/control-runtime-and-session-state/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/control-runtime-and-session-state/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/control-runtime-and-session-state/#practice">Practice</a></li><li><a href="../../agentic-architecture/control-runtime-and-session-state/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-agent-sdk-hooks-for-tool-call-interception-and-data-normalization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply Agent SDK hooks for tool call interception and data normalization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/manage-session-state-resumption-and-forking.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage session state, resumption, and forking</span></a></li></ol>
+  </details>
+</li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccar-f-end-to-end-claude-architecture-capstone.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide · Capstone</span><span class="article-name">CCAR-F End-to-End Claude Architecture Capstone</span></a></li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/support-ticket-triage/">Support-ticket triage</a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../tools-and-mcp/"><span class="nav-index" aria-hidden="true">02</span><span>Tool Design &amp; MCP Integration</span></a>
+<details class="topic-branch" data-branch="tools-and-mcp">
+  <summary aria-label="Topics in Tool Design &amp; MCP Integration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../tools-and-mcp/connect-an-mcp-server/">Connect an MCP server</a>
+  <details class="article-branch" data-branch="tools-and-mcp/connect-an-mcp-server">
+    <summary aria-label="2 articles for Connect an MCP server">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tools-and-mcp/connect-an-mcp-server/#core-concepts">Core concepts</a></li><li><a href="../../tools-and-mcp/connect-an-mcp-server/#worked-example">Worked example</a></li><li><a href="../../tools-and-mcp/connect-an-mcp-server/#practice">Practice</a></li><li><a href="../../tools-and-mcp/connect-an-mcp-server/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/mcp-architecture-primitives-and-trust-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">MCP Architecture, Primitives, and Trust Boundaries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/integrate-mcp-servers-into-claude-code-and-agent-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Integrate MCP servers into Claude Code and agent workflows</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tools-and-mcp/define-tool-inputs-and-outcomes/">Define tool inputs and outcomes</a>
+  <details class="article-branch" data-branch="tools-and-mcp/define-tool-inputs-and-outcomes">
+    <summary aria-label="3 articles for Define tool inputs and outcomes">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#core-concepts">Core concepts</a></li><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#worked-example">Worked example</a></li><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#practice">Practice</a></li><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/designing-claude-tool-interfaces-and-execution-contracts.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Designing Claude Tool Interfaces and Execution Contracts</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-effective-tool-interfaces-with-clear-descriptions-and-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design effective tool interfaces with clear descriptions and boundaries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-structured-error-responses-for-mcp-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement structured error responses for MCP tools</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tools-and-mcp/choose-tools-for-each-role/">Choose tools for each role</a>
+  <details class="article-branch" data-branch="tools-and-mcp/choose-tools-for-each-role">
+    <summary aria-label="2 articles for Choose tools for each role">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#core-concepts">Core concepts</a></li><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#worked-example">Worked example</a></li><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#practice">Practice</a></li><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/distribute-tools-appropriately-across-agents-and-configure-tool-choice.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Distribute tools appropriately across agents and configure tool choice</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/select-and-apply-built-in-tools-read-write-edit-bash-grep-glob-effectively.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../claude-code-workflows/"><span class="nav-index" aria-hidden="true">03</span><span>Claude Code Configuration &amp; Workflows</span></a>
+<details class="topic-branch" data-branch="claude-code-workflows">
+  <summary aria-label="Topics in Claude Code Configuration &amp; Workflows"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/scope-project-instructions/">Scope project instructions</a>
+  <details class="article-branch" data-branch="claude-code-workflows/scope-project-instructions">
+    <summary aria-label="3 articles for Scope project instructions">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/scope-project-instructions/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/scope-project-instructions/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/scope-project-instructions/#practice">Practice</a></li><li><a href="../../claude-code-workflows/scope-project-instructions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-context-settings-and-permission-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Context, Settings, and Permission Architecture</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/configure-claude-md-files-with-appropriate-hierarchy-scoping-and-modular-organization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-path-specific-rules-for-conditional-convention-loading.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply path-specific rules for conditional convention loading</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/reuse-a-procedure/">Reuse a procedure</a>
+  <details class="article-branch" data-branch="claude-code-workflows/reuse-a-procedure">
+    <summary aria-label="2 articles for Reuse a procedure">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/reuse-a-procedure/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/reuse-a-procedure/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/reuse-a-procedure/#practice">Practice</a></li><li><a href="../../claude-code-workflows/reuse-a-procedure/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-skills-subagents-and-reusable-extensions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Skills, Subagents, and Reusable Extensions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/create-and-configure-custom-slash-commands-and-skills.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create and configure custom slash commands and skills</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/plan-and-refine-a-change/">Plan and refine a change</a>
+  <details class="article-branch" data-branch="claude-code-workflows/plan-and-refine-a-change">
+    <summary aria-label="2 articles for Plan and refine a change">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#practice">Practice</a></li><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/determine-when-to-use-plan-mode-vs-direct-execution.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Determine when to use plan mode vs direct execution</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-iterative-refinement-techniques-for-progressive-improvement.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply iterative refinement techniques for progressive improvement</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/automate-review-in-ci/">Automate review in CI</a>
+  <details class="article-branch" data-branch="claude-code-workflows/automate-review-in-ci">
+    <summary aria-label="2 articles for Automate review in CI">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/automate-review-in-ci/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/automate-review-in-ci/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/automate-review-in-ci/#practice">Practice</a></li><li><a href="../../claude-code-workflows/automate-review-in-ci/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-hooks-plan-mode-automation-and-ci-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Hooks, Plan Mode, Automation, and CI Workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/integrate-claude-code-into-ci-cd-pipelines.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Integrate Claude Code into CI/CD pipelines</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">04</span><span>Prompt Engineering &amp; Structured Output</span></a>
+<details class="topic-branch" data-branch="prompting-and-structured-output" open>
+  <summary aria-label="Topics in Prompt Engineering &amp; Structured Output"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Teach a decision with examples</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/teach-a-decision-with-examples" open>
+    <summary aria-label="2 articles for Teach a decision with examples">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/prompt-contracts-examples-and-multi-stage-claude-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Prompt Contracts, Examples, and Multi-Stage Claude Workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-few-shot-prompting-to-improve-output-consistency-and-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply few-shot prompting to improve output consistency and quality</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../validate-extracted-data/">Validate extracted data</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/validate-extracted-data">
+    <summary aria-label="3 articles for Validate extracted data">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../validate-extracted-data/#core-concepts">Core concepts</a></li><li><a href="../validate-extracted-data/#worked-example">Worked example</a></li><li><a href="../validate-extracted-data/#practice">Practice</a></li><li><a href="../validate-extracted-data/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/structured-outputs-validation-retry-and-batch-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Structured Outputs, Validation, Retry, and Batch Patterns</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/enforce-structured-output-using-tool-use-and-json-schemas.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Enforce structured output using tool use and JSON schemas</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-validation-retry-and-feedback-loops-for-extraction-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement validation, retry, and feedback loops for extraction quality</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../reduce-false-positives-in-review/">Reduce false positives in review</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/reduce-false-positives-in-review">
+    <summary aria-label="2 articles for Reduce false positives in review">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../reduce-false-positives-in-review/#core-concepts">Core concepts</a></li><li><a href="../reduce-false-positives-in-review/#worked-example">Worked example</a></li><li><a href="../reduce-false-positives-in-review/#practice">Practice</a></li><li><a href="../reduce-false-positives-in-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-prompts-with-explicit-criteria-to-improve-precision-and-reduce-false-positives.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design prompts with explicit criteria to improve precision and reduce false positives</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-multi-instance-and-multi-pass-review-architectures.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design multi-instance and multi-pass review architectures</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../process-work-in-batches/">Process work in batches</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/process-work-in-batches">
+    <summary aria-label="1 article for Process work in batches">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../process-work-in-batches/#core-concepts">Core concepts</a></li><li><a href="../process-work-in-batches/#worked-example">Worked example</a></li><li><a href="../process-work-in-batches/#practice">Practice</a></li><li><a href="../process-work-in-batches/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-efficient-batch-processing-strategies.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design efficient batch processing strategies</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../context-and-reliability/"><span class="nav-index" aria-hidden="true">05</span><span>Context Management &amp; Reliability</span></a>
+<details class="topic-branch" data-branch="context-and-reliability">
+  <summary aria-label="Topics in Context Management &amp; Reliability"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../context-and-reliability/preserve-context-across-sessions/">Preserve context across sessions</a>
+  <details class="article-branch" data-branch="context-and-reliability/preserve-context-across-sessions">
+    <summary aria-label="3 articles for Preserve context across sessions">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../context-and-reliability/preserve-context-across-sessions/#core-concepts">Core concepts</a></li><li><a href="../../context-and-reliability/preserve-context-across-sessions/#worked-example">Worked example</a></li><li><a href="../../context-and-reliability/preserve-context-across-sessions/#practice">Practice</a></li><li><a href="../../context-and-reliability/preserve-context-across-sessions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/context-windows-compaction-and-tool-context-control.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Context Windows, Compaction, and Tool-Context Control</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/manage-conversation-context-to-preserve-critical-information-across-long-interactions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage conversation context to preserve critical information across long interactions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/manage-context-effectively-in-large-codebase-exploration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage context effectively in large codebase exploration</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../context-and-reliability/handle-missing-or-conflicting-evidence/">Handle missing or conflicting evidence</a>
+  <details class="article-branch" data-branch="context-and-reliability/handle-missing-or-conflicting-evidence">
+    <summary aria-label="3 articles for Handle missing or conflicting evidence">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#core-concepts">Core concepts</a></li><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#worked-example">Worked example</a></li><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#practice">Practice</a></li><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/preserve-information-provenance-and-handle-uncertainty-in-multi-source-synthesis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Preserve information provenance and handle uncertainty in multi-source synthesis</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-error-propagation-strategies-across-multi-agent-systems.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement error propagation strategies across multi-agent systems</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-effective-escalation-and-ambiguity-resolution-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design effective escalation and ambiguity resolution patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../context-and-reliability/calibrate-human-review/">Calibrate human review</a>
+  <details class="article-branch" data-branch="context-and-reliability/calibrate-human-review">
+    <summary aria-label="2 articles for Calibrate human review">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../context-and-reliability/calibrate-human-review/#core-concepts">Core concepts</a></li><li><a href="../../context-and-reliability/calibrate-human-review/#worked-example">Worked example</a></li><li><a href="../../context-and-reliability/calibrate-human-review/#practice">Practice</a></li><li><a href="../../context-and-reliability/calibrate-human-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/evaluating-and-troubleshooting-reliable-claude-systems.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Evaluating and Troubleshooting Reliable Claude Systems</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-human-review-workflows-and-confidence-calibration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design human review workflows and confidence calibration</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>CCAR-F</span></summary>
+      <nav aria-label="CCAR-F pages"><div class="course-heading">CCAR-F study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search CCAR-F domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../agentic-architecture/"><span class="nav-index" aria-hidden="true">01</span><span>Agentic Architecture &amp; Orchestration</span></a>
+<details class="topic-branch" data-branch="agentic-architecture">
+  <summary aria-label="Topics in Agentic Architecture &amp; Orchestration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/choose-an-architecture/">Choose an architecture</a>
+  <details class="article-branch" data-branch="agentic-architecture/choose-an-architecture">
+    <summary aria-label="2 articles for Choose an architecture">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/choose-an-architecture/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/choose-an-architecture/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/choose-an-architecture/#practice">Practice</a></li><li><a href="../../agentic-architecture/choose-an-architecture/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/choosing-single-shot-workflow-and-agentic-claude-architectures.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Single-Shot, Workflow, and Agentic Claude Architectures</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccar-f-scope-and-the-claude-architecture-decision-map.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">CCAR-F Scope and the Claude Architecture Decision Map</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/design-workflows-and-agent-loops/">Design workflows and agent loops</a>
+  <details class="article-branch" data-branch="agentic-architecture/design-workflows-and-agent-loops">
+    <summary aria-label="3 articles for Design workflows and agent loops">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#practice">Practice</a></li><li><a href="../../agentic-architecture/design-workflows-and-agent-loops/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-agent-loops-sessions-and-runtime-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Agent Loops, Sessions, and Runtime Controls</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-and-implement-agentic-loops-for-autonomous-task-execution.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design and implement agentic loops for autonomous task execution</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-multi-step-workflows-with-enforcement-and-handoff-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement multi-step workflows with enforcement and handoff patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/decompose-and-delegate-tasks/">Decompose and delegate tasks</a>
+  <details class="article-branch" data-branch="agentic-architecture/decompose-and-delegate-tasks">
+    <summary aria-label="4 articles for Decompose and delegate tasks">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#practice">Practice</a></li><li><a href="../../agentic-architecture/decompose-and-delegate-tasks/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/delegation-and-subagent-orchestration-for-claude-systems.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Delegation and Subagent Orchestration for Claude Systems</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-task-decomposition-strategies-for-complex-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design task decomposition strategies for complex workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/configure-subagent-invocation-context-passing-and-spawning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure subagent invocation, context passing, and spawning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/orchestrate-multi-agent-systems-with-coordinator-subagent-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Orchestrate multi-agent systems with coordinator-subagent patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agentic-architecture/control-runtime-and-session-state/">Control runtime and session state</a>
+  <details class="article-branch" data-branch="agentic-architecture/control-runtime-and-session-state">
+    <summary aria-label="2 articles for Control runtime and session state">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agentic-architecture/control-runtime-and-session-state/#core-concepts">Core concepts</a></li><li><a href="../../agentic-architecture/control-runtime-and-session-state/#worked-example">Worked example</a></li><li><a href="../../agentic-architecture/control-runtime-and-session-state/#practice">Practice</a></li><li><a href="../../agentic-architecture/control-runtime-and-session-state/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-agent-sdk-hooks-for-tool-call-interception-and-data-normalization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply Agent SDK hooks for tool call interception and data normalization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/manage-session-state-resumption-and-forking.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage session state, resumption, and forking</span></a></li></ol>
+  </details>
+</li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccar-f-end-to-end-claude-architecture-capstone.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide · Capstone</span><span class="article-name">CCAR-F End-to-End Claude Architecture Capstone</span></a></li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/support-ticket-triage/">Support-ticket triage</a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../tools-and-mcp/"><span class="nav-index" aria-hidden="true">02</span><span>Tool Design &amp; MCP Integration</span></a>
+<details class="topic-branch" data-branch="tools-and-mcp">
+  <summary aria-label="Topics in Tool Design &amp; MCP Integration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../tools-and-mcp/connect-an-mcp-server/">Connect an MCP server</a>
+  <details class="article-branch" data-branch="tools-and-mcp/connect-an-mcp-server">
+    <summary aria-label="2 articles for Connect an MCP server">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tools-and-mcp/connect-an-mcp-server/#core-concepts">Core concepts</a></li><li><a href="../../tools-and-mcp/connect-an-mcp-server/#worked-example">Worked example</a></li><li><a href="../../tools-and-mcp/connect-an-mcp-server/#practice">Practice</a></li><li><a href="../../tools-and-mcp/connect-an-mcp-server/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/mcp-architecture-primitives-and-trust-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">MCP Architecture, Primitives, and Trust Boundaries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/integrate-mcp-servers-into-claude-code-and-agent-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Integrate MCP servers into Claude Code and agent workflows</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tools-and-mcp/define-tool-inputs-and-outcomes/">Define tool inputs and outcomes</a>
+  <details class="article-branch" data-branch="tools-and-mcp/define-tool-inputs-and-outcomes">
+    <summary aria-label="3 articles for Define tool inputs and outcomes">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#core-concepts">Core concepts</a></li><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#worked-example">Worked example</a></li><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#practice">Practice</a></li><li><a href="../../tools-and-mcp/define-tool-inputs-and-outcomes/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/designing-claude-tool-interfaces-and-execution-contracts.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Designing Claude Tool Interfaces and Execution Contracts</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-effective-tool-interfaces-with-clear-descriptions-and-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design effective tool interfaces with clear descriptions and boundaries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-structured-error-responses-for-mcp-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement structured error responses for MCP tools</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tools-and-mcp/choose-tools-for-each-role/">Choose tools for each role</a>
+  <details class="article-branch" data-branch="tools-and-mcp/choose-tools-for-each-role">
+    <summary aria-label="2 articles for Choose tools for each role">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#core-concepts">Core concepts</a></li><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#worked-example">Worked example</a></li><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#practice">Practice</a></li><li><a href="../../tools-and-mcp/choose-tools-for-each-role/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/distribute-tools-appropriately-across-agents-and-configure-tool-choice.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Distribute tools appropriately across agents and configure tool choice</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/select-and-apply-built-in-tools-read-write-edit-bash-grep-glob-effectively.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../claude-code-workflows/"><span class="nav-index" aria-hidden="true">03</span><span>Claude Code Configuration &amp; Workflows</span></a>
+<details class="topic-branch" data-branch="claude-code-workflows">
+  <summary aria-label="Topics in Claude Code Configuration &amp; Workflows"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/scope-project-instructions/">Scope project instructions</a>
+  <details class="article-branch" data-branch="claude-code-workflows/scope-project-instructions">
+    <summary aria-label="3 articles for Scope project instructions">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/scope-project-instructions/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/scope-project-instructions/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/scope-project-instructions/#practice">Practice</a></li><li><a href="../../claude-code-workflows/scope-project-instructions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-context-settings-and-permission-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Context, Settings, and Permission Architecture</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/configure-claude-md-files-with-appropriate-hierarchy-scoping-and-modular-organization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-path-specific-rules-for-conditional-convention-loading.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply path-specific rules for conditional convention loading</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/reuse-a-procedure/">Reuse a procedure</a>
+  <details class="article-branch" data-branch="claude-code-workflows/reuse-a-procedure">
+    <summary aria-label="2 articles for Reuse a procedure">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/reuse-a-procedure/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/reuse-a-procedure/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/reuse-a-procedure/#practice">Practice</a></li><li><a href="../../claude-code-workflows/reuse-a-procedure/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-skills-subagents-and-reusable-extensions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Skills, Subagents, and Reusable Extensions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/create-and-configure-custom-slash-commands-and-skills.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create and configure custom slash commands and skills</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/plan-and-refine-a-change/">Plan and refine a change</a>
+  <details class="article-branch" data-branch="claude-code-workflows/plan-and-refine-a-change">
+    <summary aria-label="2 articles for Plan and refine a change">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#practice">Practice</a></li><li><a href="../../claude-code-workflows/plan-and-refine-a-change/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/determine-when-to-use-plan-mode-vs-direct-execution.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Determine when to use plan mode vs direct execution</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-iterative-refinement-techniques-for-progressive-improvement.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply iterative refinement techniques for progressive improvement</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../claude-code-workflows/automate-review-in-ci/">Automate review in CI</a>
+  <details class="article-branch" data-branch="claude-code-workflows/automate-review-in-ci">
+    <summary aria-label="2 articles for Automate review in CI">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../claude-code-workflows/automate-review-in-ci/#core-concepts">Core concepts</a></li><li><a href="../../claude-code-workflows/automate-review-in-ci/#worked-example">Worked example</a></li><li><a href="../../claude-code-workflows/automate-review-in-ci/#practice">Practice</a></li><li><a href="../../claude-code-workflows/automate-review-in-ci/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-hooks-plan-mode-automation-and-ci-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Hooks, Plan Mode, Automation, and CI Workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/integrate-claude-code-into-ci-cd-pipelines.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Integrate Claude Code into CI/CD pipelines</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">04</span><span>Prompt Engineering &amp; Structured Output</span></a>
+<details class="topic-branch" data-branch="prompting-and-structured-output" open>
+  <summary aria-label="Topics in Prompt Engineering &amp; Structured Output"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Teach a decision with examples</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/teach-a-decision-with-examples" open>
+    <summary aria-label="2 articles for Teach a decision with examples">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/prompt-contracts-examples-and-multi-stage-claude-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Prompt Contracts, Examples, and Multi-Stage Claude Workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/apply-few-shot-prompting-to-improve-output-consistency-and-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply few-shot prompting to improve output consistency and quality</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../validate-extracted-data/">Validate extracted data</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/validate-extracted-data">
+    <summary aria-label="3 articles for Validate extracted data">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../validate-extracted-data/#core-concepts">Core concepts</a></li><li><a href="../validate-extracted-data/#worked-example">Worked example</a></li><li><a href="../validate-extracted-data/#practice">Practice</a></li><li><a href="../validate-extracted-data/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/structured-outputs-validation-retry-and-batch-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Structured Outputs, Validation, Retry, and Batch Patterns</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/enforce-structured-output-using-tool-use-and-json-schemas.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Enforce structured output using tool use and JSON schemas</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-validation-retry-and-feedback-loops-for-extraction-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement validation, retry, and feedback loops for extraction quality</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../reduce-false-positives-in-review/">Reduce false positives in review</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/reduce-false-positives-in-review">
+    <summary aria-label="2 articles for Reduce false positives in review">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../reduce-false-positives-in-review/#core-concepts">Core concepts</a></li><li><a href="../reduce-false-positives-in-review/#worked-example">Worked example</a></li><li><a href="../reduce-false-positives-in-review/#practice">Practice</a></li><li><a href="../reduce-false-positives-in-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-prompts-with-explicit-criteria-to-improve-precision-and-reduce-false-positives.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design prompts with explicit criteria to improve precision and reduce false positives</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-multi-instance-and-multi-pass-review-architectures.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design multi-instance and multi-pass review architectures</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../process-work-in-batches/">Process work in batches</a>
+  <details class="article-branch" data-branch="prompting-and-structured-output/process-work-in-batches">
+    <summary aria-label="1 article for Process work in batches">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../process-work-in-batches/#core-concepts">Core concepts</a></li><li><a href="../process-work-in-batches/#worked-example">Worked example</a></li><li><a href="../process-work-in-batches/#practice">Practice</a></li><li><a href="../process-work-in-batches/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-efficient-batch-processing-strategies.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design efficient batch processing strategies</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../context-and-reliability/"><span class="nav-index" aria-hidden="true">05</span><span>Context Management &amp; Reliability</span></a>
+<details class="topic-branch" data-branch="context-and-reliability">
+  <summary aria-label="Topics in Context Management &amp; Reliability"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../context-and-reliability/preserve-context-across-sessions/">Preserve context across sessions</a>
+  <details class="article-branch" data-branch="context-and-reliability/preserve-context-across-sessions">
+    <summary aria-label="3 articles for Preserve context across sessions">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../context-and-reliability/preserve-context-across-sessions/#core-concepts">Core concepts</a></li><li><a href="../../context-and-reliability/preserve-context-across-sessions/#worked-example">Worked example</a></li><li><a href="../../context-and-reliability/preserve-context-across-sessions/#practice">Practice</a></li><li><a href="../../context-and-reliability/preserve-context-across-sessions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/context-windows-compaction-and-tool-context-control.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Context Windows, Compaction, and Tool-Context Control</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/manage-conversation-context-to-preserve-critical-information-across-long-interactions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage conversation context to preserve critical information across long interactions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/manage-context-effectively-in-large-codebase-exploration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage context effectively in large codebase exploration</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../context-and-reliability/handle-missing-or-conflicting-evidence/">Handle missing or conflicting evidence</a>
+  <details class="article-branch" data-branch="context-and-reliability/handle-missing-or-conflicting-evidence">
+    <summary aria-label="3 articles for Handle missing or conflicting evidence">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#core-concepts">Core concepts</a></li><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#worked-example">Worked example</a></li><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#practice">Practice</a></li><li><a href="../../context-and-reliability/handle-missing-or-conflicting-evidence/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/preserve-information-provenance-and-handle-uncertainty-in-multi-source-synthesis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Preserve information provenance and handle uncertainty in multi-source synthesis</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/implement-error-propagation-strategies-across-multi-agent-systems.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement error propagation strategies across multi-agent systems</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-effective-escalation-and-ambiguity-resolution-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design effective escalation and ambiguity resolution patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../context-and-reliability/calibrate-human-review/">Calibrate human review</a>
+  <details class="article-branch" data-branch="context-and-reliability/calibrate-human-review">
+    <summary aria-label="2 articles for Calibrate human review">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../context-and-reliability/calibrate-human-review/#core-concepts">Core concepts</a></li><li><a href="../../context-and-reliability/calibrate-human-review/#worked-example">Worked example</a></li><li><a href="../../context-and-reliability/calibrate-human-review/#practice">Practice</a></li><li><a href="../../context-and-reliability/calibrate-human-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/evaluating-and-troubleshooting-reliable-claude-systems.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Evaluating and Troubleshooting Reliable Claude Systems</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAR-F/design-human-review-workflows-and-confidence-calibration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design human review workflows and confidence calibration</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../../">CCAR-F</a> <span aria-hidden="true">/</span> <a href="../">Prompt Engineering &amp; Structured Output</a></nav><span><span class="page-kind">Self-study lesson · </span>18 of 25</span></div>
+    <article class="markdown" aria-labelledby="teach-a-decision-with-examples">
+<h1 id="teach-a-decision-with-examples">Teach a decision with examples</h1>
+<p>Design lesson · 8 min</p>
+<p><strong>How can two messages contain “cancel my booking” and need different labels?</strong> A quoted example may be asking for instructions. A direct request may need a person to act. A few carefully paired examples can make that distinction visible.</p>
+<p>Design a classification prompt for a fictional workshop inbox. The classifier produces a review label only.</p>
+<h2 id="core-concepts">Core concepts</h2>
+<h3 id="define-a-decision-before-collecting-examples">Define a decision before collecting examples</h3>
+<p>Write the downstream action for each label. If two labels send identical cases to different queues, the examples will teach conflicting behavior. Decide how to handle omissions, mixed requests and uncertainty before showing the model typical cases.</p>
+<p>For this inbox, <strong>change request</strong> means the sender asks staff to change a specific booking now. <strong>information</strong> means the sender asks about a process without requesting a change. <strong>clarify</strong> covers uncertain intent or a missing booking reference on an otherwise actionable message.</p>
+<p>Ask for a label, a short supporting phrase and any missing field. Keep the output consistent across examples. Copy evidence from the input so a reviewer can check it.</p>
+<h3 id="choose-examples-that-isolate-one-distinction">Choose examples that isolate one distinction</h3>
+<p>A set of obvious positive examples rewards matching keywords. Pair them with near misses. Change one feature at a time, such as whether the statement is quoted or whether the booking number is present. Reserve unseen messages for evaluation.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>An early prompt says “Route cancellations to booking support.” It misroutes a question about the cancellation form. The team adds these demonstrations.</p>
+<div class="table-frame" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th scope="col">Message</th>
+<th scope="col">Label</th>
+<th scope="col">Decisive evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Please cancel booking W7 today.”</td>
+<td>Change request</td>
+<td>Direct instruction and W7</td>
+</tr>
+<tr>
+<td>“Where does the form say ‘cancel booking W7’?”</td>
+<td>Information</td>
+<td>Asks where to find wording</td>
+</tr>
+<tr>
+<td>“Please cancel my place today.”</td>
+<td>Clarify</td>
+<td>No booking reference</td>
+</tr>
+<tr>
+<td>“Can I cancel W7 without a charge?”</td>
+<td>Information</td>
+<td>Asks about terms</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Test the revised prompt on “Please remove me from W8.” The expected label is change request even though the word cancel is absent. A model that succeeds only on the original four examples may have learned the vocabulary instead of the rule.</p>
+<p>If an intake system will use the result, check that any extracted reference actually occurs in the message. Keep the action under staff control.</p>
+<h2 id="practice">Practice</h2>
+<p>Classify the following messages and name the evidence for each.</p>
+<ol>
+<li>“If the train is late, I might cancel W9.”</li>
+<li>“Please withdraw my registration for W9.”</li>
+<li>“How do I withdraw a registration?”</li>
+</ol>
+<p>Which two messages form a useful contrast pair? What extra rule would reduce uncertainty about the first?</p>
+<details class="answer"><summary>Check your answer</summary>
+<p>The first is <strong>clarify</strong>. The sender describes a possibility and gives no instruction to act now. The second is <strong>change request</strong> because “please withdraw” directs staff to act on W9. The third is <strong>information</strong> because it asks how the process works.</p>
+<p>Pair the second and third to show that the verb alone cannot decide the label. Add an explicit rule that a future contingency without a present request requires clarification. Retest with an unrelated verb and a new booking ID.</p>
+<p><strong>Takeaway.</strong> Teach the smallest difference that changes the action, then test it with language the examples never used.</p>
+<p class="answer-reading">Review on LearningPathX · Guide<br><a href="https://learningpathx.com/news/prompt-contracts-examples-and-multi-stage-claude-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_practice_continue__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener">Prompt Contracts, Examples, and Multi-Stage Claude Workflows&nbsp;<span aria-hidden="true">↗</span></a></p></details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learningpathx.com/news/prompt-contracts-examples-and-multi-stage-claude-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_lesson_reference__teach-a-decision-with-examples">Prompt Contracts, Examples, and Multi-Stage Claude Workflows</a> <em>Guide</em></li>
+<li><a href="https://learningpathx.com/material/CCAR-F/apply-few-shot-prompting-to-improve-output-consistency-and-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_lesson_reference__teach-a-decision-with-examples">Apply few-shot prompting to improve output consistency and quality</a> <em>Material</em></li>
+</ul>
+<p><a href="../#teach-a-decision-with-examples">Back to Prompt Engineering &amp; Structured Output</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Prompt Engineering &amp; Structured Output</span></a><a class="pager-link next" rel="next" href="../validate-extracted-data/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Validate extracted data</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More CCAR-F practice</strong>
+      <a href="https://learningpathx.com/learning-path/CCAR-F?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_learning_path__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener">View the CCAR-F learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>10 of 30 topics are free. The other 20 require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#core-concepts">Core concepts</a></li><li class="toc-level-3"><a href="#define-a-decision-before-collecting-examples">Define a decision before collecting examples</a></li><li class="toc-level-3"><a href="#choose-examples-that-isolate-one-distinction">Choose examples that isolate one distinction</a></li><li class="toc-level-2"><a href="#worked-example">Worked example</a></li><li class="toc-level-2"><a href="#practice">Practice</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../../">Certifications</a><a href="../../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../../">CCAR-F study guide</a><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf" target="_blank" rel="noopener">CCAR-F exam guide (PDF)&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccar-f_study_pack&amp;utm_content=pages_footer__lesson_teach-a-decision-with-examples" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

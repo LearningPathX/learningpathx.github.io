@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Measuring Time Savings in a Claude Workflow | CCAO-F</title>
+<meta name="description" content="Calculate review effort, setup cost and break-even volume for a reporting pilot. Explain the results alongside changes in first-pass acceptance.">
+<link rel="canonical" href="https://learningpathx.github.io/ccao-f-study-guide/notes/workflow-integration/measure-and-explain-the-results/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Measuring Time Savings in a Claude Workflow | CCAO-F">
+<meta property="og:description" content="Calculate review effort, setup cost and break-even volume for a reporting pilot. Explain the results alongside changes in first-pass acceptance.">
+<meta property="og:url" content="https://learningpathx.github.io/ccao-f-study-guide/notes/workflow-integration/measure-and-explain-the-results/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Measuring Time Savings in a Claude Workflow | CCAO-F">
+<meta name="twitter:description" content="Calculate review effort, setup cost and break-even volume for a reporting pilot. Explain the results alongside changes in first-pass acceptance.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Measure and explain the results", "url": "https://learningpathx.github.io/ccao-f-study-guide/notes/workflow-integration/measure-and-explain-the-results/", "description": "Calculate review effort, setup cost and break-even volume for a reporting pilot. Explain the results alongside changes in first-pass acceptance.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/ccao-f-study-guide/notes/workflow-integration/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CCAO-F", "item": "https://learningpathx.github.io/ccao-f-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Workflow Design and Integration", "item": "https://learningpathx.github.io/ccao-f-study-guide/notes/workflow-integration/"}, {"@type": "ListItem", "position": 4, "name": "Measure and explain the results", "item": "https://learningpathx.github.io/ccao-f-study-guide/notes/workflow-integration/measure-and-explain-the-results/"}]}, "learningResourceType": "Lesson", "timeRequired": "PT9M", "isAccessibleForFree": true, "about": ["CCAO-F", "Workflow Design and Integration"], "teaches": "Measure and explain the results", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../../assets/reading.css">
+<link rel="icon" href="../../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../../assets/navigation.css">
+<script defer src="../../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_header__lesson_measure-and-explain-the-results" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../../">Certifications</a><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_header__lesson_measure-and-explain-the-results" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="CCAO-F" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="CCAO-F pages"><div class="course-heading">CCAO-F study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search CCAO-F domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../task-definition-and-prompting/"><span class="nav-index" aria-hidden="true">01</span><span>Task Definition and Prompting</span></a>
+<details class="topic-branch" data-branch="task-definition-and-prompting">
+  <summary aria-label="Topics in Task Definition and Prompting"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../task-definition-and-prompting/write-a-testable-brief/">Write a testable brief</a>
+  <details class="article-branch" data-branch="task-definition-and-prompting/write-a-testable-brief">
+    <summary aria-label="2 articles for Write a testable brief">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#core-concepts">Core concepts</a></li><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#worked-example">Worked example</a></li><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#practice">Practice</a></li><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-prompting-and-task-execution-with-claude.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Prompting and Task Execution with Claude</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/create-effective-prompts-for-business-and-technical-tasks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create effective prompts for business and technical tasks</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../task-definition-and-prompting/match-the-prompt-to-the-task/">Match the prompt to the task</a>
+  <details class="article-branch" data-branch="task-definition-and-prompting/match-the-prompt-to-the-task">
+    <summary aria-label="2 articles for Match the prompt to the task">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#core-concepts">Core concepts</a></li><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#worked-example">Worked example</a></li><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#practice">Practice</a></li><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/adapt-prompting-strategies-based-on-task-type-analysis-research-drafting-brainstorming.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Adapt prompting strategies based on task type (analysis, research, drafting, brainstorming)</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-task-decomposition-techniques-to-structure-complex-requests.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply task decomposition techniques to structure complex requests</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/">Diagnose and revise a prompt</a>
+  <details class="article-branch" data-branch="task-definition-and-prompting/diagnose-and-revise-a-prompt">
+    <summary aria-label="3 articles for Diagnose and revise a prompt">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#core-concepts">Core concepts</a></li><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#worked-example">Worked example</a></li><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#practice">Practice</a></li><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-troubleshooting-underperforming-claude-prompts-and-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Troubleshooting Underperforming Claude Prompts and Outputs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/identify-diagnose-and-resolve-issues-with-underperforming-prompts-or-poor-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify, diagnose, and resolve issues with underperforming prompts or poor outputs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/iterate-prompts-to-improve-output-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Iterate prompts to improve output quality</span></a></li></ol>
+  </details>
+</li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-claude-certified-associate-foundations-overview.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide · v1.0 reference</span><span class="article-name">Claude Certified Associate – Foundations Overview</span></a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../output-quality/"><span class="nav-index" aria-hidden="true">02</span><span>Output Evaluation and Quality Control</span></a>
+<details class="topic-branch" data-branch="output-quality">
+  <summary aria-label="Topics in Output Evaluation and Quality Control"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/check-coverage-against-the-brief/">Check coverage against the brief</a>
+  <details class="article-branch" data-branch="output-quality/check-coverage-against-the-brief">
+    <summary aria-label="2 articles for Check coverage against the brief">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/check-coverage-against-the-brief/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/check-coverage-against-the-brief/#worked-example">Worked example</a></li><li><a href="../../output-quality/check-coverage-against-the-brief/#practice">Practice</a></li><li><a href="../../output-quality/check-coverage-against-the-brief/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-evaluating-and-validating-claude-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Evaluating and Validating Claude Outputs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/evaluate-claude-generated-outputs-for-accuracy-and-completeness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Evaluate Claude-generated outputs for accuracy and completeness</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/verify-claims-and-calculations/">Verify claims and calculations</a>
+  <details class="article-branch" data-branch="output-quality/verify-claims-and-calculations">
+    <summary aria-label="2 articles for Verify claims and calculations">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/verify-claims-and-calculations/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/verify-claims-and-calculations/#worked-example">Worked example</a></li><li><a href="../../output-quality/verify-claims-and-calculations/#practice">Practice</a></li><li><a href="../../output-quality/verify-claims-and-calculations/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-fact-checking-and-validation-techniques.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply fact-checking and validation techniques</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/identify-hallucinations-inconsistencies-and-biases-in-responses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify hallucinations, inconsistencies, and biases in responses</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/correct-errors-and-decide-who-reviews/">Correct errors and decide who reviews</a>
+  <details class="article-branch" data-branch="output-quality/correct-errors-and-decide-who-reviews">
+    <summary aria-label="2 articles for Correct errors and decide who reviews">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#worked-example">Worked example</a></li><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#practice">Practice</a></li><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/adjust-approach-based-on-feedback-and-results.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Adjust approach based on feedback and results</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/determine-when-human-review-or-additional-verification-is-required.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Determine when human review or additional verification is required</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/adapt-the-result-for-delivery/">Adapt the result for delivery</a>
+  <details class="article-branch" data-branch="output-quality/adapt-the-result-for-delivery">
+    <summary aria-label="3 articles for Adapt the result for delivery">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/adapt-the-result-for-delivery/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/adapt-the-result-for-delivery/#worked-example">Worked example</a></li><li><a href="../../output-quality/adapt-the-result-for-delivery/#practice">Practice</a></li><li><a href="../../output-quality/adapt-the-result-for-delivery/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-refining-claude-outputs-for-audience-and-delivery-format.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Refining Claude Outputs for Audience and Delivery Format</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/edit-adapt-refine-and-compare-outputs-for-the-intended-audience.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Edit, adapt, refine, and compare outputs for the intended audience</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/organize-and-curate-information-and-select-appropriate-output-formats-artifacts-inline-structured-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Organize and curate information and select appropriate output formats (artifacts, inline, structured data)</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../guides/output-verification.html">Project brief verification</a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../capability-model-context/"><span class="nav-index" aria-hidden="true">03</span><span>Capability, Model, and Context Selection</span></a>
+<details class="topic-branch" data-branch="capability-model-context">
+  <summary aria-label="Topics in Capability, Model, and Context Selection"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../capability-model-context/choose-a-working-environment/">Choose a working environment</a>
+  <details class="article-branch" data-branch="capability-model-context/choose-a-working-environment">
+    <summary aria-label="2 articles for Choose a working environment">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../capability-model-context/choose-a-working-environment/#core-concepts">Core concepts</a></li><li><a href="../../capability-model-context/choose-a-working-environment/#worked-example">Worked example</a></li><li><a href="../../capability-model-context/choose-a-working-environment/#practice">Practice</a></li><li><a href="../../capability-model-context/choose-a-working-environment/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-choosing-claude-products-and-capabilities-for-work.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Claude Products and Capabilities for Work</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/select-appropriate-claude-product-features-projects-research-mode-chat-artifacts.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Select appropriate Claude product features (Projects, research mode, chat, artifacts)</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../capability-model-context/compare-models-on-real-work/">Compare models on real work</a>
+  <details class="article-branch" data-branch="capability-model-context/compare-models-on-real-work">
+    <summary aria-label="2 articles for Compare models on real work">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../capability-model-context/compare-models-on-real-work/#core-concepts">Core concepts</a></li><li><a href="../../capability-model-context/compare-models-on-real-work/#worked-example">Worked example</a></li><li><a href="../../capability-model-context/compare-models-on-real-work/#practice">Practice</a></li><li><a href="../../capability-model-context/compare-models-on-real-work/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/differentiate-between-claude-model-types-haiku-sonnet-opus.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Differentiate between Claude model types (Haiku, Sonnet, Opus)</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/align-model-selection-with-task-requirements-cost-speed-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Align model selection with task requirements (cost, speed, quality)</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../capability-model-context/manage-context-and-restarts/">Manage context and restarts</a>
+  <details class="article-branch" data-branch="capability-model-context/manage-context-and-restarts">
+    <summary aria-label="2 articles for Manage context and restarts">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../capability-model-context/manage-context-and-restarts/#core-concepts">Core concepts</a></li><li><a href="../../capability-model-context/manage-context-and-restarts/#worked-example">Worked example</a></li><li><a href="../../capability-model-context/manage-context-and-restarts/#practice">Practice</a></li><li><a href="../../capability-model-context/manage-context-and-restarts/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-choosing-claude-models-and-managing-context.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Claude Models and Managing Context</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/understand-and-manage-context-limitations-and-memory-considerations-when-to-restart-summarize-or-persist.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Understand and manage context limitations and memory considerations (when to restart, summarize, or persist)</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">04</span><span>Workflow Design and Integration</span></a>
+<details class="topic-branch" data-branch="workflow-integration" open>
+  <summary aria-label="Topics in Workflow Design and Integration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../map-the-process-and-its-bottleneck/">Map the process and its bottleneck</a>
+  <details class="article-branch" data-branch="workflow-integration/map-the-process-and-its-bottleneck">
+    <summary aria-label="2 articles for Map the process and its bottleneck">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../map-the-process-and-its-bottleneck/#core-concepts">Core concepts</a></li><li><a href="../map-the-process-and-its-bottleneck/#worked-example">Worked example</a></li><li><a href="../map-the-process-and-its-bottleneck/#practice">Practice</a></li><li><a href="../map-the-process-and-its-bottleneck/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-claude-to-analyze-requirements-and-use-cases.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply Claude to analyze requirements and use cases</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/leverage-claude-for-research-planning-and-process-optimization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Leverage Claude for research, planning, and process optimization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../pilot-a-workflow-with-human-review/">Pilot a workflow with human review</a>
+  <details class="article-branch" data-branch="workflow-integration/pilot-a-workflow-with-human-review">
+    <summary aria-label="3 articles for Pilot a workflow with human review">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../pilot-a-workflow-with-human-review/#core-concepts">Core concepts</a></li><li><a href="../pilot-a-workflow-with-human-review/#worked-example">Worked example</a></li><li><a href="../pilot-a-workflow-with-human-review/#practice">Practice</a></li><li><a href="../pilot-a-workflow-with-human-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-designing-human-in-the-loop-workflows-with-claude.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Designing Human-in-the-Loop Workflows with Claude</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/integrate-claude-into-existing-workflows-to-augment-or-redesign-them.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Integrate Claude into existing workflows to augment or redesign them</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/use-claude-to-support-solution-design-development-and-iteration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use Claude to support solution design, development, and iteration</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Measure and explain the results</a>
+  <details class="article-branch" data-branch="workflow-integration/measure-and-explain-the-results" open>
+    <summary aria-label="3 articles for Measure and explain the results">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-optimizing-claude-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Optimizing Claude Workflows for Efficiency and Effectiveness</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/optimize-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize workflows for efficiency and effectiveness</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/communicate-claude-s-value-and-limitations-to-stakeholders.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Communicate Claude&#x27;s value and limitations to stakeholders</span></a></li></ol>
+  </details>
+</li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-skills-roadmap-practice-labs-and-documentation-plan.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide · v1.0 reference</span><span class="article-name">Skills Roadmap, Practice Labs, and Documentation Plan</span></a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../configuration-and-knowledge/"><span class="nav-index" aria-hidden="true">05</span><span>Configuration and Knowledge Management</span></a>
+<details class="topic-branch" data-branch="configuration-and-knowledge">
+  <summary aria-label="Topics in Configuration and Knowledge Management"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../configuration-and-knowledge/set-up-a-shared-project/">Set up a shared Project</a>
+  <details class="article-branch" data-branch="configuration-and-knowledge/set-up-a-shared-project">
+    <summary aria-label="2 articles for Set up a shared Project">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#core-concepts">Core concepts</a></li><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#worked-example">Worked example</a></li><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#practice">Practice</a></li><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-configuring-claude-projects-instructions-and-knowledge.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Configuring Claude Projects, Instructions, and Knowledge</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/configure-claude-projects-with-instructions-and-knowledge-sources.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure Claude Projects with instructions and knowledge sources</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../configuration-and-knowledge/choose-how-to-access-sources/">Choose how to access sources</a>
+  <details class="article-branch" data-branch="configuration-and-knowledge/choose-how-to-access-sources">
+    <summary aria-label="2 articles for Choose how to access sources">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#core-concepts">Core concepts</a></li><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#worked-example">Worked example</a></li><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#practice">Practice</a></li><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-claude-connectors-permissions-and-data-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Connectors, Permissions, and Data Access</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/manage-uploaded-knowledge-and-connectors-e-g-google-drive-gmail.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail)</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../configuration-and-knowledge/maintain-and-retest-instructions/">Maintain and retest instructions</a>
+  <details class="article-branch" data-branch="configuration-and-knowledge/maintain-and-retest-instructions">
+    <summary aria-label="2 articles for Maintain and retest instructions">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#core-concepts">Core concepts</a></li><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#worked-example">Worked example</a></li><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#practice">Practice</a></li><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/create-effective-system-level-instructions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create effective system-level instructions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/inform-maintain-and-update-claude-configurations-knowledge-sources-and-instructions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Inform, maintain, and update Claude configurations, knowledge sources, and instructions</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../responsible-use/"><span class="nav-index" aria-hidden="true">06</span><span>Responsible Use, Data Protection, and Governance</span></a>
+<details class="topic-branch" data-branch="responsible-use">
+  <summary aria-label="Topics in Responsible Use, Data Protection, and Governance"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../responsible-use/decide-whether-to-use-ai/">Decide whether to use AI</a>
+  <details class="article-branch" data-branch="responsible-use/decide-whether-to-use-ai">
+    <summary aria-label="3 articles for Decide whether to use AI">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../responsible-use/decide-whether-to-use-ai/#core-concepts">Core concepts</a></li><li><a href="../../responsible-use/decide-whether-to-use-ai/#worked-example">Worked example</a></li><li><a href="../../responsible-use/decide-whether-to-use-ai/#practice">Practice</a></li><li><a href="../../responsible-use/decide-whether-to-use-ai/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-governance-risk-privacy-and-responsible-claude-use.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Governance, Risk, Privacy, and Responsible Claude Use</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/identify-appropriate-and-inappropriate-use-cases.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify appropriate and inappropriate use cases</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/understand-the-ethical-implications-of-ai-usage.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Understand the ethical implications of AI usage</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../responsible-use/protect-data-and-confirm-authority/">Protect data and confirm authority</a>
+  <details class="article-branch" data-branch="responsible-use/protect-data-and-confirm-authority">
+    <summary aria-label="2 articles for Protect data and confirm authority">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../responsible-use/protect-data-and-confirm-authority/#core-concepts">Core concepts</a></li><li><a href="../../responsible-use/protect-data-and-confirm-authority/#worked-example">Worked example</a></li><li><a href="../../responsible-use/protect-data-and-confirm-authority/#practice">Practice</a></li><li><a href="../../responsible-use/protect-data-and-confirm-authority/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-data-sensitivity-regulatory-and-privacy-considerations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply data sensitivity, regulatory, and privacy considerations</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/follow-organizational-ai-policies-and-governance-standards.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Follow organizational AI policies and governance standards</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>CCAO-F</span></summary>
+      <nav aria-label="CCAO-F pages"><div class="course-heading">CCAO-F study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search CCAO-F domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../task-definition-and-prompting/"><span class="nav-index" aria-hidden="true">01</span><span>Task Definition and Prompting</span></a>
+<details class="topic-branch" data-branch="task-definition-and-prompting">
+  <summary aria-label="Topics in Task Definition and Prompting"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../task-definition-and-prompting/write-a-testable-brief/">Write a testable brief</a>
+  <details class="article-branch" data-branch="task-definition-and-prompting/write-a-testable-brief">
+    <summary aria-label="2 articles for Write a testable brief">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#core-concepts">Core concepts</a></li><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#worked-example">Worked example</a></li><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#practice">Practice</a></li><li><a href="../../task-definition-and-prompting/write-a-testable-brief/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-prompting-and-task-execution-with-claude.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Prompting and Task Execution with Claude</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/create-effective-prompts-for-business-and-technical-tasks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create effective prompts for business and technical tasks</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../task-definition-and-prompting/match-the-prompt-to-the-task/">Match the prompt to the task</a>
+  <details class="article-branch" data-branch="task-definition-and-prompting/match-the-prompt-to-the-task">
+    <summary aria-label="2 articles for Match the prompt to the task">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#core-concepts">Core concepts</a></li><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#worked-example">Worked example</a></li><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#practice">Practice</a></li><li><a href="../../task-definition-and-prompting/match-the-prompt-to-the-task/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/adapt-prompting-strategies-based-on-task-type-analysis-research-drafting-brainstorming.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Adapt prompting strategies based on task type (analysis, research, drafting, brainstorming)</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-task-decomposition-techniques-to-structure-complex-requests.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply task decomposition techniques to structure complex requests</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/">Diagnose and revise a prompt</a>
+  <details class="article-branch" data-branch="task-definition-and-prompting/diagnose-and-revise-a-prompt">
+    <summary aria-label="3 articles for Diagnose and revise a prompt">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#core-concepts">Core concepts</a></li><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#worked-example">Worked example</a></li><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#practice">Practice</a></li><li><a href="../../task-definition-and-prompting/diagnose-and-revise-a-prompt/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-troubleshooting-underperforming-claude-prompts-and-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Troubleshooting Underperforming Claude Prompts and Outputs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/identify-diagnose-and-resolve-issues-with-underperforming-prompts-or-poor-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify, diagnose, and resolve issues with underperforming prompts or poor outputs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/iterate-prompts-to-improve-output-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Iterate prompts to improve output quality</span></a></li></ol>
+  </details>
+</li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-claude-certified-associate-foundations-overview.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide · v1.0 reference</span><span class="article-name">Claude Certified Associate – Foundations Overview</span></a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../output-quality/"><span class="nav-index" aria-hidden="true">02</span><span>Output Evaluation and Quality Control</span></a>
+<details class="topic-branch" data-branch="output-quality">
+  <summary aria-label="Topics in Output Evaluation and Quality Control"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/check-coverage-against-the-brief/">Check coverage against the brief</a>
+  <details class="article-branch" data-branch="output-quality/check-coverage-against-the-brief">
+    <summary aria-label="2 articles for Check coverage against the brief">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/check-coverage-against-the-brief/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/check-coverage-against-the-brief/#worked-example">Worked example</a></li><li><a href="../../output-quality/check-coverage-against-the-brief/#practice">Practice</a></li><li><a href="../../output-quality/check-coverage-against-the-brief/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-evaluating-and-validating-claude-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Evaluating and Validating Claude Outputs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/evaluate-claude-generated-outputs-for-accuracy-and-completeness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Evaluate Claude-generated outputs for accuracy and completeness</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/verify-claims-and-calculations/">Verify claims and calculations</a>
+  <details class="article-branch" data-branch="output-quality/verify-claims-and-calculations">
+    <summary aria-label="2 articles for Verify claims and calculations">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/verify-claims-and-calculations/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/verify-claims-and-calculations/#worked-example">Worked example</a></li><li><a href="../../output-quality/verify-claims-and-calculations/#practice">Practice</a></li><li><a href="../../output-quality/verify-claims-and-calculations/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-fact-checking-and-validation-techniques.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply fact-checking and validation techniques</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/identify-hallucinations-inconsistencies-and-biases-in-responses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify hallucinations, inconsistencies, and biases in responses</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/correct-errors-and-decide-who-reviews/">Correct errors and decide who reviews</a>
+  <details class="article-branch" data-branch="output-quality/correct-errors-and-decide-who-reviews">
+    <summary aria-label="2 articles for Correct errors and decide who reviews">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#worked-example">Worked example</a></li><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#practice">Practice</a></li><li><a href="../../output-quality/correct-errors-and-decide-who-reviews/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/adjust-approach-based-on-feedback-and-results.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Adjust approach based on feedback and results</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/determine-when-human-review-or-additional-verification-is-required.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Determine when human review or additional verification is required</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../output-quality/adapt-the-result-for-delivery/">Adapt the result for delivery</a>
+  <details class="article-branch" data-branch="output-quality/adapt-the-result-for-delivery">
+    <summary aria-label="3 articles for Adapt the result for delivery">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../output-quality/adapt-the-result-for-delivery/#core-concepts">Core concepts</a></li><li><a href="../../output-quality/adapt-the-result-for-delivery/#worked-example">Worked example</a></li><li><a href="../../output-quality/adapt-the-result-for-delivery/#practice">Practice</a></li><li><a href="../../output-quality/adapt-the-result-for-delivery/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-refining-claude-outputs-for-audience-and-delivery-format.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Refining Claude Outputs for Audience and Delivery Format</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/edit-adapt-refine-and-compare-outputs-for-the-intended-audience.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Edit, adapt, refine, and compare outputs for the intended audience</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/organize-and-curate-information-and-select-appropriate-output-formats-artifacts-inline-structured-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Organize and curate information and select appropriate output formats (artifacts, inline, structured data)</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../guides/output-verification.html">Project brief verification</a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../capability-model-context/"><span class="nav-index" aria-hidden="true">03</span><span>Capability, Model, and Context Selection</span></a>
+<details class="topic-branch" data-branch="capability-model-context">
+  <summary aria-label="Topics in Capability, Model, and Context Selection"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../capability-model-context/choose-a-working-environment/">Choose a working environment</a>
+  <details class="article-branch" data-branch="capability-model-context/choose-a-working-environment">
+    <summary aria-label="2 articles for Choose a working environment">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../capability-model-context/choose-a-working-environment/#core-concepts">Core concepts</a></li><li><a href="../../capability-model-context/choose-a-working-environment/#worked-example">Worked example</a></li><li><a href="../../capability-model-context/choose-a-working-environment/#practice">Practice</a></li><li><a href="../../capability-model-context/choose-a-working-environment/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-choosing-claude-products-and-capabilities-for-work.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Claude Products and Capabilities for Work</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/select-appropriate-claude-product-features-projects-research-mode-chat-artifacts.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Select appropriate Claude product features (Projects, research mode, chat, artifacts)</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../capability-model-context/compare-models-on-real-work/">Compare models on real work</a>
+  <details class="article-branch" data-branch="capability-model-context/compare-models-on-real-work">
+    <summary aria-label="2 articles for Compare models on real work">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../capability-model-context/compare-models-on-real-work/#core-concepts">Core concepts</a></li><li><a href="../../capability-model-context/compare-models-on-real-work/#worked-example">Worked example</a></li><li><a href="../../capability-model-context/compare-models-on-real-work/#practice">Practice</a></li><li><a href="../../capability-model-context/compare-models-on-real-work/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/differentiate-between-claude-model-types-haiku-sonnet-opus.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Differentiate between Claude model types (Haiku, Sonnet, Opus)</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/align-model-selection-with-task-requirements-cost-speed-quality.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Align model selection with task requirements (cost, speed, quality)</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../capability-model-context/manage-context-and-restarts/">Manage context and restarts</a>
+  <details class="article-branch" data-branch="capability-model-context/manage-context-and-restarts">
+    <summary aria-label="2 articles for Manage context and restarts">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../capability-model-context/manage-context-and-restarts/#core-concepts">Core concepts</a></li><li><a href="../../capability-model-context/manage-context-and-restarts/#worked-example">Worked example</a></li><li><a href="../../capability-model-context/manage-context-and-restarts/#practice">Practice</a></li><li><a href="../../capability-model-context/manage-context-and-restarts/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-choosing-claude-models-and-managing-context.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Claude Models and Managing Context</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/understand-and-manage-context-limitations-and-memory-considerations-when-to-restart-summarize-or-persist.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Understand and manage context limitations and memory considerations (when to restart, summarize, or persist)</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">04</span><span>Workflow Design and Integration</span></a>
+<details class="topic-branch" data-branch="workflow-integration" open>
+  <summary aria-label="Topics in Workflow Design and Integration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../map-the-process-and-its-bottleneck/">Map the process and its bottleneck</a>
+  <details class="article-branch" data-branch="workflow-integration/map-the-process-and-its-bottleneck">
+    <summary aria-label="2 articles for Map the process and its bottleneck">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../map-the-process-and-its-bottleneck/#core-concepts">Core concepts</a></li><li><a href="../map-the-process-and-its-bottleneck/#worked-example">Worked example</a></li><li><a href="../map-the-process-and-its-bottleneck/#practice">Practice</a></li><li><a href="../map-the-process-and-its-bottleneck/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-claude-to-analyze-requirements-and-use-cases.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply Claude to analyze requirements and use cases</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/leverage-claude-for-research-planning-and-process-optimization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Leverage Claude for research, planning, and process optimization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../pilot-a-workflow-with-human-review/">Pilot a workflow with human review</a>
+  <details class="article-branch" data-branch="workflow-integration/pilot-a-workflow-with-human-review">
+    <summary aria-label="3 articles for Pilot a workflow with human review">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../pilot-a-workflow-with-human-review/#core-concepts">Core concepts</a></li><li><a href="../pilot-a-workflow-with-human-review/#worked-example">Worked example</a></li><li><a href="../pilot-a-workflow-with-human-review/#practice">Practice</a></li><li><a href="../pilot-a-workflow-with-human-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-designing-human-in-the-loop-workflows-with-claude.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Designing Human-in-the-Loop Workflows with Claude</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/integrate-claude-into-existing-workflows-to-augment-or-redesign-them.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Integrate Claude into existing workflows to augment or redesign them</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/use-claude-to-support-solution-design-development-and-iteration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use Claude to support solution design, development, and iteration</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Measure and explain the results</a>
+  <details class="article-branch" data-branch="workflow-integration/measure-and-explain-the-results" open>
+    <summary aria-label="3 articles for Measure and explain the results">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-optimizing-claude-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Optimizing Claude Workflows for Efficiency and Effectiveness</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/optimize-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize workflows for efficiency and effectiveness</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/communicate-claude-s-value-and-limitations-to-stakeholders.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Communicate Claude&#x27;s value and limitations to stakeholders</span></a></li></ol>
+  </details>
+</li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-skills-roadmap-practice-labs-and-documentation-plan.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide · v1.0 reference</span><span class="article-name">Skills Roadmap, Practice Labs, and Documentation Plan</span></a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../configuration-and-knowledge/"><span class="nav-index" aria-hidden="true">05</span><span>Configuration and Knowledge Management</span></a>
+<details class="topic-branch" data-branch="configuration-and-knowledge">
+  <summary aria-label="Topics in Configuration and Knowledge Management"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../configuration-and-knowledge/set-up-a-shared-project/">Set up a shared Project</a>
+  <details class="article-branch" data-branch="configuration-and-knowledge/set-up-a-shared-project">
+    <summary aria-label="2 articles for Set up a shared Project">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#core-concepts">Core concepts</a></li><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#worked-example">Worked example</a></li><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#practice">Practice</a></li><li><a href="../../configuration-and-knowledge/set-up-a-shared-project/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-configuring-claude-projects-instructions-and-knowledge.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Configuring Claude Projects, Instructions, and Knowledge</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/configure-claude-projects-with-instructions-and-knowledge-sources.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure Claude Projects with instructions and knowledge sources</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../configuration-and-knowledge/choose-how-to-access-sources/">Choose how to access sources</a>
+  <details class="article-branch" data-branch="configuration-and-knowledge/choose-how-to-access-sources">
+    <summary aria-label="2 articles for Choose how to access sources">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#core-concepts">Core concepts</a></li><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#worked-example">Worked example</a></li><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#practice">Practice</a></li><li><a href="../../configuration-and-knowledge/choose-how-to-access-sources/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-claude-connectors-permissions-and-data-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Connectors, Permissions, and Data Access</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/manage-uploaded-knowledge-and-connectors-e-g-google-drive-gmail.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Manage uploaded knowledge and connectors (e.g., Google Drive, Gmail)</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../configuration-and-knowledge/maintain-and-retest-instructions/">Maintain and retest instructions</a>
+  <details class="article-branch" data-branch="configuration-and-knowledge/maintain-and-retest-instructions">
+    <summary aria-label="2 articles for Maintain and retest instructions">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#core-concepts">Core concepts</a></li><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#worked-example">Worked example</a></li><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#practice">Practice</a></li><li><a href="../../configuration-and-knowledge/maintain-and-retest-instructions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/create-effective-system-level-instructions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create effective system-level instructions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/inform-maintain-and-update-claude-configurations-knowledge-sources-and-instructions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Inform, maintain, and update Claude configurations, knowledge sources, and instructions</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../responsible-use/"><span class="nav-index" aria-hidden="true">06</span><span>Responsible Use, Data Protection, and Governance</span></a>
+<details class="topic-branch" data-branch="responsible-use">
+  <summary aria-label="Topics in Responsible Use, Data Protection, and Governance"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../responsible-use/decide-whether-to-use-ai/">Decide whether to use AI</a>
+  <details class="article-branch" data-branch="responsible-use/decide-whether-to-use-ai">
+    <summary aria-label="3 articles for Decide whether to use AI">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../responsible-use/decide-whether-to-use-ai/#core-concepts">Core concepts</a></li><li><a href="../../responsible-use/decide-whether-to-use-ai/#worked-example">Worked example</a></li><li><a href="../../responsible-use/decide-whether-to-use-ai/#practice">Practice</a></li><li><a href="../../responsible-use/decide-whether-to-use-ai/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ccao-f-governance-risk-privacy-and-responsible-claude-use.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Governance, Risk, Privacy, and Responsible Claude Use</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/identify-appropriate-and-inappropriate-use-cases.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify appropriate and inappropriate use cases</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/understand-the-ethical-implications-of-ai-usage.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Understand the ethical implications of AI usage</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../responsible-use/protect-data-and-confirm-authority/">Protect data and confirm authority</a>
+  <details class="article-branch" data-branch="responsible-use/protect-data-and-confirm-authority">
+    <summary aria-label="2 articles for Protect data and confirm authority">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../responsible-use/protect-data-and-confirm-authority/#core-concepts">Core concepts</a></li><li><a href="../../responsible-use/protect-data-and-confirm-authority/#worked-example">Worked example</a></li><li><a href="../../responsible-use/protect-data-and-confirm-authority/#practice">Practice</a></li><li><a href="../../responsible-use/protect-data-and-confirm-authority/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/apply-data-sensitivity-regulatory-and-privacy-considerations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply data sensitivity, regulatory, and privacy considerations</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCAO-F/follow-organizational-ai-policies-and-governance-standards.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_sidebar_article__lesson_measure-and-explain-the-results" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Follow organizational AI policies and governance standards</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../../">CCAO-F</a> <span aria-hidden="true">/</span> <a href="../">Workflow Design and Integration</a></nav><span><span class="page-kind">Self-study lesson · </span>19 of 26</span></div>
+    <article class="markdown" aria-labelledby="measure-and-explain-the-results">
+<h1 id="measure-and-explain-the-results">Measure and explain the results</h1>
+<p>Review lesson · 9 min</p>
+<p><strong>Drafting time fell by half. Did the team gain enough capacity to expand?</strong> Check the extra review, setup and correction work. Then compare the quality of accepted results on the same unit of work.</p>
+<p>Analyze a fictional reporting trial and prepare a short decision note for the sponsor.</p>
+<h2 id="core-concepts">Core concepts</h2>
+<h3 id="choose-a-common-denominator">Choose a common denominator</h3>
+<p>Use comparable cases and the same definition of completion. Count accepted deliverables, including those that required rework. Record how many tasks were attempted, deferred or abandoned so that a difficult case cannot disappear from the result.</p>
+<p>Separate one-time setup from recurring work. Measure active staff minutes, elapsed delay, first-pass acceptance and consequential errors. A change can improve one measure while making another worse.</p>
+<div class="table-frame" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th scope="col">Measure</th>
+<th scope="col">Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recurring effort per accepted item</td>
+<td>Draft, review and repair minutes divided by accepted items</td>
+</tr>
+<tr>
+<td>Net time saved in the trial</td>
+<td>Baseline effort minus assisted effort including setup</td>
+</tr>
+<tr>
+<td>First-pass acceptance</td>
+<td>Items accepted without revision divided by submitted items</td>
+</tr>
+<tr>
+<td>Break-even volume</td>
+<td>Setup minutes divided by recurring minutes saved per item, when savings are positive</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="explain-uncertainty">Explain uncertainty</h3>
+<p>A before-and-after comparison can be distorted by easier cases, different reviewers or a quieter week. Pair comparable tasks and use a stable review checklist. Keep a few hard cases in the evaluation. State the sample size and avoid presenting a short pilot as a guaranteed annual saving.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The team completes the same 20 routine summaries under both methods. Each item eventually passes review.</p>
+<div class="table-frame" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th scope="col">Staff minutes</th>
+<th scope="col">Current</th>
+<th scope="col">Assisted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drafting</td>
+<td>200</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>60</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Repair</td>
+<td>20</td>
+<td>30</td>
+</tr>
+<tr>
+<td>One-time setup</td>
+<td>0</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Recurring effort falls from 280 to 220 minutes. That is 14 versus 11 minutes per accepted summary. Setup reduces the first run’s net saving to 20 minutes. At three minutes saved per item, the team recovers 40 minutes of setup during the fourteenth item.</p>
+<p>First-pass acceptance falls from 18 of 20 to 16 of 20. That is 90% to 80%, a decline of ten percentage points. Recommend a second controlled trial focused on correction causes before expanding. A chart of drafting time alone would hide this trade-off.</p>
+<h2 id="practice">Practice</h2>
+<p>A different team previously spent 150 staff minutes on ten accepted reports. The assisted run uses 80 minutes drafting, 50 reviewing, 30 correcting and 20 setting up. Ten reports are accepted. Two material errors are caught before delivery.</p>
+<p>Compute recurring and first-run effort per report. Write a sponsor update that includes a next step.</p>
+<details class="answer"><summary>Check your answer</summary>
+<p>Recurring effort is 160 minutes, or 16 per report. Including setup gives 180 minutes, or 18 per report. The baseline was 15. There is no positive break-even volume at these recurring rates.</p>
+<p>“Across ten accepted reports, assisted work took one extra staff minute per report before setup. Reviewers caught two material errors. We will inspect those errors and retest the review process before recommending expansion.”</p>
+<p>Higher volume would multiply the current recurring loss. Recalculate only after changing and measuring the process.</p>
+<p><strong>Takeaway.</strong> Report the whole cost of accepted work alongside the evidence that quality held up.</p>
+<p class="answer-reading">Review on LearningPathX · Guide<br><a href="https://learningpathx.com/news/ccao-f-optimizing-claude-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_practice_continue__lesson_measure-and-explain-the-results" target="_blank" rel="noopener">Optimizing Claude Workflows for Efficiency and Effectiveness&nbsp;<span aria-hidden="true">↗</span></a></p></details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learningpathx.com/news/ccao-f-optimizing-claude-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_lesson_reference__measure-and-explain-the-results">Optimizing Claude Workflows for Efficiency and Effectiveness</a> <em>Guide</em></li>
+<li><a href="https://learningpathx.com/material/CCAO-F/optimize-workflows-for-efficiency-and-effectiveness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_lesson_reference__measure-and-explain-the-results">Optimize workflows for efficiency and effectiveness</a> <em>Material</em></li>
+<li><a href="https://learningpathx.com/material/CCAO-F/communicate-claude-s-value-and-limitations-to-stakeholders.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_lesson_reference__measure-and-explain-the-results">Communicate Claude's value and limitations to stakeholders</a> <em>Material</em></li>
+</ul>
+<p><a href="../#measure-and-explain-the-results">Back to Workflow Design and Integration</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../pilot-a-workflow-with-human-review/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Pilot a workflow with human review</span></a><a class="pager-link next" rel="next" href="../../configuration-and-knowledge/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Configuration and Knowledge Management</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More CCAO-F practice</strong>
+      <a href="https://learningpathx.com/learning-path/CCAO-F?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_learning_path__lesson_measure-and-explain-the-results" target="_blank" rel="noopener">View the CCAO-F learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>8 of 30 topics are free. The other 22 require an exam subscription. The website groups some topics differently from the six exam domains in this guide.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#core-concepts">Core concepts</a></li><li class="toc-level-3"><a href="#choose-a-common-denominator">Choose a common denominator</a></li><li class="toc-level-3"><a href="#explain-uncertainty">Explain uncertainty</a></li><li class="toc-level-2"><a href="#worked-example">Worked example</a></li><li class="toc-level-2"><a href="#practice">Practice</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../../">Certifications</a><a href="../../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../../">CCAO-F study guide</a><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">CCAO-F exam guide (PDF)&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccao-f_study_pack&amp;utm_content=pages_footer__lesson_measure-and-explain-the-results" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
