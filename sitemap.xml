@@ -52,4 +52,53 @@
   <url><loc>https://learningpathx.github.io/ccao-f-study-guide/notes/responsible-use/</loc></url>
   <url><loc>https://learningpathx.github.io/ccao-f-study-guide/notes/responsible-use/decide-whether-to-use-ai/</loc></url>
   <url><loc>https://learningpathx.github.io/ccao-f-study-guide/notes/responsible-use/protect-data-and-confirm-authority/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/processes/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/processes/trace-a-fix-from-work-item-to-customer/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/processes/define-a-delivery-metric-that-survives-review/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/processes/constrain-an-agent-writing-release-notes/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/source-control/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/source-control/review-a-copilot-change-on-the-right-branch/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/source-control/prove-a-repository-migration-is-complete/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/source-control/recover-one-file-without-losing-other-edits/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/identify-the-exact-release-package/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/reject-a-misleading-green-test-run/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/match-a-runner-to-its-workload/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/draw-the-critical-path-through-a-pipeline/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/separate-deployment-approval-from-automation/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/decide-when-to-expand-a-canary/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/separate-resource-creation-from-guest-state/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/pipelines/diagnose-delays-and-preserve-rollback-evidence/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/cases/checkout-canary/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/security/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/security/identify-the-caller-behind-a-deployment/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/security/verify-a-secret-rotation-end-to-end/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/security/match-a-security-finding-to-its-evidence/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/instrumentation/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/instrumentation/test-the-route-from-failure-to-alert/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/instrumentation/set-limits-on-an-incident-investigation/</loc></url>
+  <url><loc>https://learningpathx.github.io/az-401-study-guide/notes/instrumentation/check-an-ai-summary-against-request-traces/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/github-platform/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/github-platform/set-boundaries-for-a-business-assistant/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/github-platform/compare-model-quality-and-budget-limits/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/github-platform/plan-a-queue-in-github-projects/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/github-platform/connect-a-request-to-a-reviewed-change/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/copilot/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/copilot/choose-a-copilot-session-for-the-evidence/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/copilot/write-a-brief-that-another-person-can-check/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/copilot/recover-a-draft-from-a-checkpoint/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/copilot/review-a-custom-research-agent/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/workflows/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/workflows/design-a-feedback-triage-workflow/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/workflows/review-a-workflow-before-it-runs/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/workflows/limit-proposed-actions-and-critique-rounds/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/workflows/schedule-a-recurring-business-task/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/workflows/combine-a-reusable-skill-with-live-evidence/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/cases/feedback-brief/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/put-human-review-before-a-commitment/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/stop-a-run-without-repeating-its-effects/</loc></url>
+  <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/verify-the-outcome-of-a-completed-run/</loc></url>
 </urlset>
