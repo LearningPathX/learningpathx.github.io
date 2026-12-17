@@ -101,4 +101,38 @@
   <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/put-human-review-before-a-commitment/</loc></url>
   <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/stop-a-run-without-repeating-its-effects/</loc></url>
   <url><loc>https://learningpathx.github.io/gh-700-study-guide/notes/human-review/verify-the-outcome-of-a-completed-run/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/agents/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/agents/choose-who-controls-the-workflow/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/agents/put-required-checks-in-the-agent-loop/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/agents/stop-an-agent-that-keeps-searching/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/complete-a-messages-api-tool-turn/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/trace-what-crosses-the-application-boundary/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/reproduce-the-configuration-behind-a-release/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/recover-a-stalled-reservation/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/cases/reservation-timeout/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/claude-code/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/claude-code/reproduce-a-claude-code-session/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/claude-code/package-a-repeatable-code-review/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/evaluation/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/evaluation/calibrate-an-evaluation-against-human-labels/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/evaluation/find-the-first-incorrect-trace-event/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/models/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/models/budget-a-variable-generation/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/models/select-a-model-under-hard-limits/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/models/calculate-the-value-of-a-cache-hit/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/context/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/context/compress-a-session-without-losing-decisions/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/context/rewrite-a-prompt-from-a-failing-example/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/context/validate-a-structured-response-before-use/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/context/ground-each-claim-in-a-passage/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/safety/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/safety/keep-imported-text-out-of-the-control-path/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/safety/bind-approval-to-the-exact-action/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/safety/separate-client-identity-from-service-credentials/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/design-a-narrow-inventory-tool/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/connect-an-mcp-catalog-server/</loc></url>
+  <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/choose-between-a-skill-and-a-service/</loc></url>
 </urlset>

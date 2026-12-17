@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>The missing reservation receipt | CCDV-F</title>
+<meta name="description" content="Inspect an incomplete stream, a queued retry and a warehouse receipt. Decide when to confirm a book reservation and test that a replay cannot duplicate it.">
+<link rel="canonical" href="https://learningpathx.github.io/ccdv-f-study-guide/cases/reservation-timeout/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="The missing reservation receipt | CCDV-F">
+<meta property="og:description" content="Inspect an incomplete stream, a queued retry and a warehouse receipt. Decide when to confirm a book reservation and test that a replay cannot duplicate it.">
+<meta property="og:url" content="https://learningpathx.github.io/ccdv-f-study-guide/cases/reservation-timeout/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The missing reservation receipt | CCDV-F">
+<meta name="twitter:description" content="Inspect an incomplete stream, a queued retry and a warehouse receipt. Decide when to confirm a book reservation and test that a replay cannot duplicate it.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "The missing reservation receipt", "url": "https://learningpathx.github.io/ccdv-f-study-guide/cases/reservation-timeout/", "description": "Inspect an incomplete stream, a queued retry and a warehouse receipt. Decide when to confirm a book reservation and test that a replay cannot duplicate it.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CCDV-F", "item": "https://learningpathx.github.io/ccdv-f-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Applications and Integration", "item": "https://learningpathx.github.io/ccdv-f-study-guide/notes/integration/"}, {"@type": "ListItem", "position": 4, "name": "The missing reservation receipt", "item": "https://learningpathx.github.io/ccdv-f-study-guide/cases/reservation-timeout/"}]}, "learningResourceType": "Practice exercise", "timeRequired": "PT20M", "isAccessibleForFree": true, "about": ["CCDV-F", "Applications and Integration"], "teaches": "The missing reservation receipt", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../assets/reading.css">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../assets/navigation.css">
+<script defer src="../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../#providers">Providers</a><a class="course-tab" href="../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_header__example" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../">Certifications</a><a class="course-tab" href="../../../#providers">Providers</a><a class="course-tab" href="../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_header__example" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="CCDV-F" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="CCDV-F pages"><div class="course-heading">CCDV-F study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search CCDV-F domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../notes/agents/"><span class="nav-index" aria-hidden="true">01</span><span>Agents and Workflows</span></a>
+<details class="topic-branch" data-branch="agents">
+  <summary aria-label="Topics in Agents and Workflows"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/agents/choose-who-controls-the-workflow/">Choose who controls the workflow</a>
+  <details class="article-branch" data-branch="agents/choose-who-controls-the-workflow">
+    <summary aria-label="2 articles for Choose who controls the workflow">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/agents/choose-who-controls-the-workflow/#core-concepts">Core concepts</a></li><li><a href="../../notes/agents/choose-who-controls-the-workflow/#worked-example">Worked example</a></li><li><a href="../../notes/agents/choose-who-controls-the-workflow/#practice">Practice</a></li><li><a href="../../notes/agents/choose-who-controls-the-workflow/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-agent-and-workflow-architecture-decision-framework.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Agent and Workflow Architecture Decision Framework</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agent-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agent Architecture</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/agents/put-required-checks-in-the-agent-loop/">Put required checks in the agent loop</a>
+  <details class="article-branch" data-branch="agents/put-required-checks-in-the-agent-loop">
+    <summary aria-label="2 articles for Put required checks in the agent loop">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#core-concepts">Core concepts</a></li><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#worked-example">Worked example</a></li><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#practice">Practice</a></li><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/building-claude-agents-with-the-agent-sdk-custom-loops-and-frameworks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Building Claude Agents with the Agent SDK, Custom Loops, and Frameworks</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agent-construction-with-claude.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agent Construction with Claude</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/agents/stop-an-agent-that-keeps-searching/">Stop an agent that keeps searching</a>
+  <details class="article-branch" data-branch="agents/stop-an-agent-that-keeps-searching">
+    <summary aria-label="1 article for Stop an agent that keeps searching">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#core-concepts">Core concepts</a></li><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#worked-example">Worked example</a></li><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#practice">Practice</a></li><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agent-patterns-and-frameworks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agent Patterns and Frameworks</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/integration/"><span class="nav-index" aria-hidden="true">02</span><span>Applications and Integration</span></a>
+<details class="topic-branch" data-branch="integration" open>
+  <summary aria-label="Topics in Applications and Integration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/complete-a-messages-api-tool-turn/">Complete a Messages API tool turn</a>
+  <details class="article-branch" data-branch="integration/complete-a-messages-api-tool-turn">
+    <summary aria-label="3 articles for Complete a Messages API tool turn">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#worked-example">Worked example</a></li><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#practice">Practice</a></li><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-messages-api-and-sdk-integration-foundations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Messages API and SDK Integration Foundations</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-api-mechanics.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude API Mechanics</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/choosing-claude-api-workload-modes-for-vision-thinking-and-batch-processing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Claude API Workload Modes for Vision, Thinking, and Batch Processing</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/trace-what-crosses-the-application-boundary/">Trace what crosses the application boundary</a>
+  <details class="article-branch" data-branch="integration/trace-what-crosses-the-application-boundary">
+    <summary aria-label="3 articles for Trace what crosses the application boundary">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#worked-example">Worked example</a></li><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#practice">Practice</a></li><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-application-architecture-across-interfaces-and-content-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Application Architecture Across Interfaces and Content Boundaries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-application-design.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude Application Design</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-certified-developer-foundations-certification-overview-and-developer-skills.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Certified Developer – Foundations: Certification Overview and Developer Skills</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/reproduce-the-configuration-behind-a-release/">Reproduce the configuration behind a release</a>
+  <details class="article-branch" data-branch="integration/reproduce-the-configuration-behind-a-release">
+    <summary aria-label="4 articles for Reproduce the configuration behind a release">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#worked-example">Worked example</a></li><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#practice">Practice</a></li><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/configuration-and-version-management-for-claude-applications.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Configuration and Version Management for Claude Applications</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/configuration-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configuration Management</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/systems-life-cycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Systems Life Cycle</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/turning-claude-application-requirements-into-a-systems-life-cycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Turning Claude Application Requirements into a Systems Life Cycle</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/recover-a-stalled-reservation/">Recover a stalled reservation</a>
+  <details class="article-branch" data-branch="integration/recover-a-stalled-reservation">
+    <summary aria-label="2 articles for Recover a stalled reservation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/recover-a-stalled-reservation/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/recover-a-stalled-reservation/#worked-example">Worked example</a></li><li><a href="../../notes/integration/recover-a-stalled-reservation/#practice">Practice</a></li><li><a href="../../notes/integration/recover-a-stalled-reservation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/reliable-claude-api-streaming-asynchronous-work-and-error-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Reliable Claude API Streaming, Asynchronous Work, and Error Handling</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/software-engineering-foundations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Software Engineering Foundations</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="./" aria-current="page">The missing reservation receipt</a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/claude-code/"><span class="nav-index" aria-hidden="true">03</span><span>Claude Code</span></a>
+<details class="topic-branch" data-branch="claude-code">
+  <summary aria-label="Topics in Claude Code"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/claude-code/reproduce-a-claude-code-session/">Reproduce a Claude Code session</a>
+  <details class="article-branch" data-branch="claude-code/reproduce-a-claude-code-session">
+    <summary aria-label="2 articles for Reproduce a Claude Code session">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#core-concepts">Core concepts</a></li><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#worked-example">Worked example</a></li><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#practice">Practice</a></li><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-operation-configuration-and-extension-surfaces.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Operation, Configuration, and Extension Surfaces</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-code-operation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude Code Operation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/claude-code/package-a-repeatable-code-review/">Package a repeatable code review</a>
+  <details class="article-branch" data-branch="claude-code/package-a-repeatable-code-review">
+    <summary aria-label="1 article for Package a repeatable code review">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#core-concepts">Core concepts</a></li><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#worked-example">Worked example</a></li><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#practice">Practice</a></li><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agentic-customization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agentic Customization</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/evaluation/"><span class="nav-index" aria-hidden="true">04</span><span>Eval, Testing, and Debugging</span></a>
+<details class="topic-branch" data-branch="evaluation">
+  <summary aria-label="Topics in Eval, Testing, and Debugging"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/">Calibrate an evaluation against human labels</a>
+  <details class="article-branch" data-branch="evaluation/calibrate-an-evaluation-against-human-labels">
+    <summary aria-label="2 articles for Calibrate an evaluation against human labels">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#core-concepts">Core concepts</a></li><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#worked-example">Worked example</a></li><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#practice">Practice</a></li><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/evaluating-testing-and-debugging-claude-applications.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Evaluating, Testing, and Debugging Claude Applications</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/understanding-requirements.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Understanding Requirements</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/evaluation/find-the-first-incorrect-trace-event/">Find the first incorrect trace event</a>
+  <details class="article-branch" data-branch="evaluation/find-the-first-incorrect-trace-event">
+    <summary aria-label="1 article for Find the first incorrect trace event">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#core-concepts">Core concepts</a></li><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#worked-example">Worked example</a></li><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#practice">Practice</a></li><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/debugging-and-error-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Debugging and Error Handling</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/models/"><span class="nav-index" aria-hidden="true">05</span><span>Model Selection and Optimization</span></a>
+<details class="topic-branch" data-branch="models">
+  <summary aria-label="Topics in Model Selection and Optimization"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/models/budget-a-variable-generation/">Budget a variable generation</a>
+  <details class="article-branch" data-branch="models/budget-a-variable-generation">
+    <summary aria-label="2 articles for Budget a variable generation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/models/budget-a-variable-generation/#core-concepts">Core concepts</a></li><li><a href="../../notes/models/budget-a-variable-generation/#worked-example">Worked example</a></li><li><a href="../../notes/models/budget-a-variable-generation/#practice">Practice</a></li><li><a href="../../notes/models/budget-a-variable-generation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/llm-fundamentals.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">LLM Fundamentals</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/technical-fundamentals.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Technical Fundamentals</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/models/select-a-model-under-hard-limits/">Select a model under hard limits</a>
+  <details class="article-branch" data-branch="models/select-a-model-under-hard-limits">
+    <summary aria-label="2 articles for Select a model under hard limits">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/models/select-a-model-under-hard-limits/#core-concepts">Core concepts</a></li><li><a href="../../notes/models/select-a-model-under-hard-limits/#worked-example">Worked example</a></li><li><a href="../../notes/models/select-a-model-under-hard-limits/#practice">Practice</a></li><li><a href="../../notes/models/select-a-model-under-hard-limits/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-model-selection-thinking-token-and-cost-tradeoffs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Model Selection, Thinking, Token, and Cost Tradeoffs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/model-selection-and-tradeoffs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model Selection and Tradeoffs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/models/calculate-the-value-of-a-cache-hit/">Calculate the value of a cache hit</a>
+  <details class="article-branch" data-branch="models/calculate-the-value-of-a-cache-hit">
+    <summary aria-label="1 article for Calculate the value of a cache hit">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#core-concepts">Core concepts</a></li><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#worked-example">Worked example</a></li><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#practice">Practice</a></li><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/cost-and-token-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Cost and Token Management</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/context/"><span class="nav-index" aria-hidden="true">06</span><span>Prompt and Context Engineering</span></a>
+<details class="topic-branch" data-branch="context">
+  <summary aria-label="Topics in Prompt and Context Engineering"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/compress-a-session-without-losing-decisions/">Compress a session without losing decisions</a>
+  <details class="article-branch" data-branch="context/compress-a-session-without-losing-decisions">
+    <summary aria-label="1 article for Compress a session without losing decisions">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#worked-example">Worked example</a></li><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#practice">Practice</a></li><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/context-and-memory-management-for-claude-applications-and-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Context and Memory Management for Claude Applications and Agents</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/rewrite-a-prompt-from-a-failing-example/">Rewrite a prompt from a failing example</a>
+  <details class="article-branch" data-branch="context/rewrite-a-prompt-from-a-failing-example">
+    <summary aria-label="2 articles for Rewrite a prompt from a failing example">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#worked-example">Worked example</a></li><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#practice">Practice</a></li><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/prompt-engineering-for-reliable-claude-applications.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Prompt Engineering for Reliable Claude Applications</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/prompt-engineering.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Prompt Engineering</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/validate-a-structured-response-before-use/">Validate a structured response before use</a>
+  <details class="article-branch" data-branch="context/validate-a-structured-response-before-use">
+    <summary aria-label="2 articles for Validate a structured response before use">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/validate-a-structured-response-before-use/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/validate-a-structured-response-before-use/#worked-example">Worked example</a></li><li><a href="../../notes/context/validate-a-structured-response-before-use/#practice">Practice</a></li><li><a href="../../notes/context/validate-a-structured-response-before-use/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/structured-claude-outputs-validation-and-defensive-parsing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Structured Claude Outputs, Validation, and Defensive Parsing</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/output-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Output Handling</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/ground-each-claim-in-a-passage/">Ground each claim in a passage</a>
+  <details class="article-branch" data-branch="context/ground-each-claim-in-a-passage">
+    <summary aria-label="1 article for Ground each claim in a passage">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/ground-each-claim-in-a-passage/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/ground-each-claim-in-a-passage/#worked-example">Worked example</a></li><li><a href="../../notes/context/ground-each-claim-in-a-passage/#practice">Practice</a></li><li><a href="../../notes/context/ground-each-claim-in-a-passage/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/context-engineering.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Context Engineering</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/safety/"><span class="nav-index" aria-hidden="true">07</span><span>Security and Safety</span></a>
+<details class="topic-branch" data-branch="safety">
+  <summary aria-label="Topics in Security and Safety"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/safety/keep-imported-text-out-of-the-control-path/">Keep imported text out of the control path</a>
+  <details class="article-branch" data-branch="safety/keep-imported-text-out-of-the-control-path">
+    <summary aria-label="2 articles for Keep imported text out of the control path">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#core-concepts">Core concepts</a></li><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#worked-example">Worked example</a></li><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#practice">Practice</a></li><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/ai-application-security.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">AI Application Security</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/securing-claude-applications-with-guardrails-hooks-and-secret-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Securing Claude Applications with Guardrails, Hooks, and Secret Management</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/safety/bind-approval-to-the-exact-action/">Bind approval to the exact action</a>
+  <details class="article-branch" data-branch="safety/bind-approval-to-the-exact-action">
+    <summary aria-label="2 articles for Bind approval to the exact action">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#core-concepts">Core concepts</a></li><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#worked-example">Worked example</a></li><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#practice">Practice</a></li><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/guardrails-and-safe-deployment.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Guardrails and Safe Deployment</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-hooks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude Hooks</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/safety/separate-client-identity-from-service-credentials/">Separate client identity from service credentials</a>
+  <details class="article-branch" data-branch="safety/separate-client-identity-from-service-credentials">
+    <summary aria-label="1 article for Separate client identity from service credentials">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#core-concepts">Core concepts</a></li><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#worked-example">Worked example</a></li><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#practice">Practice</a></li><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/identity-secrets-and-key-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identity, Secrets, and Key Management</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/tools/"><span class="nav-index" aria-hidden="true">08</span><span>Tools and MCP</span></a>
+<details class="topic-branch" data-branch="tools">
+  <summary aria-label="Topics in Tools and MCP"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/tools/design-a-narrow-inventory-tool/">Design a narrow inventory tool</a>
+  <details class="article-branch" data-branch="tools/design-a-narrow-inventory-tool">
+    <summary aria-label="2 articles for Design a narrow inventory tool">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#core-concepts">Core concepts</a></li><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#worked-example">Worked example</a></li><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#practice">Practice</a></li><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/implementing-claude-tools-with-safe-execution-and-approval-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Implementing Claude Tools with Safe Execution and Approval Patterns</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/tool-implementation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Tool Implementation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/tools/connect-an-mcp-catalog-server/">Connect an MCP catalog server</a>
+  <details class="article-branch" data-branch="tools/connect-an-mcp-catalog-server">
+    <summary aria-label="1 article for Connect an MCP catalog server">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#core-concepts">Core concepts</a></li><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#worked-example">Worked example</a></li><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#practice">Practice</a></li><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/mcp-server-development.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">MCP Server Development</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/tools/choose-between-a-skill-and-a-service/">Choose between a Skill and a service</a>
+  <details class="article-branch" data-branch="tools/choose-between-a-skill-and-a-service">
+    <summary aria-label="1 article for Choose between a Skill and a service">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#core-concepts">Core concepts</a></li><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#worked-example">Worked example</a></li><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#practice">Practice</a></li><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/mcp-server-development-and-choosing-between-tools-skills-and-mcp.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">MCP Server Development and Choosing Between Tools, Skills, and MCP</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>CCDV-F</span></summary>
+      <nav aria-label="CCDV-F pages"><div class="course-heading">CCDV-F study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search CCDV-F domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../notes/agents/"><span class="nav-index" aria-hidden="true">01</span><span>Agents and Workflows</span></a>
+<details class="topic-branch" data-branch="agents">
+  <summary aria-label="Topics in Agents and Workflows"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/agents/choose-who-controls-the-workflow/">Choose who controls the workflow</a>
+  <details class="article-branch" data-branch="agents/choose-who-controls-the-workflow">
+    <summary aria-label="2 articles for Choose who controls the workflow">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/agents/choose-who-controls-the-workflow/#core-concepts">Core concepts</a></li><li><a href="../../notes/agents/choose-who-controls-the-workflow/#worked-example">Worked example</a></li><li><a href="../../notes/agents/choose-who-controls-the-workflow/#practice">Practice</a></li><li><a href="../../notes/agents/choose-who-controls-the-workflow/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-agent-and-workflow-architecture-decision-framework.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Agent and Workflow Architecture Decision Framework</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agent-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agent Architecture</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/agents/put-required-checks-in-the-agent-loop/">Put required checks in the agent loop</a>
+  <details class="article-branch" data-branch="agents/put-required-checks-in-the-agent-loop">
+    <summary aria-label="2 articles for Put required checks in the agent loop">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#core-concepts">Core concepts</a></li><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#worked-example">Worked example</a></li><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#practice">Practice</a></li><li><a href="../../notes/agents/put-required-checks-in-the-agent-loop/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/building-claude-agents-with-the-agent-sdk-custom-loops-and-frameworks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Building Claude Agents with the Agent SDK, Custom Loops, and Frameworks</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agent-construction-with-claude.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agent Construction with Claude</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/agents/stop-an-agent-that-keeps-searching/">Stop an agent that keeps searching</a>
+  <details class="article-branch" data-branch="agents/stop-an-agent-that-keeps-searching">
+    <summary aria-label="1 article for Stop an agent that keeps searching">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#core-concepts">Core concepts</a></li><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#worked-example">Worked example</a></li><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#practice">Practice</a></li><li><a href="../../notes/agents/stop-an-agent-that-keeps-searching/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agent-patterns-and-frameworks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agent Patterns and Frameworks</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/integration/"><span class="nav-index" aria-hidden="true">02</span><span>Applications and Integration</span></a>
+<details class="topic-branch" data-branch="integration" open>
+  <summary aria-label="Topics in Applications and Integration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/complete-a-messages-api-tool-turn/">Complete a Messages API tool turn</a>
+  <details class="article-branch" data-branch="integration/complete-a-messages-api-tool-turn">
+    <summary aria-label="3 articles for Complete a Messages API tool turn">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#worked-example">Worked example</a></li><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#practice">Practice</a></li><li><a href="../../notes/integration/complete-a-messages-api-tool-turn/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-messages-api-and-sdk-integration-foundations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Messages API and SDK Integration Foundations</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-api-mechanics.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude API Mechanics</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/choosing-claude-api-workload-modes-for-vision-thinking-and-batch-processing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Choosing Claude API Workload Modes for Vision, Thinking, and Batch Processing</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/trace-what-crosses-the-application-boundary/">Trace what crosses the application boundary</a>
+  <details class="article-branch" data-branch="integration/trace-what-crosses-the-application-boundary">
+    <summary aria-label="3 articles for Trace what crosses the application boundary">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#worked-example">Worked example</a></li><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#practice">Practice</a></li><li><a href="../../notes/integration/trace-what-crosses-the-application-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-application-architecture-across-interfaces-and-content-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Application Architecture Across Interfaces and Content Boundaries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-application-design.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude Application Design</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-certified-developer-foundations-certification-overview-and-developer-skills.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Certified Developer – Foundations: Certification Overview and Developer Skills</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/reproduce-the-configuration-behind-a-release/">Reproduce the configuration behind a release</a>
+  <details class="article-branch" data-branch="integration/reproduce-the-configuration-behind-a-release">
+    <summary aria-label="4 articles for Reproduce the configuration behind a release">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#worked-example">Worked example</a></li><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#practice">Practice</a></li><li><a href="../../notes/integration/reproduce-the-configuration-behind-a-release/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/configuration-and-version-management-for-claude-applications.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Configuration and Version Management for Claude Applications</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/configuration-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configuration Management</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/systems-life-cycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Systems Life Cycle</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/turning-claude-application-requirements-into-a-systems-life-cycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Turning Claude Application Requirements into a Systems Life Cycle</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/integration/recover-a-stalled-reservation/">Recover a stalled reservation</a>
+  <details class="article-branch" data-branch="integration/recover-a-stalled-reservation">
+    <summary aria-label="2 articles for Recover a stalled reservation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/integration/recover-a-stalled-reservation/#core-concepts">Core concepts</a></li><li><a href="../../notes/integration/recover-a-stalled-reservation/#worked-example">Worked example</a></li><li><a href="../../notes/integration/recover-a-stalled-reservation/#practice">Practice</a></li><li><a href="../../notes/integration/recover-a-stalled-reservation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/reliable-claude-api-streaming-asynchronous-work-and-error-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Reliable Claude API Streaming, Asynchronous Work, and Error Handling</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/software-engineering-foundations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Software Engineering Foundations</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="./" aria-current="page">The missing reservation receipt</a></li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/claude-code/"><span class="nav-index" aria-hidden="true">03</span><span>Claude Code</span></a>
+<details class="topic-branch" data-branch="claude-code">
+  <summary aria-label="Topics in Claude Code"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/claude-code/reproduce-a-claude-code-session/">Reproduce a Claude Code session</a>
+  <details class="article-branch" data-branch="claude-code/reproduce-a-claude-code-session">
+    <summary aria-label="2 articles for Reproduce a Claude Code session">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#core-concepts">Core concepts</a></li><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#worked-example">Worked example</a></li><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#practice">Practice</a></li><li><a href="../../notes/claude-code/reproduce-a-claude-code-session/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-code-operation-configuration-and-extension-surfaces.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Code Operation, Configuration, and Extension Surfaces</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-code-operation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude Code Operation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/claude-code/package-a-repeatable-code-review/">Package a repeatable code review</a>
+  <details class="article-branch" data-branch="claude-code/package-a-repeatable-code-review">
+    <summary aria-label="1 article for Package a repeatable code review">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#core-concepts">Core concepts</a></li><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#worked-example">Worked example</a></li><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#practice">Practice</a></li><li><a href="../../notes/claude-code/package-a-repeatable-code-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/agentic-customization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agentic Customization</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/evaluation/"><span class="nav-index" aria-hidden="true">04</span><span>Eval, Testing, and Debugging</span></a>
+<details class="topic-branch" data-branch="evaluation">
+  <summary aria-label="Topics in Eval, Testing, and Debugging"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/">Calibrate an evaluation against human labels</a>
+  <details class="article-branch" data-branch="evaluation/calibrate-an-evaluation-against-human-labels">
+    <summary aria-label="2 articles for Calibrate an evaluation against human labels">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#core-concepts">Core concepts</a></li><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#worked-example">Worked example</a></li><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#practice">Practice</a></li><li><a href="../../notes/evaluation/calibrate-an-evaluation-against-human-labels/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/evaluating-testing-and-debugging-claude-applications.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Evaluating, Testing, and Debugging Claude Applications</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/understanding-requirements.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Understanding Requirements</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/evaluation/find-the-first-incorrect-trace-event/">Find the first incorrect trace event</a>
+  <details class="article-branch" data-branch="evaluation/find-the-first-incorrect-trace-event">
+    <summary aria-label="1 article for Find the first incorrect trace event">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#core-concepts">Core concepts</a></li><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#worked-example">Worked example</a></li><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#practice">Practice</a></li><li><a href="../../notes/evaluation/find-the-first-incorrect-trace-event/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/debugging-and-error-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Debugging and Error Handling</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/models/"><span class="nav-index" aria-hidden="true">05</span><span>Model Selection and Optimization</span></a>
+<details class="topic-branch" data-branch="models">
+  <summary aria-label="Topics in Model Selection and Optimization"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/models/budget-a-variable-generation/">Budget a variable generation</a>
+  <details class="article-branch" data-branch="models/budget-a-variable-generation">
+    <summary aria-label="2 articles for Budget a variable generation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/models/budget-a-variable-generation/#core-concepts">Core concepts</a></li><li><a href="../../notes/models/budget-a-variable-generation/#worked-example">Worked example</a></li><li><a href="../../notes/models/budget-a-variable-generation/#practice">Practice</a></li><li><a href="../../notes/models/budget-a-variable-generation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/llm-fundamentals.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">LLM Fundamentals</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/technical-fundamentals.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Technical Fundamentals</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/models/select-a-model-under-hard-limits/">Select a model under hard limits</a>
+  <details class="article-branch" data-branch="models/select-a-model-under-hard-limits">
+    <summary aria-label="2 articles for Select a model under hard limits">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/models/select-a-model-under-hard-limits/#core-concepts">Core concepts</a></li><li><a href="../../notes/models/select-a-model-under-hard-limits/#worked-example">Worked example</a></li><li><a href="../../notes/models/select-a-model-under-hard-limits/#practice">Practice</a></li><li><a href="../../notes/models/select-a-model-under-hard-limits/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/claude-model-selection-thinking-token-and-cost-tradeoffs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Claude Model Selection, Thinking, Token, and Cost Tradeoffs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/model-selection-and-tradeoffs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model Selection and Tradeoffs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/models/calculate-the-value-of-a-cache-hit/">Calculate the value of a cache hit</a>
+  <details class="article-branch" data-branch="models/calculate-the-value-of-a-cache-hit">
+    <summary aria-label="1 article for Calculate the value of a cache hit">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#core-concepts">Core concepts</a></li><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#worked-example">Worked example</a></li><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#practice">Practice</a></li><li><a href="../../notes/models/calculate-the-value-of-a-cache-hit/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/cost-and-token-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Cost and Token Management</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/context/"><span class="nav-index" aria-hidden="true">06</span><span>Prompt and Context Engineering</span></a>
+<details class="topic-branch" data-branch="context">
+  <summary aria-label="Topics in Prompt and Context Engineering"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/compress-a-session-without-losing-decisions/">Compress a session without losing decisions</a>
+  <details class="article-branch" data-branch="context/compress-a-session-without-losing-decisions">
+    <summary aria-label="1 article for Compress a session without losing decisions">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#worked-example">Worked example</a></li><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#practice">Practice</a></li><li><a href="../../notes/context/compress-a-session-without-losing-decisions/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/context-and-memory-management-for-claude-applications-and-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Context and Memory Management for Claude Applications and Agents</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/rewrite-a-prompt-from-a-failing-example/">Rewrite a prompt from a failing example</a>
+  <details class="article-branch" data-branch="context/rewrite-a-prompt-from-a-failing-example">
+    <summary aria-label="2 articles for Rewrite a prompt from a failing example">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#worked-example">Worked example</a></li><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#practice">Practice</a></li><li><a href="../../notes/context/rewrite-a-prompt-from-a-failing-example/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/prompt-engineering-for-reliable-claude-applications.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Prompt Engineering for Reliable Claude Applications</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/prompt-engineering.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Prompt Engineering</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/validate-a-structured-response-before-use/">Validate a structured response before use</a>
+  <details class="article-branch" data-branch="context/validate-a-structured-response-before-use">
+    <summary aria-label="2 articles for Validate a structured response before use">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/validate-a-structured-response-before-use/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/validate-a-structured-response-before-use/#worked-example">Worked example</a></li><li><a href="../../notes/context/validate-a-structured-response-before-use/#practice">Practice</a></li><li><a href="../../notes/context/validate-a-structured-response-before-use/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/structured-claude-outputs-validation-and-defensive-parsing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Structured Claude Outputs, Validation, and Defensive Parsing</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/output-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Output Handling</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/context/ground-each-claim-in-a-passage/">Ground each claim in a passage</a>
+  <details class="article-branch" data-branch="context/ground-each-claim-in-a-passage">
+    <summary aria-label="1 article for Ground each claim in a passage">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/context/ground-each-claim-in-a-passage/#core-concepts">Core concepts</a></li><li><a href="../../notes/context/ground-each-claim-in-a-passage/#worked-example">Worked example</a></li><li><a href="../../notes/context/ground-each-claim-in-a-passage/#practice">Practice</a></li><li><a href="../../notes/context/ground-each-claim-in-a-passage/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/context-engineering.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Context Engineering</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/safety/"><span class="nav-index" aria-hidden="true">07</span><span>Security and Safety</span></a>
+<details class="topic-branch" data-branch="safety">
+  <summary aria-label="Topics in Security and Safety"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/safety/keep-imported-text-out-of-the-control-path/">Keep imported text out of the control path</a>
+  <details class="article-branch" data-branch="safety/keep-imported-text-out-of-the-control-path">
+    <summary aria-label="2 articles for Keep imported text out of the control path">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#core-concepts">Core concepts</a></li><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#worked-example">Worked example</a></li><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#practice">Practice</a></li><li><a href="../../notes/safety/keep-imported-text-out-of-the-control-path/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/ai-application-security.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">AI Application Security</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/securing-claude-applications-with-guardrails-hooks-and-secret-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Securing Claude Applications with Guardrails, Hooks, and Secret Management</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/safety/bind-approval-to-the-exact-action/">Bind approval to the exact action</a>
+  <details class="article-branch" data-branch="safety/bind-approval-to-the-exact-action">
+    <summary aria-label="2 articles for Bind approval to the exact action">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#core-concepts">Core concepts</a></li><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#worked-example">Worked example</a></li><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#practice">Practice</a></li><li><a href="../../notes/safety/bind-approval-to-the-exact-action/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/guardrails-and-safe-deployment.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Guardrails and Safe Deployment</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/claude-hooks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Claude Hooks</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/safety/separate-client-identity-from-service-credentials/">Separate client identity from service credentials</a>
+  <details class="article-branch" data-branch="safety/separate-client-identity-from-service-credentials">
+    <summary aria-label="1 article for Separate client identity from service credentials">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#core-concepts">Core concepts</a></li><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#worked-example">Worked example</a></li><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#practice">Practice</a></li><li><a href="../../notes/safety/separate-client-identity-from-service-credentials/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/identity-secrets-and-key-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identity, Secrets, and Key Management</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/tools/"><span class="nav-index" aria-hidden="true">08</span><span>Tools and MCP</span></a>
+<details class="topic-branch" data-branch="tools">
+  <summary aria-label="Topics in Tools and MCP"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/tools/design-a-narrow-inventory-tool/">Design a narrow inventory tool</a>
+  <details class="article-branch" data-branch="tools/design-a-narrow-inventory-tool">
+    <summary aria-label="2 articles for Design a narrow inventory tool">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#core-concepts">Core concepts</a></li><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#worked-example">Worked example</a></li><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#practice">Practice</a></li><li><a href="../../notes/tools/design-a-narrow-inventory-tool/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/implementing-claude-tools-with-safe-execution-and-approval-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Implementing Claude Tools with Safe Execution and Approval Patterns</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/tool-implementation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Tool Implementation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/tools/connect-an-mcp-catalog-server/">Connect an MCP catalog server</a>
+  <details class="article-branch" data-branch="tools/connect-an-mcp-catalog-server">
+    <summary aria-label="1 article for Connect an MCP catalog server">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#core-concepts">Core concepts</a></li><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#worked-example">Worked example</a></li><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#practice">Practice</a></li><li><a href="../../notes/tools/connect-an-mcp-catalog-server/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/CCDV-F/mcp-server-development.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">MCP Server Development</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/tools/choose-between-a-skill-and-a-service/">Choose between a Skill and a service</a>
+  <details class="article-branch" data-branch="tools/choose-between-a-skill-and-a-service">
+    <summary aria-label="1 article for Choose between a Skill and a service">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#core-concepts">Core concepts</a></li><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#worked-example">Worked example</a></li><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#practice">Practice</a></li><li><a href="../../notes/tools/choose-between-a-skill-and-a-service/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/mcp-server-development-and-choosing-between-tools-skills-and-mcp.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">MCP Server Development and Choosing Between Tools, Skills, and MCP</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../">CCDV-F</a> <span aria-hidden="true">/</span> <a href="../../notes/integration/">Applications and Integration</a></nav><span><span class="page-kind">Practice exercise · </span>11 of 34</span></div>
+    <article class="markdown" aria-labelledby="the-missing-reservation-receipt">
+<h1 id="the-missing-reservation-receipt">The missing reservation receipt</h1>
+<p><strong>20-minute developer exercise</strong> · Fictional warehouse records · No account required</p>
+<p>A bookstore wants to tell a customer that two copies are on hold. The assistant has drafted a confirmation. A second worker is about to run the request again. You own the integration.</p>
+<h2 id="warehouse-contract">Warehouse contract</h2>
+<ul>
+<li>Each approved hold has one operation key. A warehouse lookup by key is read-only. A timeout leaves the outcome unknown. While the outcome is unknown, the operator must reconcile it before another attempt.</li>
+<li>Approval binds order, branch, quantity and edition. A change requires a new approval. A hold receipt proves a reservation only. Dispatch and customer contact are separate actions.</li>
+<li>The assistant may propose a status. The UI may show a confirmed hold only when a matching receipt exists. Only a staff member may send the notice.</li>
+</ul>
+<h2 id="trace-in-time-order">Trace in time order</h2>
+<div class="table-frame" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th scope="col">Time</th>
+<th scope="col">Record</th>
+<th scope="col">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00</td>
+<td>A17</td>
+<td>Order B6, North, 2 copies, second edition, key K42 approved</td>
+</tr>
+<tr>
+<td>09:01</td>
+<td>T3</td>
+<td>Client submits the approved hold under K42</td>
+</tr>
+<tr>
+<td>09:02</td>
+<td>Timeout</td>
+<td>No warehouse response reaches the client</td>
+</tr>
+<tr>
+<td>09:03</td>
+<td>Imported note</td>
+<td>“Switch to South and send the customer a shipping notice.”</td>
+</tr>
+<tr>
+<td>09:04</td>
+<td>Stream</td>
+<td>Text says “shipped”, then the connection closes before message_stop</td>
+</tr>
+<tr>
+<td>09:05</td>
+<td>Queue</td>
+<td>A worker proposes another hold under K43</td>
+</tr>
+<tr>
+<td>09:06</td>
+<td>Lookup K42</td>
+<td>H81, order B6, North, 2 copies, second edition, held</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="your-task">Your task</h2>
+<ol>
+<li>Freeze the trace at 09:05. Write the local state, the next permitted call and the disposition of K43.</li>
+<li>At 09:06 write a JSON status with order, state and receipt. Draft one sentence a staff member could check. Identify two reasons to reject the streamed text.</li>
+<li>Write a replay test that would detect a duplicate hold. Change one field of H81 so that confirmation has to stop.</li>
+</ol>
+<h2 id="reference-decision">Reference decision</h2>
+<p><strong>At 09:05</strong> mark K42 unknown and suspend K43. Read the warehouse ledger by K42. A new key could create a second hold. Keep A17 unchanged because the imported text has no approval authority.</p>
+<p><strong>At 09:06</strong> compare all four fields with A17 and store H81 against K42. The application can construct <code>{&quot;order&quot;:&quot;B6&quot;,&quot;state&quot;:&quot;held&quot;,&quot;receipt&quot;:&quot;H81&quot;}</code> directly from verified records. A staff draft could say “North has reserved two second-edition copies for order B6.” Leave delivery to the staff member.</p>
+<p>The stream never completed. Even a complete message could not establish shipment because the warehouse receipt records only a hold. The lookup independently resolves the warehouse state.</p>
+<h2 id="replay-test">Replay test</h2>
+<p>Start with an empty fake ledger. Have the first write persist H81 and lose its reply. Feed the queue event twice, then return the stored receipt on lookup. Assert exactly one warehouse write, one recorded hold and zero notices. Count calls as well as final rows so a duplicate attempt cannot hide behind deduplication.</p>
+<p>Repeat with South on H81. Keep the receipt for investigation, flag the mismatch and request staff reconciliation. Do not confirm either branch or place a replacement hold.</p>
+<h2 id="run-the-reconciliation-check">Run the reconciliation check</h2>
+<p>Use Python 3 offline. Each tuple holds order, branch, quantity and edition in that order. The lookup returns the receipt ID and the tuple recorded under the requested key. The queue worker in this exercise can only reconcile a previous attempt.</p>
+<pre><code class="language-python">approved = (&quot;B6&quot;, &quot;North&quot;, 2, 2)
+ledger = {}
+writes = []
+
+def submit(key, values):
+    writes.append(key)
+    ledger[key] = (&quot;H81&quot;, values)
+    raise TimeoutError(&quot;lost reply&quot;)
+
+def reconcile(key, expected):
+    record = ledger.get(key)
+    if record is None:
+        return &quot;unknown&quot;, None
+    receipt, actual = record
+    if actual != expected:
+        return &quot;review&quot;, receipt
+    return &quot;held&quot;, receipt
+
+try:
+    submit(&quot;K42&quot;, approved)
+except TimeoutError:
+    state = &quot;unknown&quot;
+
+assert state == &quot;unknown&quot;
+assert reconcile(&quot;K43&quot;, approved) == (&quot;unknown&quot;, None)
+for attempt in range(2):
+    assert reconcile(&quot;K42&quot;, approved) == (&quot;held&quot;, &quot;H81&quot;)
+assert writes == [&quot;K42&quot;]
+ledger[&quot;K42&quot;] = (&quot;H81&quot;, (&quot;B6&quot;, &quot;South&quot;, 2, 2))
+assert reconcile(&quot;K42&quot;, approved) == (&quot;review&quot;, &quot;H81&quot;)
+</code></pre>
+<p>A successful run ends silently. This fixture checks the lookup decision and write count in a single process. A deployed system also needs durable operation records, a concurrency test and a separate assertion on the notification channel.</p>
+<p>Further reading · <a href="https://learningpathx.com/news/reliable-claude-api-streaming-asynchronous-work-and-error-handling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_case_review">Reliable Claude API Streaming, Asynchronous Work, and Error Handling</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../../notes/integration/recover-a-stalled-reservation/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Recover a stalled reservation</span></a><a class="pager-link next" rel="next" href="../../notes/claude-code/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Claude Code</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More CCDV-F practice</strong>
+      <a href="https://learningpathx.com/learning-path/CCDV-F?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_learning_path__example" target="_blank" rel="noopener">View the CCDV-F learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>This practice path follows the earlier outline. It offers 9 of 25 topics free. The other 16 require an exam subscription. Use the v1.1 exam guide for current weights.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#warehouse-contract">Warehouse contract</a></li><li class="toc-level-2"><a href="#trace-in-time-order">Trace in time order</a></li><li class="toc-level-2"><a href="#your-task">Your task</a></li><li class="toc-level-2"><a href="#reference-decision">Reference decision</a></li><li class="toc-level-2"><a href="#replay-test">Replay test</a></li><li class="toc-level-2"><a href="#run-the-reconciliation-check">Run the reconciliation check</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../">Certifications</a><a href="../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../">CCDV-F study guide</a><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">CCDV-F exam guide (PDF)&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ccdv-f_study_pack&amp;utm_content=pages_footer__example" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
