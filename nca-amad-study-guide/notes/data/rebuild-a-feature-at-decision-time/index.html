@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Rebuild a feature at decision time | NCA-AMAD</title>
+<meta name="description" content="Could this value have been known at scoring time? Recreate the features with the same cutoff, availability rules and units as the live decision.">
+<link rel="canonical" href="https://learningpathx.github.io/nca-amad-study-guide/notes/data/rebuild-a-feature-at-decision-time/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Rebuild a feature at decision time | NCA-AMAD">
+<meta property="og:description" content="Could this value have been known at scoring time? Recreate the features with the same cutoff, availability rules and units as the live decision.">
+<meta property="og:url" content="https://learningpathx.github.io/nca-amad-study-guide/notes/data/rebuild-a-feature-at-decision-time/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rebuild a feature at decision time | NCA-AMAD">
+<meta name="twitter:description" content="Could this value have been known at scoring time? Recreate the features with the same cutoff, availability rules and units as the live decision.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Rebuild a feature at decision time", "url": "https://learningpathx.github.io/nca-amad-study-guide/notes/data/rebuild-a-feature-at-decision-time/", "description": "Could this value have been known at scoring time? Recreate the features with the same cutoff, availability rules and units as the live decision.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/nca-amad-study-guide/notes/data/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "NCA-AMAD", "item": "https://learningpathx.github.io/nca-amad-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Data Processing and Data Flywheel", "item": "https://learningpathx.github.io/nca-amad-study-guide/notes/data/"}, {"@type": "ListItem", "position": 4, "name": "Rebuild a feature at decision time", "item": "https://learningpathx.github.io/nca-amad-study-guide/notes/data/rebuild-a-feature-at-decision-time/"}]}, "learningResourceType": "Lesson", "timeRequired": "PT10M", "isAccessibleForFree": true, "about": ["NCA-AMAD", "Data Processing and Data Flywheel"], "teaches": "Rebuild a feature at decision time", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../../assets/reading.css">
+<link rel="icon" href="../../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../../assets/navigation.css">
+<script defer src="../../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_header__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../../">Certifications</a><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_header__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="NCA-AMAD" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="NCA-AMAD pages"><div class="course-heading">NCA-AMAD study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search NCA-AMAD domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../agents/"><span class="nav-index" aria-hidden="true">01</span><span>Agentic AI</span></a>
+<details class="topic-branch" data-branch="agents">
+  <summary aria-label="Topics in Agentic AI"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../agents/choose-who-directs-the-search/">Choose who directs the search</a>
+  <details class="article-branch" data-branch="agents/choose-who-directs-the-search">
+    <summary aria-label="3 articles for Choose who directs the search">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/choose-who-directs-the-search/#core-concepts">Core concepts</a></li><li><a href="../../agents/choose-who-directs-the-search/#worked-example">Worked example</a></li><li><a href="../../agents/choose-who-directs-the-search/#practice">Practice</a></li><li><a href="../../agents/choose-who-directs-the-search/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-agent-building-blocks-reasoning-and-workflow-choice.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Agent Building Blocks, Reasoning, and Workflow Choice</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/agents-workflows-and-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agents, workflows and tools</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-certification-scope-audience-and-preparation-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Certification Scope, Audience, and Preparation Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/check-an-action-before-execution/">Check an action before execution</a>
+  <details class="article-branch" data-branch="agents/check-an-action-before-execution">
+    <summary aria-label="1 article for Check an action before execution">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/check-an-action-before-execution/#core-concepts">Core concepts</a></li><li><a href="../../agents/check-an-action-before-execution/#worked-example">Worked example</a></li><li><a href="../../agents/check-an-action-before-execution/#practice">Practice</a></li><li><a href="../../agents/check-an-action-before-execution/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-tool-connections-mcp-and-human-oversight-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Tool Connections, MCP, and Human Oversight Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/order-independent-checks/">Order independent checks</a>
+  <details class="article-branch" data-branch="agents/order-independent-checks">
+    <summary aria-label="2 articles for Order independent checks">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/order-independent-checks/#core-concepts">Core concepts</a></li><li><a href="../../agents/order-independent-checks/#worked-example">Worked example</a></li><li><a href="../../agents/order-independent-checks/#practice">Practice</a></li><li><a href="../../agents/order-independent-checks/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-single-agent-and-multi-agent-coordination-choices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Single-Agent and Multi-Agent Coordination Choices</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/controls-and-orchestration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Controls and orchestration</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/carry-state-across-a-pause/">Carry state across a pause</a>
+  <details class="article-branch" data-branch="agents/carry-state-across-a-pause">
+    <summary aria-label="2 articles for Carry state across a pause">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/carry-state-across-a-pause/#core-concepts">Core concepts</a></li><li><a href="../../agents/carry-state-across-a-pause/#worked-example">Worked example</a></li><li><a href="../../agents/carry-state-across-a-pause/#practice">Practice</a></li><li><a href="../../agents/carry-state-across-a-pause/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-agent-state-context-and-short-and-long-term-memory.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Agent State, Context, and Short- and Long-Term Memory</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/state-reasoning-and-memory.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">State, reasoning and memory</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/find-the-first-unsafe-step/">Find the first unsafe step</a>
+  <details class="article-branch" data-branch="agents/find-the-first-unsafe-step">
+    <summary aria-label="1 article for Find the first unsafe step">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/find-the-first-unsafe-step/#core-concepts">Core concepts</a></li><li><a href="../../agents/find-the-first-unsafe-step/#worked-example">Worked example</a></li><li><a href="../../agents/find-the-first-unsafe-step/#practice">Practice</a></li><li><a href="../../agents/find-the-first-unsafe-step/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-agent-defenses-failure-modes-and-trace-evidence.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Agent Defenses, Failure Modes, and Trace Evidence</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/measure-useful-agent-work/">Measure useful agent work</a>
+  <details class="article-branch" data-branch="agents/measure-useful-agent-work">
+    <summary aria-label="1 article for Measure useful agent work">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/measure-useful-agent-work/#core-concepts">Core concepts</a></li><li><a href="../../agents/measure-useful-agent-work/#worked-example">Worked example</a></li><li><a href="../../agents/measure-useful-agent-work/#practice">Practice</a></li><li><a href="../../agents/measure-useful-agent-work/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-reading-agent-evaluation-results-and-refining-a-workflow.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Reading Agent Evaluation Results and Refining a Workflow</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">02</span><span>Data Processing and Data Flywheel</span></a>
+<details class="topic-branch" data-branch="data" open>
+  <summary aria-label="Topics in Data Processing and Data Flywheel"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../route-incoming-records/">Route incoming records</a>
+  <details class="article-branch" data-branch="data/route-incoming-records">
+    <summary aria-label="2 articles for Route incoming records">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../route-incoming-records/#core-concepts">Core concepts</a></li><li><a href="../route-incoming-records/#worked-example">Worked example</a></li><li><a href="../route-incoming-records/#practice">Practice</a></li><li><a href="../route-incoming-records/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-batch-and-streaming-data-paths-for-ai-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Batch and Streaming Data Paths for AI Workloads</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/data-inputs-and-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Data inputs and controls</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Rebuild a feature at decision time</a>
+  <details class="article-branch" data-branch="data/rebuild-a-feature-at-decision-time" open>
+    <summary aria-label="1 article for Rebuild a feature at decision time">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-exploratory-analysis-feature-engineering-and-feature-stores.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Exploratory Analysis, Feature Engineering, and Feature Stores</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../preserve-a-label-through-cleaning/">Preserve a label through cleaning</a>
+  <details class="article-branch" data-branch="data/preserve-a-label-through-cleaning">
+    <summary aria-label="1 article for Preserve a label through cleaning">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../preserve-a-label-through-cleaning/#core-concepts">Core concepts</a></li><li><a href="../preserve-a-label-through-cleaning/#worked-example">Worked example</a></li><li><a href="../preserve-a-label-through-cleaning/#practice">Practice</a></li><li><a href="../preserve-a-label-through-cleaning/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-data-curation-labeling-and-quality-acceptance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Data Curation, Labeling, and Quality Acceptance</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../trace-a-record-to-its-permitted-use/">Trace a record to its permitted use</a>
+  <details class="article-branch" data-branch="data/trace-a-record-to-its-permitted-use">
+    <summary aria-label="1 article for Trace a record to its permitted use">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../trace-a-record-to-its-permitted-use/#core-concepts">Core concepts</a></li><li><a href="../trace-a-record-to-its-permitted-use/#worked-example">Worked example</a></li><li><a href="../trace-a-record-to-its-permitted-use/#practice">Practice</a></li><li><a href="../trace-a-record-to-its-permitted-use/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-data-governance-privacy-and-provenance-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Data Governance, Privacy, and Provenance Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../score-a-feedback-cycle/">Score a feedback cycle</a>
+  <details class="article-branch" data-branch="data/score-a-feedback-cycle">
+    <summary aria-label="2 articles for Score a feedback cycle">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../score-a-feedback-cycle/#core-concepts">Core concepts</a></li><li><a href="../score-a-feedback-cycle/#worked-example">Worked example</a></li><li><a href="../score-a-feedback-cycle/#practice">Practice</a></li><li><a href="../score-a-feedback-cycle/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/evaluation-and-flywheels.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Evaluation and flywheels</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-a-data-flywheel-case-from-feedback-to-reviewed-promotion.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: A Data Flywheel Case from Feedback to Reviewed Promotion</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../inference/"><span class="nav-index" aria-hidden="true">03</span><span>Inference Concepts</span></a>
+<details class="topic-branch" data-branch="inference">
+  <summary aria-label="Topics in Inference Concepts"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../inference/locate-a-cold-start/">Locate a cold start</a>
+  <details class="article-branch" data-branch="inference/locate-a-cold-start">
+    <summary aria-label="2 articles for Locate a cold start">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/locate-a-cold-start/#core-concepts">Core concepts</a></li><li><a href="../../inference/locate-a-cold-start/#worked-example">Worked example</a></li><li><a href="../../inference/locate-a-cold-start/#practice">Practice</a></li><li><a href="../../inference/locate-a-cold-start/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-inference-serving-layers-and-request-modes.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Inference Serving Layers and Request Modes</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/serving-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Serving architecture</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../inference/split-first-token-from-completion/">Split first token from completion</a>
+  <details class="article-branch" data-branch="inference/split-first-token-from-completion">
+    <summary aria-label="1 article for Split first token from completion">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/split-first-token-from-completion/#core-concepts">Core concepts</a></li><li><a href="../../inference/split-first-token-from-completion/#worked-example">Worked example</a></li><li><a href="../../inference/split-first-token-from-completion/#practice">Practice</a></li><li><a href="../../inference/split-first-token-from-completion/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-prefill-decode-kv-reuse-and-disaggregated-serving.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Prefill, Decode, KV Reuse, and Disaggregated Serving</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../inference/trade-batch-size-for-waiting-time/">Trade batch size for waiting time</a>
+  <details class="article-branch" data-branch="inference/trade-batch-size-for-waiting-time">
+    <summary aria-label="2 articles for Trade batch size for waiting time">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/trade-batch-size-for-waiting-time/#core-concepts">Core concepts</a></li><li><a href="../../inference/trade-batch-size-for-waiting-time/#worked-example">Worked example</a></li><li><a href="../../inference/trade-batch-size-for-waiting-time/#practice">Practice</a></li><li><a href="../../inference/trade-batch-size-for-waiting-time/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-queues-batching-and-token-streaming-tradeoffs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Queues, Batching, and Token Streaming Tradeoffs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-speculative-decoding-and-parallel-inference-choices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Speculative Decoding and Parallel Inference Choices</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../inference/price-an-accepted-response/">Price an accepted response</a>
+  <details class="article-branch" data-branch="inference/price-an-accepted-response">
+    <summary aria-label="3 articles for Price an accepted response">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/price-an-accepted-response/#core-concepts">Core concepts</a></li><li><a href="../../inference/price-an-accepted-response/#worked-example">Worked example</a></li><li><a href="../../inference/price-an-accepted-response/#practice">Practice</a></li><li><a href="../../inference/price-an-accepted-response/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-inference-benchmark-design-metrics-and-cost-assumptions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Inference Benchmark Design, Metrics, and Cost Assumptions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-inference-precision-and-gpu-weight-memory-budgets.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Inference Precision and GPU Weight-Memory Budgets</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/performance-decisions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Performance decisions</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../customization/"><span class="nav-index" aria-hidden="true">04</span><span>Model Customization and Fine-Tuning Concepts</span></a>
+<details class="topic-branch" data-branch="customization">
+  <summary aria-label="Topics in Model Customization and Fine-Tuning Concepts"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../customization/choose-a-repair-for-the-right-failure/">Choose a repair for the right failure</a>
+  <details class="article-branch" data-branch="customization/choose-a-repair-for-the-right-failure">
+    <summary aria-label="2 articles for Choose a repair for the right failure">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/choose-a-repair-for-the-right-failure/#core-concepts">Core concepts</a></li><li><a href="../../customization/choose-a-repair-for-the-right-failure/#worked-example">Worked example</a></li><li><a href="../../customization/choose-a-repair-for-the-right-failure/#practice">Practice</a></li><li><a href="../../customization/choose-a-repair-for-the-right-failure/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-choosing-prompting-retrieval-or-fine-tuning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Choosing Prompting, Retrieval, or Fine-Tuning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/model-customization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model customization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/validate-an-extracted-record/">Validate an extracted record</a>
+  <details class="article-branch" data-branch="customization/validate-an-extracted-record">
+    <summary aria-label="2 articles for Validate an extracted record">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/validate-an-extracted-record/#core-concepts">Core concepts</a></li><li><a href="../../customization/validate-an-extracted-record/#worked-example">Worked example</a></li><li><a href="../../customization/validate-an-extracted-record/#practice">Practice</a></li><li><a href="../../customization/validate-an-extracted-record/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-prompt-design-structured-output-and-optimization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Prompt Design, Structured Output, and Optimization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/retrieval-and-controlled-generation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Retrieval and controlled generation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/recover-a-missing-exception/">Recover a missing exception</a>
+  <details class="article-branch" data-branch="customization/recover-a-missing-exception">
+    <summary aria-label="2 articles for Recover a missing exception">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/recover-a-missing-exception/#core-concepts">Core concepts</a></li><li><a href="../../customization/recover-a-missing-exception/#worked-example">Worked example</a></li><li><a href="../../customization/recover-a-missing-exception/#practice">Practice</a></li><li><a href="../../customization/recover-a-missing-exception/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-rag-ingestion-chunking-and-index-readiness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: RAG Ingestion, Chunking, and Index Readiness</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-semantic-and-hybrid-retrieval-with-optional-reranking.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Semantic and Hybrid Retrieval with Optional Reranking</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/choose-supervision-and-test-for-loss/">Choose supervision and test for loss</a>
+  <details class="article-branch" data-branch="customization/choose-supervision-and-test-for-loss">
+    <summary aria-label="2 articles for Choose supervision and test for loss">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/choose-supervision-and-test-for-loss/#core-concepts">Core concepts</a></li><li><a href="../../customization/choose-supervision-and-test-for-loss/#worked-example">Worked example</a></li><li><a href="../../customization/choose-supervision-and-test-for-loss/#practice">Practice</a></li><li><a href="../../customization/choose-supervision-and-test-for-loss/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-supervised-and-parameter-efficient-tuning-with-data-and-risk-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Supervised and Parameter-Efficient Tuning with Data and Risk Controls</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-feedback-alignment-and-distillation-method-choices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Feedback Alignment and Distillation Method Choices</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/release-an-adapter-safely/">Release an adapter safely</a>
+  <details class="article-branch" data-branch="customization/release-an-adapter-safely">
+    <summary aria-label="1 article for Release an adapter safely">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/release-an-adapter-safely/#core-concepts">Core concepts</a></li><li><a href="../../customization/release-an-adapter-safely/#worked-example">Worked example</a></li><li><a href="../../customization/release-an-adapter-safely/#practice">Practice</a></li><li><a href="../../customization/release-an-adapter-safely/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-adapter-serving-model-merging-and-release-validation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Adapter Serving, Model Merging, and Release Validation</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../models/"><span class="nav-index" aria-hidden="true">05</span><span>Models and Model Types</span></a>
+<details class="topic-branch" data-branch="models">
+  <summary aria-label="Topics in Models and Model Types"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../models/start-with-a-baseline-model/">Start with a baseline model</a>
+  <details class="article-branch" data-branch="models/start-with-a-baseline-model">
+    <summary aria-label="2 articles for Start with a baseline model">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/start-with-a-baseline-model/#core-concepts">Core concepts</a></li><li><a href="../../models/start-with-a-baseline-model/#worked-example">Worked example</a></li><li><a href="../../models/start-with-a-baseline-model/#practice">Practice</a></li><li><a href="../../models/start-with-a-baseline-model/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-classical-models-neural-networks-and-parallel-computation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Classical Models, Neural Networks, and Parallel Computation</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/model-mechanisms-and-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model mechanisms and outputs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/budget-a-model-request/">Budget a model request</a>
+  <details class="article-branch" data-branch="models/budget-a-model-request">
+    <summary aria-label="2 articles for Budget a model request">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/budget-a-model-request/#core-concepts">Core concepts</a></li><li><a href="../../models/budget-a-model-request/#worked-example">Worked example</a></li><li><a href="../../models/budget-a-model-request/#practice">Practice</a></li><li><a href="../../models/budget-a-model-request/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-tokens-context-windows-and-autoregressive-generation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Tokens, Context Windows, and Autoregressive Generation</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-language-model-families-and-workload-fit.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Language Model Families and Workload Fit</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/specify-the-visual-output/">Specify the visual output</a>
+  <details class="article-branch" data-branch="models/specify-the-visual-output">
+    <summary aria-label="1 article for Specify the visual output">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/specify-the-visual-output/#core-concepts">Core concepts</a></li><li><a href="../../models/specify-the-visual-output/#worked-example">Worked example</a></li><li><a href="../../models/specify-the-visual-output/#practice">Practice</a></li><li><a href="../../models/specify-the-visual-output/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-vision-retrieval-and-multimodal-model-roles.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Vision, Retrieval, and Multimodal Model Roles</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/select-a-model-under-constraints/">Select a model under constraints</a>
+  <details class="article-branch" data-branch="models/select-a-model-under-constraints">
+    <summary aria-label="2 articles for Select a model under constraints">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/select-a-model-under-constraints/#core-concepts">Core concepts</a></li><li><a href="../../models/select-a-model-under-constraints/#worked-example">Worked example</a></li><li><a href="../../models/select-a-model-under-constraints/#practice">Practice</a></li><li><a href="../../models/select-a-model-under-constraints/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-model-evaluation-and-selection-under-application-constraints.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Model Evaluation and Selection Under Application Constraints</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/variant-and-workload-fit.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Variant and workload fit</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../enterprise/"><span class="nav-index" aria-hidden="true">06</span><span>NVIDIA AI Enterprise and Blueprints Overview</span></a>
+<details class="topic-branch" data-branch="enterprise">
+  <summary aria-label="Topics in NVIDIA AI Enterprise and Blueprints Overview"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../enterprise/trace-a-blueprint-to-an-outcome/">Trace a Blueprint to an outcome</a>
+  <details class="article-branch" data-branch="enterprise/trace-a-blueprint-to-an-outcome">
+    <summary aria-label="2 articles for Trace a Blueprint to an outcome">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#core-concepts">Core concepts</a></li><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#worked-example">Worked example</a></li><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#practice">Practice</a></li><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-ai-enterprise-nim-and-blueprint-support-responsibilities.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: AI Enterprise, NIM, and Blueprint Support Responsibilities</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/deployment-and-reference-design.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deployment and reference design</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../enterprise/trace-a-request-through-deployment/">Trace a request through deployment</a>
+  <details class="article-branch" data-branch="enterprise/trace-a-request-through-deployment">
+    <summary aria-label="1 article for Trace a request through deployment">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../enterprise/trace-a-request-through-deployment/#core-concepts">Core concepts</a></li><li><a href="../../enterprise/trace-a-request-through-deployment/#worked-example">Worked example</a></li><li><a href="../../enterprise/trace-a-request-through-deployment/#practice">Practice</a></li><li><a href="../../enterprise/trace-a-request-through-deployment/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-container-and-kubernetes-deployment-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Container and Kubernetes Deployment Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../enterprise/connect-factory-layers-to-staff-time/">Connect factory layers to staff time</a>
+  <details class="article-branch" data-branch="enterprise/connect-factory-layers-to-staff-time">
+    <summary aria-label="2 articles for Connect factory layers to staff time">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#core-concepts">Core concepts</a></li><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#worked-example">Worked example</a></li><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#practice">Practice</a></li><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-ai-factory-layers-deployment-environments-and-design-records.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: AI Factory Layers, Deployment Environments, and Design Records</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/productivity-and-platform.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Productivity and platform</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../physical/"><span class="nav-index" aria-hidden="true">07</span><span>Physical AI</span></a>
+<details class="topic-branch" data-branch="physical">
+  <summary aria-label="Topics in Physical AI"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../physical/place-the-physical-feedback-loop/">Place the physical feedback loop</a>
+  <details class="article-branch" data-branch="physical/place-the-physical-feedback-loop">
+    <summary aria-label="2 articles for Place the physical feedback loop">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../physical/place-the-physical-feedback-loop/#core-concepts">Core concepts</a></li><li><a href="../../physical/place-the-physical-feedback-loop/#worked-example">Worked example</a></li><li><a href="../../physical/place-the-physical-feedback-loop/#practice">Practice</a></li><li><a href="../../physical/place-the-physical-feedback-loop/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-physical-ai-training-simulation-and-edge-inference-roles.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Physical AI Training, Simulation, and Edge Inference Roles</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/physical-ai-lifecycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Physical AI lifecycle</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../physical/investigate-a-transfer-gap/">Investigate a transfer gap</a>
+  <details class="article-branch" data-branch="physical/investigate-a-transfer-gap">
+    <summary aria-label="1 article for Investigate a transfer gap">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../physical/investigate-a-transfer-gap/#core-concepts">Core concepts</a></li><li><a href="../../physical/investigate-a-transfer-gap/#worked-example">Worked example</a></li><li><a href="../../physical/investigate-a-transfer-gap/#practice">Practice</a></li><li><a href="../../physical/investigate-a-transfer-gap/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-simulation-digital-twins-and-sim-to-real-evidence.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Simulation, Digital Twins, and Sim-to-Real Evidence</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../sizing/"><span class="nav-index" aria-hidden="true">08</span><span>Sizing and Configuration</span></a>
+<details class="topic-branch" data-branch="sizing">
+  <summary aria-label="Topics in Sizing and Configuration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../sizing/fit-one-worker-before-scaling/">Fit one worker before scaling</a>
+  <details class="article-branch" data-branch="sizing/fit-one-worker-before-scaling">
+    <summary aria-label="3 articles for Fit one worker before scaling">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../sizing/fit-one-worker-before-scaling/#core-concepts">Core concepts</a></li><li><a href="../../sizing/fit-one-worker-before-scaling/#worked-example">Worked example</a></li><li><a href="../../sizing/fit-one-worker-before-scaling/#practice">Practice</a></li><li><a href="../../sizing/fit-one-worker-before-scaling/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-capacity-planning-gpu-memory-and-replica-scaling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Capacity Planning, GPU Memory, and Replica Scaling</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-diagnosing-nim-memory-failures-by-allocation-phase.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Diagnosing NIM Memory Failures by Allocation Phase</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/model-operations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model operations</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../sizing/freeze-a-release-and-its-recovery-plan/">Freeze a release and its recovery plan</a>
+  <details class="article-branch" data-branch="sizing/freeze-a-release-and-its-recovery-plan">
+    <summary aria-label="2 articles for Freeze a release and its recovery plan">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#core-concepts">Core concepts</a></li><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#worked-example">Worked example</a></li><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#practice">Practice</a></li><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-model-lifecycle-rollout-and-operational-runbooks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Model Lifecycle, Rollout, and Operational Runbooks</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-a-skills-roadmap-with-observable-learning-outcomes.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: A Skills Roadmap with Observable Learning Outcomes</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../sizing/time-an-incident-and-trace-drift/">Time an incident and trace drift</a>
+  <details class="article-branch" data-branch="sizing/time-an-incident-and-trace-drift">
+    <summary aria-label="2 articles for Time an incident and trace drift">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../sizing/time-an-incident-and-trace-drift/#core-concepts">Core concepts</a></li><li><a href="../../sizing/time-an-incident-and-trace-drift/#worked-example">Worked example</a></li><li><a href="../../sizing/time-an-incident-and-trace-drift/#practice">Practice</a></li><li><a href="../../sizing/time-an-incident-and-trace-drift/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-observability-drift-and-service-incident-decisions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Observability, Drift, and Service-Incident Decisions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/operational-diagnosis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Operational diagnosis</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/glass-exception/">The missing glass exception</a></li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>NCA-AMAD</span></summary>
+      <nav aria-label="NCA-AMAD pages"><div class="course-heading">NCA-AMAD study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search NCA-AMAD domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../agents/"><span class="nav-index" aria-hidden="true">01</span><span>Agentic AI</span></a>
+<details class="topic-branch" data-branch="agents">
+  <summary aria-label="Topics in Agentic AI"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../agents/choose-who-directs-the-search/">Choose who directs the search</a>
+  <details class="article-branch" data-branch="agents/choose-who-directs-the-search">
+    <summary aria-label="3 articles for Choose who directs the search">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/choose-who-directs-the-search/#core-concepts">Core concepts</a></li><li><a href="../../agents/choose-who-directs-the-search/#worked-example">Worked example</a></li><li><a href="../../agents/choose-who-directs-the-search/#practice">Practice</a></li><li><a href="../../agents/choose-who-directs-the-search/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-agent-building-blocks-reasoning-and-workflow-choice.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Agent Building Blocks, Reasoning, and Workflow Choice</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/agents-workflows-and-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Agents, workflows and tools</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-certification-scope-audience-and-preparation-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Certification Scope, Audience, and Preparation Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/check-an-action-before-execution/">Check an action before execution</a>
+  <details class="article-branch" data-branch="agents/check-an-action-before-execution">
+    <summary aria-label="1 article for Check an action before execution">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/check-an-action-before-execution/#core-concepts">Core concepts</a></li><li><a href="../../agents/check-an-action-before-execution/#worked-example">Worked example</a></li><li><a href="../../agents/check-an-action-before-execution/#practice">Practice</a></li><li><a href="../../agents/check-an-action-before-execution/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-tool-connections-mcp-and-human-oversight-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Tool Connections, MCP, and Human Oversight Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/order-independent-checks/">Order independent checks</a>
+  <details class="article-branch" data-branch="agents/order-independent-checks">
+    <summary aria-label="2 articles for Order independent checks">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/order-independent-checks/#core-concepts">Core concepts</a></li><li><a href="../../agents/order-independent-checks/#worked-example">Worked example</a></li><li><a href="../../agents/order-independent-checks/#practice">Practice</a></li><li><a href="../../agents/order-independent-checks/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-single-agent-and-multi-agent-coordination-choices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Single-Agent and Multi-Agent Coordination Choices</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/controls-and-orchestration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Controls and orchestration</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/carry-state-across-a-pause/">Carry state across a pause</a>
+  <details class="article-branch" data-branch="agents/carry-state-across-a-pause">
+    <summary aria-label="2 articles for Carry state across a pause">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/carry-state-across-a-pause/#core-concepts">Core concepts</a></li><li><a href="../../agents/carry-state-across-a-pause/#worked-example">Worked example</a></li><li><a href="../../agents/carry-state-across-a-pause/#practice">Practice</a></li><li><a href="../../agents/carry-state-across-a-pause/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-agent-state-context-and-short-and-long-term-memory.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Agent State, Context, and Short- and Long-Term Memory</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/state-reasoning-and-memory.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">State, reasoning and memory</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/find-the-first-unsafe-step/">Find the first unsafe step</a>
+  <details class="article-branch" data-branch="agents/find-the-first-unsafe-step">
+    <summary aria-label="1 article for Find the first unsafe step">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/find-the-first-unsafe-step/#core-concepts">Core concepts</a></li><li><a href="../../agents/find-the-first-unsafe-step/#worked-example">Worked example</a></li><li><a href="../../agents/find-the-first-unsafe-step/#practice">Practice</a></li><li><a href="../../agents/find-the-first-unsafe-step/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-agent-defenses-failure-modes-and-trace-evidence.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Agent Defenses, Failure Modes, and Trace Evidence</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../agents/measure-useful-agent-work/">Measure useful agent work</a>
+  <details class="article-branch" data-branch="agents/measure-useful-agent-work">
+    <summary aria-label="1 article for Measure useful agent work">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../agents/measure-useful-agent-work/#core-concepts">Core concepts</a></li><li><a href="../../agents/measure-useful-agent-work/#worked-example">Worked example</a></li><li><a href="../../agents/measure-useful-agent-work/#practice">Practice</a></li><li><a href="../../agents/measure-useful-agent-work/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-reading-agent-evaluation-results-and-refining-a-workflow.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Reading Agent Evaluation Results and Refining a Workflow</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">02</span><span>Data Processing and Data Flywheel</span></a>
+<details class="topic-branch" data-branch="data" open>
+  <summary aria-label="Topics in Data Processing and Data Flywheel"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../route-incoming-records/">Route incoming records</a>
+  <details class="article-branch" data-branch="data/route-incoming-records">
+    <summary aria-label="2 articles for Route incoming records">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../route-incoming-records/#core-concepts">Core concepts</a></li><li><a href="../route-incoming-records/#worked-example">Worked example</a></li><li><a href="../route-incoming-records/#practice">Practice</a></li><li><a href="../route-incoming-records/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-batch-and-streaming-data-paths-for-ai-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Batch and Streaming Data Paths for AI Workloads</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/data-inputs-and-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Data inputs and controls</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Rebuild a feature at decision time</a>
+  <details class="article-branch" data-branch="data/rebuild-a-feature-at-decision-time" open>
+    <summary aria-label="1 article for Rebuild a feature at decision time">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-exploratory-analysis-feature-engineering-and-feature-stores.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Exploratory Analysis, Feature Engineering, and Feature Stores</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../preserve-a-label-through-cleaning/">Preserve a label through cleaning</a>
+  <details class="article-branch" data-branch="data/preserve-a-label-through-cleaning">
+    <summary aria-label="1 article for Preserve a label through cleaning">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../preserve-a-label-through-cleaning/#core-concepts">Core concepts</a></li><li><a href="../preserve-a-label-through-cleaning/#worked-example">Worked example</a></li><li><a href="../preserve-a-label-through-cleaning/#practice">Practice</a></li><li><a href="../preserve-a-label-through-cleaning/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-data-curation-labeling-and-quality-acceptance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Data Curation, Labeling, and Quality Acceptance</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../trace-a-record-to-its-permitted-use/">Trace a record to its permitted use</a>
+  <details class="article-branch" data-branch="data/trace-a-record-to-its-permitted-use">
+    <summary aria-label="1 article for Trace a record to its permitted use">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../trace-a-record-to-its-permitted-use/#core-concepts">Core concepts</a></li><li><a href="../trace-a-record-to-its-permitted-use/#worked-example">Worked example</a></li><li><a href="../trace-a-record-to-its-permitted-use/#practice">Practice</a></li><li><a href="../trace-a-record-to-its-permitted-use/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-data-governance-privacy-and-provenance-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Data Governance, Privacy, and Provenance Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../score-a-feedback-cycle/">Score a feedback cycle</a>
+  <details class="article-branch" data-branch="data/score-a-feedback-cycle">
+    <summary aria-label="2 articles for Score a feedback cycle">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../score-a-feedback-cycle/#core-concepts">Core concepts</a></li><li><a href="../score-a-feedback-cycle/#worked-example">Worked example</a></li><li><a href="../score-a-feedback-cycle/#practice">Practice</a></li><li><a href="../score-a-feedback-cycle/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/evaluation-and-flywheels.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Evaluation and flywheels</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-a-data-flywheel-case-from-feedback-to-reviewed-promotion.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: A Data Flywheel Case from Feedback to Reviewed Promotion</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../inference/"><span class="nav-index" aria-hidden="true">03</span><span>Inference Concepts</span></a>
+<details class="topic-branch" data-branch="inference">
+  <summary aria-label="Topics in Inference Concepts"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../inference/locate-a-cold-start/">Locate a cold start</a>
+  <details class="article-branch" data-branch="inference/locate-a-cold-start">
+    <summary aria-label="2 articles for Locate a cold start">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/locate-a-cold-start/#core-concepts">Core concepts</a></li><li><a href="../../inference/locate-a-cold-start/#worked-example">Worked example</a></li><li><a href="../../inference/locate-a-cold-start/#practice">Practice</a></li><li><a href="../../inference/locate-a-cold-start/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-inference-serving-layers-and-request-modes.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Inference Serving Layers and Request Modes</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/serving-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Serving architecture</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../inference/split-first-token-from-completion/">Split first token from completion</a>
+  <details class="article-branch" data-branch="inference/split-first-token-from-completion">
+    <summary aria-label="1 article for Split first token from completion">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/split-first-token-from-completion/#core-concepts">Core concepts</a></li><li><a href="../../inference/split-first-token-from-completion/#worked-example">Worked example</a></li><li><a href="../../inference/split-first-token-from-completion/#practice">Practice</a></li><li><a href="../../inference/split-first-token-from-completion/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-prefill-decode-kv-reuse-and-disaggregated-serving.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Prefill, Decode, KV Reuse, and Disaggregated Serving</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../inference/trade-batch-size-for-waiting-time/">Trade batch size for waiting time</a>
+  <details class="article-branch" data-branch="inference/trade-batch-size-for-waiting-time">
+    <summary aria-label="2 articles for Trade batch size for waiting time">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/trade-batch-size-for-waiting-time/#core-concepts">Core concepts</a></li><li><a href="../../inference/trade-batch-size-for-waiting-time/#worked-example">Worked example</a></li><li><a href="../../inference/trade-batch-size-for-waiting-time/#practice">Practice</a></li><li><a href="../../inference/trade-batch-size-for-waiting-time/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-queues-batching-and-token-streaming-tradeoffs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Queues, Batching, and Token Streaming Tradeoffs</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-speculative-decoding-and-parallel-inference-choices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Speculative Decoding and Parallel Inference Choices</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../inference/price-an-accepted-response/">Price an accepted response</a>
+  <details class="article-branch" data-branch="inference/price-an-accepted-response">
+    <summary aria-label="3 articles for Price an accepted response">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../inference/price-an-accepted-response/#core-concepts">Core concepts</a></li><li><a href="../../inference/price-an-accepted-response/#worked-example">Worked example</a></li><li><a href="../../inference/price-an-accepted-response/#practice">Practice</a></li><li><a href="../../inference/price-an-accepted-response/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-inference-benchmark-design-metrics-and-cost-assumptions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Inference Benchmark Design, Metrics, and Cost Assumptions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-inference-precision-and-gpu-weight-memory-budgets.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Inference Precision and GPU Weight-Memory Budgets</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/performance-decisions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Performance decisions</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../customization/"><span class="nav-index" aria-hidden="true">04</span><span>Model Customization and Fine-Tuning Concepts</span></a>
+<details class="topic-branch" data-branch="customization">
+  <summary aria-label="Topics in Model Customization and Fine-Tuning Concepts"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../customization/choose-a-repair-for-the-right-failure/">Choose a repair for the right failure</a>
+  <details class="article-branch" data-branch="customization/choose-a-repair-for-the-right-failure">
+    <summary aria-label="2 articles for Choose a repair for the right failure">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/choose-a-repair-for-the-right-failure/#core-concepts">Core concepts</a></li><li><a href="../../customization/choose-a-repair-for-the-right-failure/#worked-example">Worked example</a></li><li><a href="../../customization/choose-a-repair-for-the-right-failure/#practice">Practice</a></li><li><a href="../../customization/choose-a-repair-for-the-right-failure/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-choosing-prompting-retrieval-or-fine-tuning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Choosing Prompting, Retrieval, or Fine-Tuning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/model-customization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model customization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/validate-an-extracted-record/">Validate an extracted record</a>
+  <details class="article-branch" data-branch="customization/validate-an-extracted-record">
+    <summary aria-label="2 articles for Validate an extracted record">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/validate-an-extracted-record/#core-concepts">Core concepts</a></li><li><a href="../../customization/validate-an-extracted-record/#worked-example">Worked example</a></li><li><a href="../../customization/validate-an-extracted-record/#practice">Practice</a></li><li><a href="../../customization/validate-an-extracted-record/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-prompt-design-structured-output-and-optimization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Prompt Design, Structured Output, and Optimization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/retrieval-and-controlled-generation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Retrieval and controlled generation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/recover-a-missing-exception/">Recover a missing exception</a>
+  <details class="article-branch" data-branch="customization/recover-a-missing-exception">
+    <summary aria-label="2 articles for Recover a missing exception">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/recover-a-missing-exception/#core-concepts">Core concepts</a></li><li><a href="../../customization/recover-a-missing-exception/#worked-example">Worked example</a></li><li><a href="../../customization/recover-a-missing-exception/#practice">Practice</a></li><li><a href="../../customization/recover-a-missing-exception/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-rag-ingestion-chunking-and-index-readiness.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: RAG Ingestion, Chunking, and Index Readiness</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-semantic-and-hybrid-retrieval-with-optional-reranking.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Semantic and Hybrid Retrieval with Optional Reranking</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/choose-supervision-and-test-for-loss/">Choose supervision and test for loss</a>
+  <details class="article-branch" data-branch="customization/choose-supervision-and-test-for-loss">
+    <summary aria-label="2 articles for Choose supervision and test for loss">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/choose-supervision-and-test-for-loss/#core-concepts">Core concepts</a></li><li><a href="../../customization/choose-supervision-and-test-for-loss/#worked-example">Worked example</a></li><li><a href="../../customization/choose-supervision-and-test-for-loss/#practice">Practice</a></li><li><a href="../../customization/choose-supervision-and-test-for-loss/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-supervised-and-parameter-efficient-tuning-with-data-and-risk-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Supervised and Parameter-Efficient Tuning with Data and Risk Controls</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-feedback-alignment-and-distillation-method-choices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Feedback Alignment and Distillation Method Choices</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../customization/release-an-adapter-safely/">Release an adapter safely</a>
+  <details class="article-branch" data-branch="customization/release-an-adapter-safely">
+    <summary aria-label="1 article for Release an adapter safely">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../customization/release-an-adapter-safely/#core-concepts">Core concepts</a></li><li><a href="../../customization/release-an-adapter-safely/#worked-example">Worked example</a></li><li><a href="../../customization/release-an-adapter-safely/#practice">Practice</a></li><li><a href="../../customization/release-an-adapter-safely/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-adapter-serving-model-merging-and-release-validation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Adapter Serving, Model Merging, and Release Validation</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../models/"><span class="nav-index" aria-hidden="true">05</span><span>Models and Model Types</span></a>
+<details class="topic-branch" data-branch="models">
+  <summary aria-label="Topics in Models and Model Types"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../models/start-with-a-baseline-model/">Start with a baseline model</a>
+  <details class="article-branch" data-branch="models/start-with-a-baseline-model">
+    <summary aria-label="2 articles for Start with a baseline model">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/start-with-a-baseline-model/#core-concepts">Core concepts</a></li><li><a href="../../models/start-with-a-baseline-model/#worked-example">Worked example</a></li><li><a href="../../models/start-with-a-baseline-model/#practice">Practice</a></li><li><a href="../../models/start-with-a-baseline-model/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-classical-models-neural-networks-and-parallel-computation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Classical Models, Neural Networks, and Parallel Computation</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/model-mechanisms-and-outputs.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model mechanisms and outputs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/budget-a-model-request/">Budget a model request</a>
+  <details class="article-branch" data-branch="models/budget-a-model-request">
+    <summary aria-label="2 articles for Budget a model request">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/budget-a-model-request/#core-concepts">Core concepts</a></li><li><a href="../../models/budget-a-model-request/#worked-example">Worked example</a></li><li><a href="../../models/budget-a-model-request/#practice">Practice</a></li><li><a href="../../models/budget-a-model-request/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-tokens-context-windows-and-autoregressive-generation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Tokens, Context Windows, and Autoregressive Generation</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-language-model-families-and-workload-fit.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Language Model Families and Workload Fit</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/specify-the-visual-output/">Specify the visual output</a>
+  <details class="article-branch" data-branch="models/specify-the-visual-output">
+    <summary aria-label="1 article for Specify the visual output">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/specify-the-visual-output/#core-concepts">Core concepts</a></li><li><a href="../../models/specify-the-visual-output/#worked-example">Worked example</a></li><li><a href="../../models/specify-the-visual-output/#practice">Practice</a></li><li><a href="../../models/specify-the-visual-output/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-vision-retrieval-and-multimodal-model-roles.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Vision, Retrieval, and Multimodal Model Roles</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/select-a-model-under-constraints/">Select a model under constraints</a>
+  <details class="article-branch" data-branch="models/select-a-model-under-constraints">
+    <summary aria-label="2 articles for Select a model under constraints">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/select-a-model-under-constraints/#core-concepts">Core concepts</a></li><li><a href="../../models/select-a-model-under-constraints/#worked-example">Worked example</a></li><li><a href="../../models/select-a-model-under-constraints/#practice">Practice</a></li><li><a href="../../models/select-a-model-under-constraints/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-model-evaluation-and-selection-under-application-constraints.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Model Evaluation and Selection Under Application Constraints</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/variant-and-workload-fit.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Variant and workload fit</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../enterprise/"><span class="nav-index" aria-hidden="true">06</span><span>NVIDIA AI Enterprise and Blueprints Overview</span></a>
+<details class="topic-branch" data-branch="enterprise">
+  <summary aria-label="Topics in NVIDIA AI Enterprise and Blueprints Overview"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../enterprise/trace-a-blueprint-to-an-outcome/">Trace a Blueprint to an outcome</a>
+  <details class="article-branch" data-branch="enterprise/trace-a-blueprint-to-an-outcome">
+    <summary aria-label="2 articles for Trace a Blueprint to an outcome">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#core-concepts">Core concepts</a></li><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#worked-example">Worked example</a></li><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#practice">Practice</a></li><li><a href="../../enterprise/trace-a-blueprint-to-an-outcome/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-ai-enterprise-nim-and-blueprint-support-responsibilities.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: AI Enterprise, NIM, and Blueprint Support Responsibilities</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/deployment-and-reference-design.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deployment and reference design</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../enterprise/trace-a-request-through-deployment/">Trace a request through deployment</a>
+  <details class="article-branch" data-branch="enterprise/trace-a-request-through-deployment">
+    <summary aria-label="1 article for Trace a request through deployment">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../enterprise/trace-a-request-through-deployment/#core-concepts">Core concepts</a></li><li><a href="../../enterprise/trace-a-request-through-deployment/#worked-example">Worked example</a></li><li><a href="../../enterprise/trace-a-request-through-deployment/#practice">Practice</a></li><li><a href="../../enterprise/trace-a-request-through-deployment/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-container-and-kubernetes-deployment-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Container and Kubernetes Deployment Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../enterprise/connect-factory-layers-to-staff-time/">Connect factory layers to staff time</a>
+  <details class="article-branch" data-branch="enterprise/connect-factory-layers-to-staff-time">
+    <summary aria-label="2 articles for Connect factory layers to staff time">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#core-concepts">Core concepts</a></li><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#worked-example">Worked example</a></li><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#practice">Practice</a></li><li><a href="../../enterprise/connect-factory-layers-to-staff-time/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-ai-factory-layers-deployment-environments-and-design-records.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: AI Factory Layers, Deployment Environments, and Design Records</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/productivity-and-platform.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Productivity and platform</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../physical/"><span class="nav-index" aria-hidden="true">07</span><span>Physical AI</span></a>
+<details class="topic-branch" data-branch="physical">
+  <summary aria-label="Topics in Physical AI"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../physical/place-the-physical-feedback-loop/">Place the physical feedback loop</a>
+  <details class="article-branch" data-branch="physical/place-the-physical-feedback-loop">
+    <summary aria-label="2 articles for Place the physical feedback loop">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../physical/place-the-physical-feedback-loop/#core-concepts">Core concepts</a></li><li><a href="../../physical/place-the-physical-feedback-loop/#worked-example">Worked example</a></li><li><a href="../../physical/place-the-physical-feedback-loop/#practice">Practice</a></li><li><a href="../../physical/place-the-physical-feedback-loop/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-physical-ai-training-simulation-and-edge-inference-roles.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Physical AI Training, Simulation, and Edge Inference Roles</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/physical-ai-lifecycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Physical AI lifecycle</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../physical/investigate-a-transfer-gap/">Investigate a transfer gap</a>
+  <details class="article-branch" data-branch="physical/investigate-a-transfer-gap">
+    <summary aria-label="1 article for Investigate a transfer gap">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../physical/investigate-a-transfer-gap/#core-concepts">Core concepts</a></li><li><a href="../../physical/investigate-a-transfer-gap/#worked-example">Worked example</a></li><li><a href="../../physical/investigate-a-transfer-gap/#practice">Practice</a></li><li><a href="../../physical/investigate-a-transfer-gap/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-simulation-digital-twins-and-sim-to-real-evidence.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Simulation, Digital Twins, and Sim-to-Real Evidence</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../sizing/"><span class="nav-index" aria-hidden="true">08</span><span>Sizing and Configuration</span></a>
+<details class="topic-branch" data-branch="sizing">
+  <summary aria-label="Topics in Sizing and Configuration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../sizing/fit-one-worker-before-scaling/">Fit one worker before scaling</a>
+  <details class="article-branch" data-branch="sizing/fit-one-worker-before-scaling">
+    <summary aria-label="3 articles for Fit one worker before scaling">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../sizing/fit-one-worker-before-scaling/#core-concepts">Core concepts</a></li><li><a href="../../sizing/fit-one-worker-before-scaling/#worked-example">Worked example</a></li><li><a href="../../sizing/fit-one-worker-before-scaling/#practice">Practice</a></li><li><a href="../../sizing/fit-one-worker-before-scaling/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-capacity-planning-gpu-memory-and-replica-scaling.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Capacity Planning, GPU Memory, and Replica Scaling</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-diagnosing-nim-memory-failures-by-allocation-phase.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Diagnosing NIM Memory Failures by Allocation Phase</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/model-operations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Model operations</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../sizing/freeze-a-release-and-its-recovery-plan/">Freeze a release and its recovery plan</a>
+  <details class="article-branch" data-branch="sizing/freeze-a-release-and-its-recovery-plan">
+    <summary aria-label="2 articles for Freeze a release and its recovery plan">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#core-concepts">Core concepts</a></li><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#worked-example">Worked example</a></li><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#practice">Practice</a></li><li><a href="../../sizing/freeze-a-release-and-its-recovery-plan/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-model-lifecycle-rollout-and-operational-runbooks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Model Lifecycle, Rollout, and Operational Runbooks</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-a-skills-roadmap-with-observable-learning-outcomes.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: A Skills Roadmap with Observable Learning Outcomes</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../sizing/time-an-incident-and-trace-drift/">Time an incident and trace drift</a>
+  <details class="article-branch" data-branch="sizing/time-an-incident-and-trace-drift">
+    <summary aria-label="2 articles for Time an incident and trace drift">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../sizing/time-an-incident-and-trace-drift/#core-concepts">Core concepts</a></li><li><a href="../../sizing/time-an-incident-and-trace-drift/#worked-example">Worked example</a></li><li><a href="../../sizing/time-an-incident-and-trace-drift/#practice">Practice</a></li><li><a href="../../sizing/time-an-incident-and-trace-drift/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-observability-drift-and-service-incident-decisions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">NCA-AMAD: Observability, Drift, and Service-Incident Decisions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/NCA-AMAD/operational-diagnosis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_sidebar_article__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Operational diagnosis</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/glass-exception/">The missing glass exception</a></li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../../">NCA-AMAD</a> <span aria-hidden="true">/</span> <a href="../">Data Processing and Data Flywheel</a></nav><span><span class="page-kind">Self-study lesson · </span>11 of 42</span></div>
+    <article class="markdown" aria-labelledby="rebuild-a-feature-at-decision-time">
+<h1 id="rebuild-a-feature-at-decision-time">Rebuild a feature at decision time</h1>
+<p>Practice lesson · 10 min</p>
+<p><strong>Could this value have been known at scoring time?</strong> Recreate the features with the same cutoff, availability rules and units as the live decision.</p>
+<p><a href="#lab-211-challenge-a-sudden-gain">Lab 2.11</a></p>
+<h2 id="core-concepts">Core concepts</h2>
+<p>Exploratory analysis should compare missingness and distributions by time and source. A feature store can share definitions between historical and online reads. It cannot repair a definition that uses future outcomes. Record event and availability timestamps separately.</p>
+<p>Define a feature in words before querying it. For a count in the last hour, specify whether the boundary is inclusive, which clock defines the hour and which events had arrived when scoring began. Version those decisions together. A training job run tomorrow can otherwise include corrections unavailable today.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A model at noon uses the last hour of scans. A scan made at 11:58 arrives at 12:05. A retrospective join on event time counts it, but the original model could never have seen it.</p>
+<h2 id="practice">Practice</h2>
+<p>At 10:00 count arrivals since 09:00. Event and ingestion times are 09:01/09:02, 09:40/10:01 and 08:58/09:05. Give the live count and a replay check.</p>
+<details class="answer"><summary>Check your answer</summary>
+<p>Only the first qualifies. The second arrived too late and the third occurred outside the window. Replay with both time conditions and compare the stored live value by request ID.</p>
+<p class="answer-reading">Review on LearningPathX · Guide<br><a href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-exploratory-analysis-feature-engineering-and-feature-stores.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_practice_continue__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener">NCA-AMAD: Exploratory Analysis, Feature Engineering, and Feature Stores&nbsp;<span aria-hidden="true">↗</span></a></p></details><h3 id="lab-211-challenge-a-sudden-gain">Lab 2.11 Challenge a sudden gain</h3>
+<p><strong>Your turn.</strong> North reports distance in miles and South switches from miles to kilometers. A model begins favoring South. What must happen before retraining?</p>
+<details class="answer lab-answer"><summary>Check lab 2.11 answer</summary>
+<p>Compare distributions around the switch, recover unit metadata and convert both feeds to a common unit. Replay the same model. Training on mixed units could encode a collection error as a regional effect.</p>
+</details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learningpathx.com/guide/NCA-AMAD/nca-amad-exploratory-analysis-feature-engineering-and-feature-stores.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_lesson_reference__rebuild-a-feature-at-decision-time">NCA-AMAD: Exploratory Analysis, Feature Engineering, and Feature Stores</a> <em>Guide</em></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../route-incoming-records/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Route incoming records</span></a><a class="pager-link next" rel="next" href="../preserve-a-label-through-cleaning/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Preserve a label through cleaning</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More NCA-AMAD practice</strong>
+      <a href="https://learningpathx.com/learning-path/NCA-AMAD?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_learning_path__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener">View the NCA-AMAD learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>The main learning path offers 5 of 16 topics free. The other 11 require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#core-concepts">Core concepts</a></li><li class="toc-level-2"><a href="#worked-example">Worked example</a></li><li class="toc-level-2"><a href="#practice">Practice</a></li><li class="toc-level-3"><a href="#lab-211-challenge-a-sudden-gain">Lab 2.11 Challenge a sudden gain</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../../">Certifications</a><a href="../../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../../">NCA-AMAD study guide</a><a href="https://www.nvidia.com/en-us/learn/certification/ai-model-application-development-associate/" target="_blank" rel="noopener">NCA-AMAD exam guide (PDF)&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=nca-amad_study_pack&amp;utm_content=pages_footer__lesson_rebuild-a-feature-at-decision-time" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

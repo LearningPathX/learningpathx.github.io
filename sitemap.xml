@@ -135,4 +135,46 @@
   <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/design-a-narrow-inventory-tool/</loc></url>
   <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/connect-an-mcp-catalog-server/</loc></url>
   <url><loc>https://learningpathx.github.io/ccdv-f-study-guide/notes/tools/choose-between-a-skill-and-a-service/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/choose-who-directs-the-search/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/check-an-action-before-execution/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/order-independent-checks/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/carry-state-across-a-pause/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/find-the-first-unsafe-step/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/agents/measure-useful-agent-work/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/data/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/data/route-incoming-records/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/data/rebuild-a-feature-at-decision-time/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/data/preserve-a-label-through-cleaning/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/data/trace-a-record-to-its-permitted-use/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/data/score-a-feedback-cycle/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/inference/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/inference/locate-a-cold-start/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/inference/split-first-token-from-completion/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/inference/trade-batch-size-for-waiting-time/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/inference/price-an-accepted-response/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/customization/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/customization/choose-a-repair-for-the-right-failure/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/customization/validate-an-extracted-record/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/customization/recover-a-missing-exception/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/customization/choose-supervision-and-test-for-loss/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/customization/release-an-adapter-safely/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/models/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/models/start-with-a-baseline-model/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/models/budget-a-model-request/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/models/specify-the-visual-output/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/models/select-a-model-under-constraints/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/enterprise/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/enterprise/trace-a-blueprint-to-an-outcome/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/enterprise/trace-a-request-through-deployment/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/enterprise/connect-factory-layers-to-staff-time/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/physical/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/physical/place-the-physical-feedback-loop/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/physical/investigate-a-transfer-gap/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/sizing/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/sizing/fit-one-worker-before-scaling/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/sizing/freeze-a-release-and-its-recovery-plan/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/notes/sizing/time-an-incident-and-trace-drift/</loc></url>
+  <url><loc>https://learningpathx.github.io/nca-amad-study-guide/cases/glass-exception/</loc></url>
 </urlset>
