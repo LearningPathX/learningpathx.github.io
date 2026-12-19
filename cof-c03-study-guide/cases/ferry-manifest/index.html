@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>The second ferry manifest | COF-C03</title>
+<meta name="description" content="Reconcile two Snowflake load paths, a cancelled booking and a live share. Work out the bicycle count before a ferry turns riders away.">
+<link rel="canonical" href="https://learningpathx.github.io/cof-c03-study-guide/cases/ferry-manifest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="The second ferry manifest | COF-C03">
+<meta property="og:description" content="Reconcile two Snowflake load paths, a cancelled booking and a live share. Work out the bicycle count before a ferry turns riders away.">
+<meta property="og:url" content="https://learningpathx.github.io/cof-c03-study-guide/cases/ferry-manifest/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The second ferry manifest | COF-C03">
+<meta name="twitter:description" content="Reconcile two Snowflake load paths, a cancelled booking and a live share. Work out the bicycle count before a ferry turns riders away.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "The second ferry manifest", "url": "https://learningpathx.github.io/cof-c03-study-guide/cases/ferry-manifest/", "description": "Reconcile two Snowflake load paths, a cancelled booking and a live share. Work out the bicycle count before a ferry turns riders away.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/cof-c03-study-guide/notes/collaboration/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "COF-C03", "item": "https://learningpathx.github.io/cof-c03-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Data Collaboration", "item": "https://learningpathx.github.io/cof-c03-study-guide/notes/collaboration/"}, {"@type": "ListItem", "position": 4, "name": "The second ferry manifest", "item": "https://learningpathx.github.io/cof-c03-study-guide/cases/ferry-manifest/"}]}, "learningResourceType": "Practice exercise", "timeRequired": "PT20M", "isAccessibleForFree": true, "about": ["COF-C03", "Data Collaboration"], "teaches": "The second ferry manifest", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../assets/reading.css">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../assets/navigation.css">
+<script defer src="../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../#providers">Providers</a><a class="course-tab" href="../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_header__example" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../">Certifications</a><a class="course-tab" href="../../../#providers">Providers</a><a class="course-tab" href="../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_header__example" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="COF-C03" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="COF-C03 pages"><div class="course-heading">COF-C03 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search COF-C03 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../notes/architecture/"><span class="nav-index" aria-hidden="true">01</span><span>Snowflake AI Data Cloud Features &amp; Architecture</span></a>
+<details class="topic-branch" data-branch="architecture">
+  <summary aria-label="Topics in Snowflake AI Data Cloud Features &amp; Architecture"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/trace-a-query-across-three-layers/">Trace a query across three layers</a>
+  <details class="article-branch" data-branch="architecture/trace-a-query-across-three-layers">
+    <summary aria-label="3 articles for Trace a query across three layers">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#practice">Practice</a></li><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/describe-and-use-the-snowflake-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and use the Snowflake architecture</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-architecture-storage-compute-and-cloud-services.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Architecture: Storage, Compute, and Cloud Services</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowpro-core-cof-c03-and-snowflake-ai-data-cloud-overview.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">SnowPro Core COF-C03 and Snowflake AI Data Cloud Overview</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/choose-a-workspace-for-the-job/">Choose a workspace for the job</a>
+  <details class="article-branch" data-branch="architecture/choose-a-workspace-for-the-job">
+    <summary aria-label="2 articles for Choose a workspace for the job">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#practice">Practice</a></li><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/use-snowflake-interfaces-and-tools-based-on-use-cases.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use Snowflake Interfaces and tools based on use cases</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/cof-c03-skills-roadmap-documentation-labs-and-certification-preparation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">COF-C03 Skills Roadmap: Documentation, Labs, and Certification Preparation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/resolve-a-shadowed-table/">Resolve a shadowed table</a>
+  <details class="article-branch" data-branch="architecture/resolve-a-shadowed-table">
+    <summary aria-label="1 article for Resolve a shadowed table">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/resolve-a-shadowed-table/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/resolve-a-shadowed-table/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/resolve-a-shadowed-table/#practice">Practice</a></li><li><a href="../../notes/architecture/resolve-a-shadowed-table/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/differentiate-snowflake-object-hierarchy-and-types.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Differentiate Snowflake object hierarchy and types</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/match-capacity-to-the-queue/">Match capacity to the queue</a>
+  <details class="article-branch" data-branch="architecture/match-capacity-to-the-queue">
+    <summary aria-label="2 articles for Match capacity to the queue">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/match-capacity-to-the-queue/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/match-capacity-to-the-queue/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/match-capacity-to-the-queue/#practice">Practice</a></li><li><a href="../../notes/architecture/match-capacity-to-the-queue/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/configure-virtual-warehouses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure virtual warehouses</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/virtual-warehouses-sizing-scaling-concurrency-and-cost.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Virtual Warehouses: Sizing, Scaling, Concurrency, and Cost</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/read-partition-ranges-before-a-scan/">Read partition ranges before a scan</a>
+  <details class="article-branch" data-branch="architecture/read-partition-ranges-before-a-scan">
+    <summary aria-label="2 articles for Read partition ranges before a scan">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#practice">Practice</a></li><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-snowflake-storage-concepts.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain Snowflake storage concepts</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-objects-micro-partitions-and-data-organization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Objects, Micro-partitions, and Data Organization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/route-a-question-to-the-right-ai-feature/">Route a question to the right AI feature</a>
+  <details class="article-branch" data-branch="architecture/route-a-question-to-the-right-ai-feature">
+    <summary aria-label="1 article for Route a question to the right AI feature">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#practice">Practice</a></li><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-ai-ml-and-application-development-features.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain AI/ML and application development features</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/governance/"><span class="nav-index" aria-hidden="true">02</span><span>Account Management and Data Governance</span></a>
+<details class="topic-branch" data-branch="governance">
+  <summary aria-label="Topics in Account Management and Data Governance"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/governance/find-the-missing-grant/">Find the missing grant</a>
+  <details class="article-branch" data-branch="governance/find-the-missing-grant">
+    <summary aria-label="2 articles for Find the missing grant">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/governance/find-the-missing-grant/#core-concepts">Core concepts</a></li><li><a href="../../notes/governance/find-the-missing-grant/#worked-example">Worked example</a></li><li><a href="../../notes/governance/find-the-missing-grant/#practice">Practice</a></li><li><a href="../../notes/governance/find-the-missing-grant/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-snowflake-security-model-and-principles.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain Snowflake security model and principles</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/managing-snowflake-accounts-organizations-roles-and-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Managing Snowflake Accounts, Organizations, Roles, and Access</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/governance/predict-visible-rows-and-values/">Predict visible rows and values</a>
+  <details class="article-branch" data-branch="governance/predict-visible-rows-and-values">
+    <summary aria-label="1 article for Predict visible rows and values">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/governance/predict-visible-rows-and-values/#core-concepts">Core concepts</a></li><li><a href="../../notes/governance/predict-visible-rows-and-values/#worked-example">Worked example</a></li><li><a href="../../notes/governance/predict-visible-rows-and-values/#practice">Practice</a></li><li><a href="../../notes/governance/predict-visible-rows-and-values/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/define-data-governance-features-and-how-they-are-used.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Define data governance features and how they are used</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/governance/reconcile-warehouse-credits/">Reconcile warehouse credits</a>
+  <details class="article-branch" data-branch="governance/reconcile-warehouse-credits">
+    <summary aria-label="2 articles for Reconcile warehouse credits">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/governance/reconcile-warehouse-credits/#core-concepts">Core concepts</a></li><li><a href="../../notes/governance/reconcile-warehouse-credits/#worked-example">Worked example</a></li><li><a href="../../notes/governance/reconcile-warehouse-credits/#practice">Practice</a></li><li><a href="../../notes/governance/reconcile-warehouse-credits/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-monitoring-and-cost-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain monitoring and cost management</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/monitoring-queries-warehouses-storage-and-account-activity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Monitoring Queries, Warehouses, Storage, and Account Activity</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/transfer/"><span class="nav-index" aria-hidden="true">03</span><span>Data Loading, Unloading, and Connectivity</span></a>
+<details class="topic-branch" data-branch="transfer">
+  <summary aria-label="Topics in Data Loading, Unloading, and Connectivity"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/transfer/balance-a-file-transfer/">Balance a file transfer</a>
+  <details class="article-branch" data-branch="transfer/balance-a-file-transfer">
+    <summary aria-label="3 articles for Balance a file transfer">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/transfer/balance-a-file-transfer/#core-concepts">Core concepts</a></li><li><a href="../../notes/transfer/balance-a-file-transfer/#worked-example">Worked example</a></li><li><a href="../../notes/transfer/balance-a-file-transfer/#practice">Practice</a></li><li><a href="../../notes/transfer/balance-a-file-transfer/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/perform-data-loading-and-unloading.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform data loading and unloading</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/loading-data-with-stages-file-formats-copy-into-and-snowpipe.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Loading Data with Stages, File Formats, COPY INTO, and Snowpipe</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/unloading-data-and-building-reliable-export-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Unloading Data and Building Reliable Export Workflows</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/transfer/stop-a-duplicate-replay/">Stop a duplicate replay</a>
+  <details class="article-branch" data-branch="transfer/stop-a-duplicate-replay">
+    <summary aria-label="2 articles for Stop a duplicate replay">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/transfer/stop-a-duplicate-replay/#core-concepts">Core concepts</a></li><li><a href="../../notes/transfer/stop-a-duplicate-replay/#worked-example">Worked example</a></li><li><a href="../../notes/transfer/stop-a-duplicate-replay/#practice">Practice</a></li><li><a href="../../notes/transfer/stop-a-duplicate-replay/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/perform-automated-data-ingestion.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform automated data ingestion</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-sql-transformation-streams-tasks-and-pipeline-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake SQL Transformation, Streams, Tasks, and Pipeline Patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/transfer/diagnose-a-connection-by-its-last-success/">Diagnose a connection by its last success</a>
+  <details class="article-branch" data-branch="transfer/diagnose-a-connection-by-its-last-success">
+    <summary aria-label="3 articles for Diagnose a connection by its last success">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#core-concepts">Core concepts</a></li><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#worked-example">Worked example</a></li><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#practice">Practice</a></li><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/identify-the-different-snowflake-connectors-and-integrations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the different Snowflake Connectors and integrations</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-connectivity-drivers-connectors-network-policies-and-authentication.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Connectivity: Drivers, Connectors, Network Policies, and Authentication</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/troubleshooting-snowflake-loading-connectivity-access-and-performance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Troubleshooting Snowflake Loading, Connectivity, Access, and Performance</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/performance/"><span class="nav-index" aria-hidden="true">04</span><span>Performance Optimization, Querying, and Transformation</span></a>
+<details class="topic-branch" data-branch="performance">
+  <summary aria-label="Topics in Performance Optimization, Querying, and Transformation"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/account-for-the-missing-seconds/">Account for the missing seconds</a>
+  <details class="article-branch" data-branch="performance/account-for-the-missing-seconds">
+    <summary aria-label="1 article for Account for the missing seconds">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/account-for-the-missing-seconds/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/account-for-the-missing-seconds/#worked-example">Worked example</a></li><li><a href="../../notes/performance/account-for-the-missing-seconds/#practice">Practice</a></li><li><a href="../../notes/performance/account-for-the-missing-seconds/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/evaluate-query-performance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Evaluate query performance</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/choose-an-optimization-worth-maintaining/">Choose an optimization worth maintaining</a>
+  <details class="article-branch" data-branch="performance/choose-an-optimization-worth-maintaining">
+    <summary aria-label="2 articles for Choose an optimization worth maintaining">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#worked-example">Worked example</a></li><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#practice">Practice</a></li><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/optimize-query-performance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize query performance</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-query-performance-and-cost-optimization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Query Performance and Cost Optimization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/distinguish-two-kinds-of-reuse/">Distinguish two kinds of reuse</a>
+  <details class="article-branch" data-branch="performance/distinguish-two-kinds-of-reuse">
+    <summary aria-label="1 article for Distinguish two kinds of reuse">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#worked-example">Worked example</a></li><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#practice">Practice</a></li><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/use-snowflake-caching.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use Snowflake caching</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/count-orders-after-flattening-lines/">Count orders after flattening lines</a>
+  <details class="article-branch" data-branch="performance/count-orders-after-flattening-lines">
+    <summary aria-label="2 articles for Count orders after flattening lines">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/count-orders-after-flattening-lines/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/count-orders-after-flattening-lines/#worked-example">Worked example</a></li><li><a href="../../notes/performance/count-orders-after-flattening-lines/#practice">Practice</a></li><li><a href="../../notes/performance/count-orders-after-flattening-lines/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/perform-data-transformation-techniques.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform data transformation techniques</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/working-with-structured-semi-structured-and-unstructured-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Working with Structured, Semi-structured, and Unstructured Data</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/collaboration/"><span class="nav-index" aria-hidden="true">05</span><span>Data Collaboration</span></a>
+<details class="topic-branch" data-branch="collaboration" open>
+  <summary aria-label="Topics in Data Collaboration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/collaboration/recover-the-last-good-version/">Recover the last good version</a>
+  <details class="article-branch" data-branch="collaboration/recover-the-last-good-version">
+    <summary aria-label="2 articles for Recover the last good version">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/collaboration/recover-the-last-good-version/#core-concepts">Core concepts</a></li><li><a href="../../notes/collaboration/recover-the-last-good-version/#worked-example">Worked example</a></li><li><a href="../../notes/collaboration/recover-the-last-good-version/#practice">Practice</a></li><li><a href="../../notes/collaboration/recover-the-last-good-version/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-data-collaboration-and-protection.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain data collaboration and protection</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/data-protection-with-time-travel-fail-safe-and-zero-copy-cloning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Data Protection with Time Travel, Fail-safe, and Zero-copy Cloning</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/collaboration/limit-live-access-for-a-partner/">Limit live access for a partner</a>
+  <details class="article-branch" data-branch="collaboration/limit-live-access-for-a-partner">
+    <summary aria-label="2 articles for Limit live access for a partner">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#core-concepts">Core concepts</a></li><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#worked-example">Worked example</a></li><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#practice">Practice</a></li><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-snowflake-s-data-sharing-capabilities.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain Snowflake&#x27;s data sharing capabilities</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/secure-data-sharing-marketplace-and-collaboration-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Secure Data Sharing, Marketplace, and Collaboration Models</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/collaboration/choose-a-distribution-channel/">Choose a distribution channel</a>
+  <details class="article-branch" data-branch="collaboration/choose-a-distribution-channel">
+    <summary aria-label="1 article for Choose a distribution channel">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/collaboration/choose-a-distribution-channel/#core-concepts">Core concepts</a></li><li><a href="../../notes/collaboration/choose-a-distribution-channel/#worked-example">Worked example</a></li><li><a href="../../notes/collaboration/choose-a-distribution-channel/#practice">Practice</a></li><li><a href="../../notes/collaboration/choose-a-distribution-channel/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/share-data-using-the-snowflake-marketplace-and-listings.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Share data using the Snowflake Marketplace and listings</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="./" aria-current="page">The second ferry manifest</a></li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>COF-C03</span></summary>
+      <nav aria-label="COF-C03 pages"><div class="course-heading">COF-C03 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search COF-C03 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../notes/architecture/"><span class="nav-index" aria-hidden="true">01</span><span>Snowflake AI Data Cloud Features &amp; Architecture</span></a>
+<details class="topic-branch" data-branch="architecture">
+  <summary aria-label="Topics in Snowflake AI Data Cloud Features &amp; Architecture"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/trace-a-query-across-three-layers/">Trace a query across three layers</a>
+  <details class="article-branch" data-branch="architecture/trace-a-query-across-three-layers">
+    <summary aria-label="3 articles for Trace a query across three layers">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#practice">Practice</a></li><li><a href="../../notes/architecture/trace-a-query-across-three-layers/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/describe-and-use-the-snowflake-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and use the Snowflake architecture</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-architecture-storage-compute-and-cloud-services.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Architecture: Storage, Compute, and Cloud Services</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowpro-core-cof-c03-and-snowflake-ai-data-cloud-overview.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">SnowPro Core COF-C03 and Snowflake AI Data Cloud Overview</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/choose-a-workspace-for-the-job/">Choose a workspace for the job</a>
+  <details class="article-branch" data-branch="architecture/choose-a-workspace-for-the-job">
+    <summary aria-label="2 articles for Choose a workspace for the job">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#practice">Practice</a></li><li><a href="../../notes/architecture/choose-a-workspace-for-the-job/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/use-snowflake-interfaces-and-tools-based-on-use-cases.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use Snowflake Interfaces and tools based on use cases</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/cof-c03-skills-roadmap-documentation-labs-and-certification-preparation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">COF-C03 Skills Roadmap: Documentation, Labs, and Certification Preparation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/resolve-a-shadowed-table/">Resolve a shadowed table</a>
+  <details class="article-branch" data-branch="architecture/resolve-a-shadowed-table">
+    <summary aria-label="1 article for Resolve a shadowed table">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/resolve-a-shadowed-table/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/resolve-a-shadowed-table/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/resolve-a-shadowed-table/#practice">Practice</a></li><li><a href="../../notes/architecture/resolve-a-shadowed-table/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/differentiate-snowflake-object-hierarchy-and-types.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Differentiate Snowflake object hierarchy and types</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/match-capacity-to-the-queue/">Match capacity to the queue</a>
+  <details class="article-branch" data-branch="architecture/match-capacity-to-the-queue">
+    <summary aria-label="2 articles for Match capacity to the queue">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/match-capacity-to-the-queue/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/match-capacity-to-the-queue/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/match-capacity-to-the-queue/#practice">Practice</a></li><li><a href="../../notes/architecture/match-capacity-to-the-queue/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/configure-virtual-warehouses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure virtual warehouses</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/virtual-warehouses-sizing-scaling-concurrency-and-cost.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Virtual Warehouses: Sizing, Scaling, Concurrency, and Cost</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/read-partition-ranges-before-a-scan/">Read partition ranges before a scan</a>
+  <details class="article-branch" data-branch="architecture/read-partition-ranges-before-a-scan">
+    <summary aria-label="2 articles for Read partition ranges before a scan">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#practice">Practice</a></li><li><a href="../../notes/architecture/read-partition-ranges-before-a-scan/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-snowflake-storage-concepts.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain Snowflake storage concepts</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-objects-micro-partitions-and-data-organization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Objects, Micro-partitions, and Data Organization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/architecture/route-a-question-to-the-right-ai-feature/">Route a question to the right AI feature</a>
+  <details class="article-branch" data-branch="architecture/route-a-question-to-the-right-ai-feature">
+    <summary aria-label="1 article for Route a question to the right AI feature">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#core-concepts">Core concepts</a></li><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#worked-example">Worked example</a></li><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#practice">Practice</a></li><li><a href="../../notes/architecture/route-a-question-to-the-right-ai-feature/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-ai-ml-and-application-development-features.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain AI/ML and application development features</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/governance/"><span class="nav-index" aria-hidden="true">02</span><span>Account Management and Data Governance</span></a>
+<details class="topic-branch" data-branch="governance">
+  <summary aria-label="Topics in Account Management and Data Governance"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/governance/find-the-missing-grant/">Find the missing grant</a>
+  <details class="article-branch" data-branch="governance/find-the-missing-grant">
+    <summary aria-label="2 articles for Find the missing grant">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/governance/find-the-missing-grant/#core-concepts">Core concepts</a></li><li><a href="../../notes/governance/find-the-missing-grant/#worked-example">Worked example</a></li><li><a href="../../notes/governance/find-the-missing-grant/#practice">Practice</a></li><li><a href="../../notes/governance/find-the-missing-grant/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-snowflake-security-model-and-principles.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain Snowflake security model and principles</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/managing-snowflake-accounts-organizations-roles-and-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Managing Snowflake Accounts, Organizations, Roles, and Access</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/governance/predict-visible-rows-and-values/">Predict visible rows and values</a>
+  <details class="article-branch" data-branch="governance/predict-visible-rows-and-values">
+    <summary aria-label="1 article for Predict visible rows and values">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/governance/predict-visible-rows-and-values/#core-concepts">Core concepts</a></li><li><a href="../../notes/governance/predict-visible-rows-and-values/#worked-example">Worked example</a></li><li><a href="../../notes/governance/predict-visible-rows-and-values/#practice">Practice</a></li><li><a href="../../notes/governance/predict-visible-rows-and-values/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/define-data-governance-features-and-how-they-are-used.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Define data governance features and how they are used</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/governance/reconcile-warehouse-credits/">Reconcile warehouse credits</a>
+  <details class="article-branch" data-branch="governance/reconcile-warehouse-credits">
+    <summary aria-label="2 articles for Reconcile warehouse credits">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/governance/reconcile-warehouse-credits/#core-concepts">Core concepts</a></li><li><a href="../../notes/governance/reconcile-warehouse-credits/#worked-example">Worked example</a></li><li><a href="../../notes/governance/reconcile-warehouse-credits/#practice">Practice</a></li><li><a href="../../notes/governance/reconcile-warehouse-credits/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-monitoring-and-cost-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain monitoring and cost management</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/monitoring-queries-warehouses-storage-and-account-activity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Monitoring Queries, Warehouses, Storage, and Account Activity</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/transfer/"><span class="nav-index" aria-hidden="true">03</span><span>Data Loading, Unloading, and Connectivity</span></a>
+<details class="topic-branch" data-branch="transfer">
+  <summary aria-label="Topics in Data Loading, Unloading, and Connectivity"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/transfer/balance-a-file-transfer/">Balance a file transfer</a>
+  <details class="article-branch" data-branch="transfer/balance-a-file-transfer">
+    <summary aria-label="3 articles for Balance a file transfer">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/transfer/balance-a-file-transfer/#core-concepts">Core concepts</a></li><li><a href="../../notes/transfer/balance-a-file-transfer/#worked-example">Worked example</a></li><li><a href="../../notes/transfer/balance-a-file-transfer/#practice">Practice</a></li><li><a href="../../notes/transfer/balance-a-file-transfer/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/perform-data-loading-and-unloading.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform data loading and unloading</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/loading-data-with-stages-file-formats-copy-into-and-snowpipe.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Loading Data with Stages, File Formats, COPY INTO, and Snowpipe</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/unloading-data-and-building-reliable-export-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Unloading Data and Building Reliable Export Workflows</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/transfer/stop-a-duplicate-replay/">Stop a duplicate replay</a>
+  <details class="article-branch" data-branch="transfer/stop-a-duplicate-replay">
+    <summary aria-label="2 articles for Stop a duplicate replay">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/transfer/stop-a-duplicate-replay/#core-concepts">Core concepts</a></li><li><a href="../../notes/transfer/stop-a-duplicate-replay/#worked-example">Worked example</a></li><li><a href="../../notes/transfer/stop-a-duplicate-replay/#practice">Practice</a></li><li><a href="../../notes/transfer/stop-a-duplicate-replay/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/perform-automated-data-ingestion.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform automated data ingestion</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-sql-transformation-streams-tasks-and-pipeline-patterns.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake SQL Transformation, Streams, Tasks, and Pipeline Patterns</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/transfer/diagnose-a-connection-by-its-last-success/">Diagnose a connection by its last success</a>
+  <details class="article-branch" data-branch="transfer/diagnose-a-connection-by-its-last-success">
+    <summary aria-label="3 articles for Diagnose a connection by its last success">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#core-concepts">Core concepts</a></li><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#worked-example">Worked example</a></li><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#practice">Practice</a></li><li><a href="../../notes/transfer/diagnose-a-connection-by-its-last-success/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/identify-the-different-snowflake-connectors-and-integrations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the different Snowflake Connectors and integrations</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-connectivity-drivers-connectors-network-policies-and-authentication.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Connectivity: Drivers, Connectors, Network Policies, and Authentication</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/troubleshooting-snowflake-loading-connectivity-access-and-performance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Troubleshooting Snowflake Loading, Connectivity, Access, and Performance</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/performance/"><span class="nav-index" aria-hidden="true">04</span><span>Performance Optimization, Querying, and Transformation</span></a>
+<details class="topic-branch" data-branch="performance">
+  <summary aria-label="Topics in Performance Optimization, Querying, and Transformation"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/account-for-the-missing-seconds/">Account for the missing seconds</a>
+  <details class="article-branch" data-branch="performance/account-for-the-missing-seconds">
+    <summary aria-label="1 article for Account for the missing seconds">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/account-for-the-missing-seconds/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/account-for-the-missing-seconds/#worked-example">Worked example</a></li><li><a href="../../notes/performance/account-for-the-missing-seconds/#practice">Practice</a></li><li><a href="../../notes/performance/account-for-the-missing-seconds/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/evaluate-query-performance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Evaluate query performance</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/choose-an-optimization-worth-maintaining/">Choose an optimization worth maintaining</a>
+  <details class="article-branch" data-branch="performance/choose-an-optimization-worth-maintaining">
+    <summary aria-label="2 articles for Choose an optimization worth maintaining">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#worked-example">Worked example</a></li><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#practice">Practice</a></li><li><a href="../../notes/performance/choose-an-optimization-worth-maintaining/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/optimize-query-performance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize query performance</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/snowflake-query-performance-and-cost-optimization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Snowflake Query Performance and Cost Optimization</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/distinguish-two-kinds-of-reuse/">Distinguish two kinds of reuse</a>
+  <details class="article-branch" data-branch="performance/distinguish-two-kinds-of-reuse">
+    <summary aria-label="1 article for Distinguish two kinds of reuse">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#worked-example">Worked example</a></li><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#practice">Practice</a></li><li><a href="../../notes/performance/distinguish-two-kinds-of-reuse/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/use-snowflake-caching.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use Snowflake caching</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/performance/count-orders-after-flattening-lines/">Count orders after flattening lines</a>
+  <details class="article-branch" data-branch="performance/count-orders-after-flattening-lines">
+    <summary aria-label="2 articles for Count orders after flattening lines">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/performance/count-orders-after-flattening-lines/#core-concepts">Core concepts</a></li><li><a href="../../notes/performance/count-orders-after-flattening-lines/#worked-example">Worked example</a></li><li><a href="../../notes/performance/count-orders-after-flattening-lines/#practice">Practice</a></li><li><a href="../../notes/performance/count-orders-after-flattening-lines/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/perform-data-transformation-techniques.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform data transformation techniques</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/working-with-structured-semi-structured-and-unstructured-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Working with Structured, Semi-structured, and Unstructured Data</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../notes/collaboration/"><span class="nav-index" aria-hidden="true">05</span><span>Data Collaboration</span></a>
+<details class="topic-branch" data-branch="collaboration" open>
+  <summary aria-label="Topics in Data Collaboration"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../notes/collaboration/recover-the-last-good-version/">Recover the last good version</a>
+  <details class="article-branch" data-branch="collaboration/recover-the-last-good-version">
+    <summary aria-label="2 articles for Recover the last good version">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/collaboration/recover-the-last-good-version/#core-concepts">Core concepts</a></li><li><a href="../../notes/collaboration/recover-the-last-good-version/#worked-example">Worked example</a></li><li><a href="../../notes/collaboration/recover-the-last-good-version/#practice">Practice</a></li><li><a href="../../notes/collaboration/recover-the-last-good-version/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-data-collaboration-and-protection.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain data collaboration and protection</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/data-protection-with-time-travel-fail-safe-and-zero-copy-cloning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Data Protection with Time Travel, Fail-safe, and Zero-copy Cloning</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/collaboration/limit-live-access-for-a-partner/">Limit live access for a partner</a>
+  <details class="article-branch" data-branch="collaboration/limit-live-access-for-a-partner">
+    <summary aria-label="2 articles for Limit live access for a partner">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#core-concepts">Core concepts</a></li><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#worked-example">Worked example</a></li><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#practice">Practice</a></li><li><a href="../../notes/collaboration/limit-live-access-for-a-partner/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/explain-snowflake-s-data-sharing-capabilities.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Explain Snowflake&#x27;s data sharing capabilities</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/secure-data-sharing-marketplace-and-collaboration-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">Secure Data Sharing, Marketplace, and Collaboration Models</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../notes/collaboration/choose-a-distribution-channel/">Choose a distribution channel</a>
+  <details class="article-branch" data-branch="collaboration/choose-a-distribution-channel">
+    <summary aria-label="1 article for Choose a distribution channel">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../notes/collaboration/choose-a-distribution-channel/#core-concepts">Core concepts</a></li><li><a href="../../notes/collaboration/choose-a-distribution-channel/#worked-example">Worked example</a></li><li><a href="../../notes/collaboration/choose-a-distribution-channel/#practice">Practice</a></li><li><a href="../../notes/collaboration/choose-a-distribution-channel/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/COF-C03/share-data-using-the-snowflake-marketplace-and-listings.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_sidebar_article__example" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Share data using the Snowflake Marketplace and listings</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="./" aria-current="page">The second ferry manifest</a></li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../">COF-C03</a> <span aria-hidden="true">/</span> <a href="../../notes/collaboration/">Data Collaboration</a></nav><span><span class="page-kind">Practice exercise · </span>26 of 26</span></div>
+    <article class="markdown" aria-labelledby="the-second-ferry-manifest">
+<h1 id="the-second-ferry-manifest">The second ferry manifest</h1>
+<p><strong>20-minute case</strong> · Fictional port records · Paper or Python 3</p>
+<p>At 06:10 the island dispatcher sees 47 bicycles on a ferry with 40 racks. She wants to turn seven riders away. The driver remembers boarding fewer than 40. You have ten minutes to decide what the port can tell the carrier.</p>
+<h2 id="dispatch-rules">Dispatch rules</h2>
+<ul>
+<li>One event records the current bicycle count on one booking. Keep the greatest revision for each booking. Identical copies of that revision count once. Conflicting copies at the same winning revision block dispatch.</li>
+<li>The booking office signed for exactly A, B and C on sailing F7. A cancellation contributes zero. F8 departs later.</li>
+<li>Release only the sailing code and bicycle total, through a secure view to the carrier's existing Snowflake account in this region. No names or booking identifiers may cross the boundary. A second operator must verify the totals and test the consumer role before release.</li>
+<li>Keep the raw landing table for audit. The carrier reads live data. A bad update to a published view can reach it immediately.</li>
+</ul>
+<h2 id="evidence-at-0610">Evidence at 06:10</h2>
+<p>The pipe accepted tide01 at 06:00. An operator ran a separate bulk load of the same file at 06:03. At 06:05 tide02 arrived through the pipe. The extract below contains all rows. The dashboard filters to F7 and sums every landed quantity.</p>
+<div class="table-frame" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th scope="col">File and route</th>
+<th scope="col">Sailing</th>
+<th scope="col">Booking</th>
+<th scope="col">Revision</th>
+<th scope="col">Status</th>
+<th class="align-right" scope="col">Bikes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tide01 pipe</td>
+<td>F7</td>
+<td>A</td>
+<td>1</td>
+<td>Active</td>
+<td class="align-right">10</td>
+</tr>
+<tr>
+<td>tide01 pipe</td>
+<td>F7</td>
+<td>B</td>
+<td>1</td>
+<td>Active</td>
+<td class="align-right">8</td>
+</tr>
+<tr>
+<td>tide01 bulk</td>
+<td>F7</td>
+<td>A</td>
+<td>1</td>
+<td>Active</td>
+<td class="align-right">10</td>
+</tr>
+<tr>
+<td>tide01 bulk</td>
+<td>F7</td>
+<td>B</td>
+<td>1</td>
+<td>Active</td>
+<td class="align-right">8</td>
+</tr>
+<tr>
+<td>tide02 pipe</td>
+<td>F7</td>
+<td>B</td>
+<td>2</td>
+<td>Cancelled</td>
+<td class="align-right">0</td>
+</tr>
+<tr>
+<td>tide02 pipe</td>
+<td>F7</td>
+<td>C</td>
+<td>1</td>
+<td>Active</td>
+<td class="align-right">11</td>
+</tr>
+<tr>
+<td>tide02 pipe</td>
+<td>F8</td>
+<td>D</td>
+<td>1</td>
+<td>Active</td>
+<td class="align-right">16</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The production share currently includes a table with booking IDs. The verification log is empty. At 06:17 a second operator confirms that the only accessible object in a replacement share projects exactly the two approved fields for F7 and matches the signed roster and your calculation. Assume the old grant has been removed and checked.</p>
+<h2 id="your-handoff">Your handoff</h2>
+<p>Complete the log before reading the solution. Include a prevention step and a check that could invalidate the result even when the total fits.</p>
+<div class="table-frame" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th scope="col">Checkpoint</th>
+<th scope="col">Value or decision</th>
+<th scope="col">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard and exact repeats</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Latest bookings and remaining capacity</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>06:10 access and release</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>06:17 payload and release</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Next file or conflicting revision</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="reference-solution">Reference solution</h2>
+<ol>
+<li>Reproduce 47 as 10 + 8 + 10 + 8 + 0 + 11. F8 contributes nothing. Removing the second copy of each tide01 row subtracts 18, leaving 29. This still includes an obsolete reservation.</li>
+<li>Resolve revisions before filtering active rows. B revision 2 supersedes the eight bikes. A contributes 10, B contributes zero and C contributes 11. The roster is complete. The ferry has 21 bikes and 19 spare racks. There is no evidence for rejecting seven riders.</li>
+<li>At 06:10 hold the release. Contain access to the broad table immediately and escalate the possible disclosure for review. Preserve the access evidence. Removing a grant cannot retrieve an earlier export. Build a checked snapshot separately and expose only its approved aggregate through the secure view.</li>
+<li>At 06:17 the two gates have passed. Publish one row, <strong>F7, 21</strong>. Keep the booking-level proof internal. Point the view only at verified batches so the next arrival cannot change this answer without review.</li>
+<li>Give each file prefix one ingestion owner. Reconcile load history and business keys before replay. A second C revision 1 with 12 bikes would block release even though both totals fit. Neither arrival time nor a larger warehouse can decide which record is authoritative.</li>
+</ol>
+<h2 id="reproduce-the-tally-offline">Reproduce the tally offline</h2>
+<p>This small Python 3 check uses only the standard library. The list keeps the sailing, booking, revision, status and quantity from the table. It omits transport labels because they do not define a booking.</p>
+<pre><code class="language-python">rows = [
+    (&quot;F7&quot;, &quot;A&quot;, 1, &quot;Active&quot;, 10), (&quot;F7&quot;, &quot;B&quot;, 1, &quot;Active&quot;, 8),
+    (&quot;F7&quot;, &quot;A&quot;, 1, &quot;Active&quot;, 10), (&quot;F7&quot;, &quot;B&quot;, 1, &quot;Active&quot;, 8),
+    (&quot;F7&quot;, &quot;B&quot;, 2, &quot;Cancelled&quot;, 0), (&quot;F7&quot;, &quot;C&quot;, 1, &quot;Active&quot;, 11),
+    (&quot;F8&quot;, &quot;D&quot;, 1, &quot;Active&quot;, 16),
+]
+
+def tally(events):
+    by_booking = {}
+    for sailing, booking, revision, status, bikes in events:
+        if sailing == &quot;F7&quot;:
+            by_booking.setdefault(booking, []).append((revision, status, bikes))
+    if set(by_booking) != {&quot;A&quot;, &quot;B&quot;, &quot;C&quot;}:
+        return &quot;hold&quot;
+    total = 0
+    for history in by_booking.values():
+        latest = max(r for r, _, _ in history)
+        values = {(s, n) for r, s, n in history if r == latest}
+        if len(values) != 1:
+            return &quot;hold&quot;
+        status, bikes = values.pop()
+        if status == &quot;Active&quot;:
+            total += bikes
+    return total
+
+assert tally(rows) == tally(reversed(rows)) == 21
+assert tally(rows + [(&quot;F7&quot;, &quot;C&quot;, 1, &quot;Active&quot;, 12)]) == &quot;hold&quot;
+assert tally(rows[:5]) == &quot;hold&quot;
+</code></pre>
+<p>A silent run confirms the three checks for these records. The script assumes valid status values and quantities. It cannot verify sharing privileges or operator approval.</p>
+<p>Further reading · <a href="https://learningpathx.com/news/loading-data-with-stages-file-formats-copy-into-and-snowpipe.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_case_review">Loading Data with Stages, File Formats, COPY INTO, and Snowpipe</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../../notes/collaboration/choose-a-distribution-channel/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Choose a distribution channel</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More COF-C03 practice</strong>
+      <a href="https://learningpathx.com/learning-path/COF-C03?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_learning_path__example" target="_blank" rel="noopener">View the COF-C03 learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>The LearningPathX path offers 6 of 19 topics free. The remaining 13 require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#dispatch-rules">Dispatch rules</a></li><li class="toc-level-2"><a href="#evidence-at-0610">Evidence at 06:10</a></li><li class="toc-level-2"><a href="#your-handoff">Your handoff</a></li><li class="toc-level-2"><a href="#reference-solution">Reference solution</a></li><li class="toc-level-2"><a href="#reproduce-the-tally-offline">Reproduce the tally offline</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../">Certifications</a><a href="../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../">COF-C03 study guide</a><a href="https://learn.snowflake.com/en/certifications/snowpro-core-c03/" target="_blank" rel="noopener">COF-C03 exam details&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cof-c03_study_pack&amp;utm_content=pages_footer__example" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
