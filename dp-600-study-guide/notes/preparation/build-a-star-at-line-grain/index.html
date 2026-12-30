@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Build a star at line grain | DP-600</title>
+<meta name="description" content="Why keep a product key on the line? Align each measure with a single business event and one relevant dimension record.">
+<link rel="canonical" href="https://learningpathx.github.io/dp-600-study-guide/notes/preparation/build-a-star-at-line-grain/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Build a star at line grain | DP-600">
+<meta property="og:description" content="Why keep a product key on the line? Align each measure with a single business event and one relevant dimension record.">
+<meta property="og:url" content="https://learningpathx.github.io/dp-600-study-guide/notes/preparation/build-a-star-at-line-grain/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Build a star at line grain | DP-600">
+<meta name="twitter:description" content="Why keep a product key on the line? Align each measure with a single business event and one relevant dimension record.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Build a star at line grain", "url": "https://learningpathx.github.io/dp-600-study-guide/notes/preparation/build-a-star-at-line-grain/", "description": "Why keep a product key on the line? Align each measure with a single business event and one relevant dimension record.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/dp-600-study-guide/notes/preparation/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DP-600", "item": "https://learningpathx.github.io/dp-600-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Prepare data", "item": "https://learningpathx.github.io/dp-600-study-guide/notes/preparation/"}, {"@type": "ListItem", "position": 4, "name": "Build a star at line grain", "item": "https://learningpathx.github.io/dp-600-study-guide/notes/preparation/build-a-star-at-line-grain/"}]}, "learningResourceType": "Lesson", "timeRequired": "PT7M", "isAccessibleForFree": true, "about": ["DP-600", "Prepare data"], "teaches": "Build a star at line grain", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../../assets/reading.css">
+<link rel="icon" href="../../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../../assets/navigation.css">
+<script defer src="../../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_header__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../../">Certifications</a><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_header__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="DP-600" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="DP-600 pages"><div class="course-heading">DP-600 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search DP-600 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../maintenance/"><span class="nav-index" aria-hidden="true">01</span><span>Maintain a data analytics solution</span></a>
+<details class="topic-branch" data-branch="maintenance">
+  <summary aria-label="Topics in Maintain a data analytics solution"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../maintenance/test-a-regional-view/">Test a regional view</a>
+  <details class="article-branch" data-branch="maintenance/test-a-regional-view">
+    <summary aria-label="2 articles for Test a regional view">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../maintenance/test-a-regional-view/#core-concepts">Core concepts</a></li><li><a href="../../maintenance/test-a-regional-view/#worked-example">Worked example</a></li><li><a href="../../maintenance/test-a-regional-view/#practice">Practice</a></li><li><a href="../../maintenance/test-a-regional-view/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/implement-security-and-governance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement security and governance</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-securing-and-governing-microsoft-fabric-analytics-solutions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Securing and Governing Microsoft Fabric Analytics Solutions</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../maintenance/move-a-model-change-through-review/">Move a model change through review</a>
+  <details class="article-branch" data-branch="maintenance/move-a-model-change-through-review">
+    <summary aria-label="2 articles for Move a model change through review">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../maintenance/move-a-model-change-through-review/#core-concepts">Core concepts</a></li><li><a href="../../maintenance/move-a-model-change-through-review/#worked-example">Worked example</a></li><li><a href="../../maintenance/move-a-model-change-through-review/#practice">Practice</a></li><li><a href="../../maintenance/move-a-model-change-through-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/maintain-the-analytics-development-lifecycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Maintain the analytics development lifecycle</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-managing-the-microsoft-fabric-analytics-development-lifecycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Managing the Microsoft Fabric Analytics Development Lifecycle</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../maintenance/choose-a-reusable-artifact/">Choose a reusable artifact</a>
+  <details class="article-branch" data-branch="maintenance/choose-a-reusable-artifact">
+    <summary aria-label="2 articles for Choose a reusable artifact">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../maintenance/choose-a-reusable-artifact/#core-concepts">Core concepts</a></li><li><a href="../../maintenance/choose-a-reusable-artifact/#worked-example">Worked example</a></li><li><a href="../../maintenance/choose-a-reusable-artifact/#practice">Practice</a></li><li><a href="../../maintenance/choose-a-reusable-artifact/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-fabric-analytics-engineer-certification-guide-skills-and-scope.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Fabric Analytics Engineer Certification Guide, Skills, and Scope</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-study-plan-and-hands-on-lab-roadmap.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Study Plan and Hands-On Lab Roadmap</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">02</span><span>Prepare data</span></a>
+<details class="topic-branch" data-branch="preparation" open>
+  <summary aria-label="Topics in Prepare data"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../find-the-source-before-copying-it/">Find the source before copying it</a>
+  <details class="article-branch" data-branch="preparation/find-the-source-before-copying-it">
+    <summary aria-label="2 articles for Find the source before copying it">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../find-the-source-before-copying-it/#core-concepts">Core concepts</a></li><li><a href="../find-the-source-before-copying-it/#worked-example">Worked example</a></li><li><a href="../find-the-source-before-copying-it/#practice">Practice</a></li><li><a href="../find-the-source-before-copying-it/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/get-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Get data</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-discovering-connecting-and-ingesting-data-in-microsoft-fabric.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Discovering, Connecting, and Ingesting Data in Microsoft Fabric</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../choose-where-a-workload-belongs/">Choose where a workload belongs</a>
+  <details class="article-branch" data-branch="preparation/choose-where-a-workload-belongs">
+    <summary aria-label="2 articles for Choose where a workload belongs">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../choose-where-a-workload-belongs/#core-concepts">Core concepts</a></li><li><a href="../choose-where-a-workload-belongs/#worked-example">Worked example</a></li><li><a href="../choose-where-a-workload-belongs/#practice">Practice</a></li><li><a href="../choose-where-a-workload-belongs/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-choosing-microsoft-fabric-analytics-stores-lakehouse-warehouse-eventhouse-and-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Choosing Microsoft Fabric Analytics Stores: Lakehouse, Warehouse, Eventhouse, and Semantic Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-onelake-shortcuts-and-integration-patterns-for-fabric-analytics.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: OneLake Shortcuts and Integration Patterns for Fabric Analytics</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../clean-a-line-before-aggregation/">Clean a line before aggregation</a>
+  <details class="article-branch" data-branch="preparation/clean-a-line-before-aggregation">
+    <summary aria-label="1 article for Clean a line before aggregation">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../clean-a-line-before-aggregation/#core-concepts">Core concepts</a></li><li><a href="../clean-a-line-before-aggregation/#worked-example">Worked example</a></li><li><a href="../clean-a-line-before-aggregation/#practice">Practice</a></li><li><a href="../clean-a-line-before-aggregation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/transform-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Transform data</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Build a star at line grain</a>
+  <details class="article-branch" data-branch="preparation/build-a-star-at-line-grain" open>
+    <summary aria-label="1 article for Build a star at line grain">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-dimensional-modeling-for-fabric-lakehouses-and-warehouses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Dimensional Modeling for Fabric Lakehouses and Warehouses</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../stop-a-join-from-multiplying-sales/">Stop a join from multiplying sales</a>
+  <details class="article-branch" data-branch="preparation/stop-a-join-from-multiplying-sales">
+    <summary aria-label="1 article for Stop a join from multiplying sales">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../stop-a-join-from-multiplying-sales/#core-concepts">Core concepts</a></li><li><a href="../stop-a-join-from-multiplying-sales/#worked-example">Worked example</a></li><li><a href="../stop-a-join-from-multiplying-sales/#practice">Practice</a></li><li><a href="../stop-a-join-from-multiplying-sales/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-transforming-and-cleaning-data-in-microsoft-fabric.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Transforming and Cleaning Data in Microsoft Fabric</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../reconcile-four-query-surfaces/">Reconcile four query surfaces</a>
+  <details class="article-branch" data-branch="preparation/reconcile-four-query-surfaces">
+    <summary aria-label="2 articles for Reconcile four query surfaces">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../reconcile-four-query-surfaces/#core-concepts">Core concepts</a></li><li><a href="../reconcile-four-query-surfaces/#worked-example">Worked example</a></li><li><a href="../reconcile-four-query-surfaces/#practice">Practice</a></li><li><a href="../reconcile-four-query-surfaces/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/query-and-analyze-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Query and analyze data</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-querying-microsoft-fabric-with-visual-query-editor-sql-kql-and-dax.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Querying Microsoft Fabric with Visual Query Editor, SQL, KQL, and DAX</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../models/"><span class="nav-index" aria-hidden="true">03</span><span>Implement and manage semantic models</span></a>
+<details class="topic-branch" data-branch="models">
+  <summary aria-label="Topics in Implement and manage semantic models"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../models/select-a-storage-strategy/">Select a storage strategy</a>
+  <details class="article-branch" data-branch="models/select-a-storage-strategy">
+    <summary aria-label="2 articles for Select a storage strategy">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/select-a-storage-strategy/#core-concepts">Core concepts</a></li><li><a href="../../models/select-a-storage-strategy/#worked-example">Worked example</a></li><li><a href="../../models/select-a-storage-strategy/#practice">Practice</a></li><li><a href="../../models/select-a-storage-strategy/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-choosing-power-bi-semantic-model-storage-modes-and-composite-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Choosing Power BI Semantic Model Storage Modes and Composite Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/design-and-build-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design and build semantic models</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/model-many-memberships/">Model many memberships</a>
+  <details class="article-branch" data-branch="models/model-many-memberships">
+    <summary aria-label="1 article for Model many memberships">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/model-many-memberships/#core-concepts">Core concepts</a></li><li><a href="../../models/model-many-memberships/#worked-example">Worked example</a></li><li><a href="../../models/model-many-memberships/#practice">Practice</a></li><li><a href="../../models/model-many-memberships/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-designing-power-bi-semantic-models-and-relationships-in-microsoft-fabric.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Designing Power BI Semantic Models and Relationships in Microsoft Fabric</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/keep-a-measure-numeric/">Keep a measure numeric</a>
+  <details class="article-branch" data-branch="models/keep-a-measure-numeric">
+    <summary aria-label="2 articles for Keep a measure numeric">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/keep-a-measure-numeric/#core-concepts">Core concepts</a></li><li><a href="../../models/keep-a-measure-numeric/#worked-example">Worked example</a></li><li><a href="../../models/keep-a-measure-numeric/#practice">Practice</a></li><li><a href="../../models/keep-a-measure-numeric/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-advanced-dax-patterns-for-enterprise-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Advanced DAX Patterns for Enterprise Semantic Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-calculation-groups-dynamic-format-strings-and-field-parameters-in-power-bi.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Calculation Groups, Dynamic Format Strings, and Field Parameters in Power BI</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/explain-a-direct-lake-freshness-gap/">Explain a Direct Lake freshness gap</a>
+  <details class="article-branch" data-branch="models/explain-a-direct-lake-freshness-gap">
+    <summary aria-label="1 article for Explain a Direct Lake freshness gap">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/explain-a-direct-lake-freshness-gap/#core-concepts">Core concepts</a></li><li><a href="../../models/explain-a-direct-lake-freshness-gap/#worked-example">Worked example</a></li><li><a href="../../models/explain-a-direct-lake-freshness-gap/#practice">Practice</a></li><li><a href="../../models/explain-a-direct-lake-freshness-gap/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-direct-lake-architecture-refresh-fallback-and-security.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Direct Lake Architecture, Refresh, Fallback, and Security</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/triage-a-slow-report/">Triage a slow report</a>
+  <details class="article-branch" data-branch="models/triage-a-slow-report">
+    <summary aria-label="2 articles for Triage a slow report">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/triage-a-slow-report/#core-concepts">Core concepts</a></li><li><a href="../../models/triage-a-slow-report/#worked-example">Worked example</a></li><li><a href="../../models/triage-a-slow-report/#practice">Practice</a></li><li><a href="../../models/triage-a-slow-report/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/optimize-enterprise-scale-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize enterprise-scale semantic models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-optimizing-and-troubleshooting-enterprise-scale-power-bi-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Optimizing and Troubleshooting Enterprise-Scale Power BI Semantic Models</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/the-extra-forty-dollars/">The extra forty dollars</a></li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>DP-600</span></summary>
+      <nav aria-label="DP-600 pages"><div class="course-heading">DP-600 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search DP-600 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../maintenance/"><span class="nav-index" aria-hidden="true">01</span><span>Maintain a data analytics solution</span></a>
+<details class="topic-branch" data-branch="maintenance">
+  <summary aria-label="Topics in Maintain a data analytics solution"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../maintenance/test-a-regional-view/">Test a regional view</a>
+  <details class="article-branch" data-branch="maintenance/test-a-regional-view">
+    <summary aria-label="2 articles for Test a regional view">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../maintenance/test-a-regional-view/#core-concepts">Core concepts</a></li><li><a href="../../maintenance/test-a-regional-view/#worked-example">Worked example</a></li><li><a href="../../maintenance/test-a-regional-view/#practice">Practice</a></li><li><a href="../../maintenance/test-a-regional-view/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/implement-security-and-governance.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement security and governance</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-securing-and-governing-microsoft-fabric-analytics-solutions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Securing and Governing Microsoft Fabric Analytics Solutions</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../maintenance/move-a-model-change-through-review/">Move a model change through review</a>
+  <details class="article-branch" data-branch="maintenance/move-a-model-change-through-review">
+    <summary aria-label="2 articles for Move a model change through review">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../maintenance/move-a-model-change-through-review/#core-concepts">Core concepts</a></li><li><a href="../../maintenance/move-a-model-change-through-review/#worked-example">Worked example</a></li><li><a href="../../maintenance/move-a-model-change-through-review/#practice">Practice</a></li><li><a href="../../maintenance/move-a-model-change-through-review/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/maintain-the-analytics-development-lifecycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Maintain the analytics development lifecycle</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-managing-the-microsoft-fabric-analytics-development-lifecycle.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Managing the Microsoft Fabric Analytics Development Lifecycle</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../maintenance/choose-a-reusable-artifact/">Choose a reusable artifact</a>
+  <details class="article-branch" data-branch="maintenance/choose-a-reusable-artifact">
+    <summary aria-label="2 articles for Choose a reusable artifact">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../maintenance/choose-a-reusable-artifact/#core-concepts">Core concepts</a></li><li><a href="../../maintenance/choose-a-reusable-artifact/#worked-example">Worked example</a></li><li><a href="../../maintenance/choose-a-reusable-artifact/#practice">Practice</a></li><li><a href="../../maintenance/choose-a-reusable-artifact/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-fabric-analytics-engineer-certification-guide-skills-and-scope.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Fabric Analytics Engineer Certification Guide, Skills, and Scope</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-study-plan-and-hands-on-lab-roadmap.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Study Plan and Hands-On Lab Roadmap</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">02</span><span>Prepare data</span></a>
+<details class="topic-branch" data-branch="preparation" open>
+  <summary aria-label="Topics in Prepare data"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../find-the-source-before-copying-it/">Find the source before copying it</a>
+  <details class="article-branch" data-branch="preparation/find-the-source-before-copying-it">
+    <summary aria-label="2 articles for Find the source before copying it">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../find-the-source-before-copying-it/#core-concepts">Core concepts</a></li><li><a href="../find-the-source-before-copying-it/#worked-example">Worked example</a></li><li><a href="../find-the-source-before-copying-it/#practice">Practice</a></li><li><a href="../find-the-source-before-copying-it/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/get-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Get data</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-discovering-connecting-and-ingesting-data-in-microsoft-fabric.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Discovering, Connecting, and Ingesting Data in Microsoft Fabric</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../choose-where-a-workload-belongs/">Choose where a workload belongs</a>
+  <details class="article-branch" data-branch="preparation/choose-where-a-workload-belongs">
+    <summary aria-label="2 articles for Choose where a workload belongs">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../choose-where-a-workload-belongs/#core-concepts">Core concepts</a></li><li><a href="../choose-where-a-workload-belongs/#worked-example">Worked example</a></li><li><a href="../choose-where-a-workload-belongs/#practice">Practice</a></li><li><a href="../choose-where-a-workload-belongs/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-choosing-microsoft-fabric-analytics-stores-lakehouse-warehouse-eventhouse-and-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Choosing Microsoft Fabric Analytics Stores: Lakehouse, Warehouse, Eventhouse, and Semantic Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-onelake-shortcuts-and-integration-patterns-for-fabric-analytics.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: OneLake Shortcuts and Integration Patterns for Fabric Analytics</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../clean-a-line-before-aggregation/">Clean a line before aggregation</a>
+  <details class="article-branch" data-branch="preparation/clean-a-line-before-aggregation">
+    <summary aria-label="1 article for Clean a line before aggregation">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../clean-a-line-before-aggregation/#core-concepts">Core concepts</a></li><li><a href="../clean-a-line-before-aggregation/#worked-example">Worked example</a></li><li><a href="../clean-a-line-before-aggregation/#practice">Practice</a></li><li><a href="../clean-a-line-before-aggregation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/transform-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Transform data</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Build a star at line grain</a>
+  <details class="article-branch" data-branch="preparation/build-a-star-at-line-grain" open>
+    <summary aria-label="1 article for Build a star at line grain">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-dimensional-modeling-for-fabric-lakehouses-and-warehouses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Dimensional Modeling for Fabric Lakehouses and Warehouses</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../stop-a-join-from-multiplying-sales/">Stop a join from multiplying sales</a>
+  <details class="article-branch" data-branch="preparation/stop-a-join-from-multiplying-sales">
+    <summary aria-label="1 article for Stop a join from multiplying sales">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../stop-a-join-from-multiplying-sales/#core-concepts">Core concepts</a></li><li><a href="../stop-a-join-from-multiplying-sales/#worked-example">Worked example</a></li><li><a href="../stop-a-join-from-multiplying-sales/#practice">Practice</a></li><li><a href="../stop-a-join-from-multiplying-sales/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-transforming-and-cleaning-data-in-microsoft-fabric.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Transforming and Cleaning Data in Microsoft Fabric</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../reconcile-four-query-surfaces/">Reconcile four query surfaces</a>
+  <details class="article-branch" data-branch="preparation/reconcile-four-query-surfaces">
+    <summary aria-label="2 articles for Reconcile four query surfaces">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../reconcile-four-query-surfaces/#core-concepts">Core concepts</a></li><li><a href="../reconcile-four-query-surfaces/#worked-example">Worked example</a></li><li><a href="../reconcile-four-query-surfaces/#practice">Practice</a></li><li><a href="../reconcile-four-query-surfaces/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/query-and-analyze-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Query and analyze data</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-querying-microsoft-fabric-with-visual-query-editor-sql-kql-and-dax.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Querying Microsoft Fabric with Visual Query Editor, SQL, KQL, and DAX</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../models/"><span class="nav-index" aria-hidden="true">03</span><span>Implement and manage semantic models</span></a>
+<details class="topic-branch" data-branch="models">
+  <summary aria-label="Topics in Implement and manage semantic models"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../models/select-a-storage-strategy/">Select a storage strategy</a>
+  <details class="article-branch" data-branch="models/select-a-storage-strategy">
+    <summary aria-label="2 articles for Select a storage strategy">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/select-a-storage-strategy/#core-concepts">Core concepts</a></li><li><a href="../../models/select-a-storage-strategy/#worked-example">Worked example</a></li><li><a href="../../models/select-a-storage-strategy/#practice">Practice</a></li><li><a href="../../models/select-a-storage-strategy/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-choosing-power-bi-semantic-model-storage-modes-and-composite-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Choosing Power BI Semantic Model Storage Modes and Composite Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/design-and-build-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design and build semantic models</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/model-many-memberships/">Model many memberships</a>
+  <details class="article-branch" data-branch="models/model-many-memberships">
+    <summary aria-label="1 article for Model many memberships">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/model-many-memberships/#core-concepts">Core concepts</a></li><li><a href="../../models/model-many-memberships/#worked-example">Worked example</a></li><li><a href="../../models/model-many-memberships/#practice">Practice</a></li><li><a href="../../models/model-many-memberships/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-designing-power-bi-semantic-models-and-relationships-in-microsoft-fabric.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Designing Power BI Semantic Models and Relationships in Microsoft Fabric</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/keep-a-measure-numeric/">Keep a measure numeric</a>
+  <details class="article-branch" data-branch="models/keep-a-measure-numeric">
+    <summary aria-label="2 articles for Keep a measure numeric">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/keep-a-measure-numeric/#core-concepts">Core concepts</a></li><li><a href="../../models/keep-a-measure-numeric/#worked-example">Worked example</a></li><li><a href="../../models/keep-a-measure-numeric/#practice">Practice</a></li><li><a href="../../models/keep-a-measure-numeric/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-advanced-dax-patterns-for-enterprise-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Advanced DAX Patterns for Enterprise Semantic Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-calculation-groups-dynamic-format-strings-and-field-parameters-in-power-bi.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Calculation Groups, Dynamic Format Strings, and Field Parameters in Power BI</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/explain-a-direct-lake-freshness-gap/">Explain a Direct Lake freshness gap</a>
+  <details class="article-branch" data-branch="models/explain-a-direct-lake-freshness-gap">
+    <summary aria-label="1 article for Explain a Direct Lake freshness gap">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/explain-a-direct-lake-freshness-gap/#core-concepts">Core concepts</a></li><li><a href="../../models/explain-a-direct-lake-freshness-gap/#worked-example">Worked example</a></li><li><a href="../../models/explain-a-direct-lake-freshness-gap/#practice">Practice</a></li><li><a href="../../models/explain-a-direct-lake-freshness-gap/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-direct-lake-architecture-refresh-fallback-and-security.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Direct Lake Architecture, Refresh, Fallback, and Security</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../models/triage-a-slow-report/">Triage a slow report</a>
+  <details class="article-branch" data-branch="models/triage-a-slow-report">
+    <summary aria-label="2 articles for Triage a slow report">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../models/triage-a-slow-report/#core-concepts">Core concepts</a></li><li><a href="../../models/triage-a-slow-report/#worked-example">Worked example</a></li><li><a href="../../models/triage-a-slow-report/#practice">Practice</a></li><li><a href="../../models/triage-a-slow-report/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/DP-600/optimize-enterprise-scale-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize enterprise-scale semantic models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/dp-600-optimizing-and-troubleshooting-enterprise-scale-power-bi-semantic-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_sidebar_article__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">DP-600: Optimizing and Troubleshooting Enterprise-Scale Power BI Semantic Models</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/the-extra-forty-dollars/">The extra forty dollars</a></li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../../">DP-600</a> <span aria-hidden="true">/</span> <a href="../">Prepare data</a></nav><span><span class="page-kind">Self-study lesson · </span>10 of 19</span></div>
+    <article class="markdown" aria-labelledby="build-a-star-at-line-grain">
+<h1 id="build-a-star-at-line-grain">Build a star at line grain</h1>
+<p>Practice lesson · 7 min</p>
+<p><strong>Why keep a product key on the line?</strong> Align each measure with a single business event and one relevant dimension record.</p>
+<h2 id="core-concepts">Core concepts</h2>
+<p>A line fact records an order and line identifier, dimension keys and additive amounts. Descriptive attributes belong on dimensions. Flattening a category label into a product dimension can simplify reporting when the relationship is unambiguous.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Two order lines belong to one order. Counting rows measures lines. Counting distinct order IDs measures orders. Storing an order-level shipping charge on both rows duplicates it.</p>
+<h2 id="practice">Practice</h2>
+<p>Products have one current category each. Lines L1 and L2 belong to one order and carry 40 and 60. Design an enriched mart that supports category totals without duplicating a shipping charge of 8.</p>
+<details class="answer"><summary>Check your answer</summary>
+<p>Store two sale facts keyed to product and date. Enrich the product dimension with its category. Keep shipping at order grain or allocate it with a documented rule that sums to 8. The line revenue remains 100.</p>
+<p class="answer-reading">Review on LearningPathX · Guide<br><a href="https://learningpathx.com/news/dp-600-dimensional-modeling-for-fabric-lakehouses-and-warehouses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_practice_continue__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener">DP-600: Dimensional Modeling for Fabric Lakehouses and Warehouses&nbsp;<span aria-hidden="true">↗</span></a></p></details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learningpathx.com/news/dp-600-dimensional-modeling-for-fabric-lakehouses-and-warehouses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_lesson_reference__build-a-star-at-line-grain">DP-600: Dimensional Modeling for Fabric Lakehouses and Warehouses</a> <em>Guide</em></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../clean-a-line-before-aggregation/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Clean a line before aggregation</span></a><a class="pager-link next" rel="next" href="../stop-a-join-from-multiplying-sales/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Stop a join from multiplying sales</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More DP-600 practice</strong>
+      <a href="https://learningpathx.com/learning-path/DP-600?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_learning_path__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener">View the DP-600 learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>On the separate LearningPathX path, 2 of 7 practice topics are free. The remaining 5 require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#core-concepts">Core concepts</a></li><li class="toc-level-2"><a href="#worked-example">Worked example</a></li><li class="toc-level-2"><a href="#practice">Practice</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../../">Certifications</a><a href="../../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../../">DP-600 study guide</a><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600" target="_blank" rel="noopener">DP-600 exam guide&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dp-600_study_pack&amp;utm_content=pages_footer__lesson_build-a-star-at-line-grain" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

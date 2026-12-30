@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Extend Microsoft Power Platform | AB-400</title>
+<meta name="description" content="Review plug-in stages, Dataverse messages, throttling, Azure Functions, flow failures and the evidence behind an agent response.">
+<link rel="canonical" href="https://learningpathx.github.io/ab-400-study-guide/notes/platform/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Extend Microsoft Power Platform | AB-400">
+<meta property="og:description" content="Review plug-in stages, Dataverse messages, throttling, Azure Functions, flow failures and the evidence behind an agent response.">
+<meta property="og:url" content="https://learningpathx.github.io/ab-400-study-guide/notes/platform/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Extend Microsoft Power Platform | AB-400">
+<meta name="twitter:description" content="Review plug-in stages, Dataverse messages, throttling, Azure Functions, flow failures and the evidence behind an agent response.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Extend Microsoft Power Platform", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/", "description": "Review plug-in stages, Dataverse messages, throttling, Azure Functions, flow failures and the evidence behind an agent response.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/ab-400-study-guide/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AB-400", "item": "https://learningpathx.github.io/ab-400-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Extend Microsoft Power Platform", "item": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/"}]}, "mainEntity": {"@type": "ItemList", "numberOfItems": 8, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reconstruct a partial update", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/reconstruct-a-partial-update/"}, {"@type": "ListItem", "position": 2, "name": "Give a custom API a precise outcome", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/give-a-custom-api-a-precise-outcome/"}, {"@type": "ListItem", "position": 3, "name": "Identify the caller behind a data request", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/identify-the-caller-behind-a-data-request/"}, {"@type": "ListItem", "position": 4, "name": "Retry only the unfinished work", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/retry-only-the-unfinished-work/"}, {"@type": "ListItem", "position": 5, "name": "Move a long job out of the request", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/move-a-long-job-out-of-the-request/"}, {"@type": "ListItem", "position": 6, "name": "Keep a failed flow visible", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/keep-a-failed-flow-visible/"}, {"@type": "ListItem", "position": 7, "name": "Route a request between agents", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/route-a-request-between-agents/"}, {"@type": "ListItem", "position": 8, "name": "Check the evidence behind an agent reply", "url": "https://learningpathx.github.io/ab-400-study-guide/notes/platform/check-the-evidence-behind-an-agent-reply/"}]}}</script>
+<link rel="stylesheet" href="../../../assets/reading.css">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../assets/topics.css">
+<link rel="stylesheet" href="../../../assets/navigation.css">
+<script defer src="../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../#providers">Providers</a><a class="course-tab" href="../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_header__domain_platform" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../">Certifications</a><a class="course-tab" href="../../../#providers">Providers</a><a class="course-tab" href="../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_header__domain_platform" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="AB-400" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="AB-400 pages"><div class="course-heading">AB-400 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search AB-400 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../design/"><span class="nav-index" aria-hidden="true">01</span><span>Build Microsoft Power Platform solutions</span></a>
+<details class="topic-branch" data-branch="design">
+  <summary aria-label="Topics in Build Microsoft Power Platform solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../design/draw-the-save-boundary/">Draw the save boundary</a>
+  <details class="article-branch" data-branch="design/draw-the-save-boundary">
+    <summary aria-label="3 articles for Draw the save boundary">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/draw-the-save-boundary/#core-concepts">Core concepts</a></li><li><a href="../design/draw-the-save-boundary/#worked-example">Worked example</a></li><li><a href="../design/draw-the-save-boundary/#practice">Practice</a></li><li><a href="../design/draw-the-save-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/design-the-technical-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design the technical architecture</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-choosing-power-platform-extension-architectures.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Choosing Power Platform Extension Architectures</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-certification-guide-and-the-pl-400-transition.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Certification Guide and the PL-400 Transition</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/restrict-a-regional-booking-desk/">Restrict a regional booking desk</a>
+  <details class="article-branch" data-branch="design/restrict-a-regional-booking-desk">
+    <summary aria-label="1 article for Restrict a regional booking desk">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/restrict-a-regional-booking-desk/#core-concepts">Core concepts</a></li><li><a href="../design/restrict-a-regional-booking-desk/#worked-example">Worked example</a></li><li><a href="../design/restrict-a-regional-booking-desk/#practice">Practice</a></li><li><a href="../design/restrict-a-regional-booking-desk/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-designing-security-and-dataverse-data-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Designing Security and Dataverse Data Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/design-a-reusable-booking-operation/">Design a reusable booking operation</a>
+  <details class="article-branch" data-branch="design/design-a-reusable-booking-operation">
+    <summary aria-label="2 articles for Design a reusable booking operation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/design-a-reusable-booking-operation/#core-concepts">Core concepts</a></li><li><a href="../design/design-a-reusable-booking-operation/#worked-example">Worked example</a></li><li><a href="../design/design-a-reusable-booking-operation/#practice">Practice</a></li><li><a href="../design/design-a-reusable-booking-operation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/design-solution-components.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design solution components</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-extension-design-and-reliability-review-checklist.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Extension Design and Reliability Review Checklist</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/trace-an-order-across-services/">Trace an order across services</a>
+  <details class="article-branch" data-branch="design/trace-an-order-across-services">
+    <summary aria-label="3 articles for Trace an order across services">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/trace-an-order-across-services/#core-concepts">Core concepts</a></li><li><a href="../design/trace-an-order-across-services/#worked-example">Worked example</a></li><li><a href="../design/trace-an-order-across-services/#practice">Practice</a></li><li><a href="../design/trace-an-order-across-services/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-lab-a-governed-service-request-integration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Lab: A Governed Service Request Integration</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-tracing-failures-across-power-platform-extensions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Tracing Failures Across Power Platform Extensions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-a-skills-roadmap-for-power-platform-developers.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: A Skills Roadmap for Power Platform Developers</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/promote-a-solution-without-drift/">Promote a solution without drift</a>
+  <details class="article-branch" data-branch="design/promote-a-solution-without-drift">
+    <summary aria-label="2 articles for Promote a solution without drift">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/promote-a-solution-without-drift/#core-concepts">Core concepts</a></li><li><a href="../design/promote-a-solution-without-drift/#worked-example">Worked example</a></li><li><a href="../design/promote-a-solution-without-drift/#practice">Practice</a></li><li><a href="../design/promote-a-solution-without-drift/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/implement-application-lifecycle-management-alm.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement application lifecycle management (ALM)</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-managing-solutions-pipelines-and-build-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Managing Solutions, Pipelines and Build Tools</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../experience/"><span class="nav-index" aria-hidden="true">02</span><span>Extend the user experience</span></a>
+<details class="topic-branch" data-branch="experience">
+  <summary aria-label="Topics in Extend the user experience"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../experience/keep-the-latest-form-selection/">Keep the latest form selection</a>
+  <details class="article-branch" data-branch="experience/keep-the-latest-form-selection">
+    <summary aria-label="2 articles for Keep the latest form selection">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/keep-the-latest-form-selection/#core-concepts">Core concepts</a></li><li><a href="../experience/keep-the-latest-form-selection/#worked-example">Worked example</a></li><li><a href="../experience/keep-the-latest-form-selection/#practice">Practice</a></li><li><a href="../experience/keep-the-latest-form-selection/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/apply-business-logic-in-model-driven-apps-by-using-client-scripting.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply business logic in model-driven apps by using client scripting</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-client-scripting-and-commands-in-model-driven-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Client Scripting and Commands in Model-Driven Apps</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/follow-a-pcf-value-through-its-lifecycle/">Follow a PCF value through its lifecycle</a>
+  <details class="article-branch" data-branch="experience/follow-a-pcf-value-through-its-lifecycle">
+    <summary aria-label="2 articles for Follow a PCF value through its lifecycle">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#core-concepts">Core concepts</a></li><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#worked-example">Worked example</a></li><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#practice">Practice</a></li><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/create-pcf-code-components.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create PCF code components</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-building-reusable-pcf-code-components.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Building Reusable PCF Code Components</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/read-the-right-dataverse-contract/">Read the right Dataverse contract</a>
+  <details class="article-branch" data-branch="experience/read-the-right-dataverse-contract">
+    <summary aria-label="2 articles for Read the right Dataverse contract">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/read-the-right-dataverse-contract/#core-concepts">Core concepts</a></li><li><a href="../experience/read-the-right-dataverse-contract/#worked-example">Worked example</a></li><li><a href="../experience/read-the-right-dataverse-contract/#practice">Practice</a></li><li><a href="../experience/read-the-right-dataverse-contract/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/build-power-apps-code-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Build Power Apps code apps</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-navigating-official-developer-documentation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Navigating Official Developer Documentation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/wire-a-code-app-to-a-workflow/">Wire a code app to a workflow</a>
+  <details class="article-branch" data-branch="experience/wire-a-code-app-to-a-workflow">
+    <summary aria-label="1 article for Wire a code app to a workflow">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/wire-a-code-app-to-a-workflow/#core-concepts">Core concepts</a></li><li><a href="../experience/wire-a-code-app-to-a-workflow/#worked-example">Worked example</a></li><li><a href="../experience/wire-a-code-app-to-a-workflow/#practice">Practice</a></li><li><a href="../experience/wire-a-code-app-to-a-workflow/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-building-code-apps-with-dataverse-and-automation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Building Code Apps with Dataverse and Automation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/locate-the-first-failed-browser-step/">Locate the first failed browser step</a>
+  <details class="article-branch" data-branch="experience/locate-the-first-failed-browser-step">
+    <summary aria-label="2 articles for Locate the first failed browser step">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/locate-the-first-failed-browser-step/#core-concepts">Core concepts</a></li><li><a href="../experience/locate-the-first-failed-browser-step/#worked-example">Worked example</a></li><li><a href="../experience/locate-the-first-failed-browser-step/#practice">Practice</a></li><li><a href="../experience/locate-the-first-failed-browser-step/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/deploy-and-manage-power-apps-code-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deploy and manage Power Apps code apps</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-deploying-and-troubleshooting-power-apps-code-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Deploying and Troubleshooting Power Apps Code Apps</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="./" aria-current="page"><span class="nav-index" aria-hidden="true">03</span><span>Extend Microsoft Power Platform</span></a>
+<details class="topic-branch" data-branch="platform" open>
+  <summary aria-label="Topics in Extend Microsoft Power Platform"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="reconstruct-a-partial-update/" data-topic="reconstruct-a-partial-update">Reconstruct a partial update</a>
+  <details class="article-branch" data-branch="platform/reconstruct-a-partial-update">
+    <summary aria-label="2 articles for Reconstruct a partial update">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="reconstruct-a-partial-update/#core-concepts">Core concepts</a></li><li><a href="reconstruct-a-partial-update/#worked-example">Worked example</a></li><li><a href="reconstruct-a-partial-update/#practice">Practice</a></li><li><a href="reconstruct-a-partial-update/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/create-a-dataverse-plug-in.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create a Dataverse plug-in</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-dataverse-plug-ins-and-the-event-execution-pipeline.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Dataverse Plug-ins and the Event Execution Pipeline</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="give-a-custom-api-a-precise-outcome/" data-topic="give-a-custom-api-a-precise-outcome">Give a custom API a precise outcome</a>
+  <details class="article-branch" data-branch="platform/give-a-custom-api-a-precise-outcome">
+    <summary aria-label="1 article for Give a custom API a precise outcome">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="give-a-custom-api-a-precise-outcome/#core-concepts">Core concepts</a></li><li><a href="give-a-custom-api-a-precise-outcome/#worked-example">Worked example</a></li><li><a href="give-a-custom-api-a-precise-outcome/#practice">Practice</a></li><li><a href="give-a-custom-api-a-precise-outcome/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-custom-apis-business-events-and-plug-in-identity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Custom APIs, Business Events and Plug-in Identity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="identify-the-caller-behind-a-data-request/" data-topic="identify-the-caller-behind-a-data-request">Identify the caller behind a data request</a>
+  <details class="article-branch" data-branch="platform/identify-the-caller-behind-a-data-request">
+    <summary aria-label="2 articles for Identify the caller behind a data request">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="identify-the-caller-behind-a-data-request/#core-concepts">Core concepts</a></li><li><a href="identify-the-caller-behind-a-data-request/#worked-example">Worked example</a></li><li><a href="identify-the-caller-behind-a-data-request/#practice">Practice</a></li><li><a href="identify-the-caller-behind-a-data-request/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-dataverse-api-clients-and-oauth-authentication.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Dataverse API Clients and OAuth Authentication</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/perform-operations-by-using-platform-apis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform operations by using platform APIs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="retry-only-the-unfinished-work/" data-topic="retry-only-the-unfinished-work">Retry only the unfinished work</a>
+  <details class="article-branch" data-branch="platform/retry-only-the-unfinished-work">
+    <summary aria-label="1 article for Retry only the unfinished work">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="retry-only-the-unfinished-work/#core-concepts">Core concepts</a></li><li><a href="retry-only-the-unfinished-work/#worked-example">Worked example</a></li><li><a href="retry-only-the-unfinished-work/#practice">Practice</a></li><li><a href="retry-only-the-unfinished-work/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-reliable-dataverse-bulk-and-background-operations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Reliable Dataverse Bulk and Background Operations</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="move-a-long-job-out-of-the-request/" data-topic="move-a-long-job-out-of-the-request">Move a long job out of the request</a>
+  <details class="article-branch" data-branch="platform/move-a-long-job-out-of-the-request">
+    <summary aria-label="2 articles for Move a long job out of the request">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="move-a-long-job-out-of-the-request/#core-concepts">Core concepts</a></li><li><a href="move-a-long-job-out-of-the-request/#worked-example">Worked example</a></li><li><a href="move-a-long-job-out-of-the-request/#practice">Practice</a></li><li><a href="move-a-long-job-out-of-the-request/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/process-workloads-by-using-microsoft-azure-functions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Process workloads by using Microsoft Azure Functions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-azure-functions-for-power-platform-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Azure Functions for Power Platform Workloads</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="keep-a-failed-flow-visible/" data-topic="keep-a-failed-flow-visible">Keep a failed flow visible</a>
+  <details class="article-branch" data-branch="platform/keep-a-failed-flow-visible">
+    <summary aria-label="2 articles for Keep a failed flow visible">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="keep-a-failed-flow-visible/#core-concepts">Core concepts</a></li><li><a href="keep-a-failed-flow-visible/#worked-example">Worked example</a></li><li><a href="keep-a-failed-flow-visible/#practice">Practice</a></li><li><a href="keep-a-failed-flow-visible/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/configure-power-automate-cloud-flows-and-copilot-studio-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure Power Automate cloud flows and Copilot Studio workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-reliable-cloud-flows-and-copilot-studio-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Reliable Cloud Flows and Copilot Studio Workflows</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="route-a-request-between-agents/" data-topic="route-a-request-between-agents">Route a request between agents</a>
+  <details class="article-branch" data-branch="platform/route-a-request-between-agents">
+    <summary aria-label="2 articles for Route a request between agents">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="route-a-request-between-agents/#core-concepts">Core concepts</a></li><li><a href="route-a-request-between-agents/#worked-example">Worked example</a></li><li><a href="route-a-request-between-agents/#practice">Practice</a></li><li><a href="route-a-request-between-agents/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-integrating-foundry-and-copilot-studio-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Integrating Foundry and Copilot Studio Agents</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/build-microsoft-foundry-agents-by-using-code-that-integrates-with-the-microsoft-power-platform.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Build Microsoft Foundry agents by using code that integrates with the Microsoft Power Platform</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="check-the-evidence-behind-an-agent-reply/" data-topic="check-the-evidence-behind-an-agent-reply">Check the evidence behind an agent reply</a>
+  <details class="article-branch" data-branch="platform/check-the-evidence-behind-an-agent-reply">
+    <summary aria-label="1 article for Check the evidence behind an agent reply">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="check-the-evidence-behind-an-agent-reply/#core-concepts">Core concepts</a></li><li><a href="check-the-evidence-behind-an-agent-reply/#worked-example">Worked example</a></li><li><a href="check-the-evidence-behind-an-agent-reply/#practice">Practice</a></li><li><a href="check-the-evidence-behind-an-agent-reply/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-dataverse-mcp-and-work-iq-access-for-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Dataverse MCP and Work IQ Access for Agents</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../integration/"><span class="nav-index" aria-hidden="true">04</span><span>Develop integrations</span></a>
+<details class="topic-branch" data-branch="integration">
+  <summary aria-label="Topics in Develop integrations"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../integration/choose-a-listener-for-a-committed-event/">Choose a listener for a committed event</a>
+  <details class="article-branch" data-branch="integration/choose-a-listener-for-a-committed-event">
+    <summary aria-label="2 articles for Choose a listener for a committed event">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/choose-a-listener-for-a-committed-event/#core-concepts">Core concepts</a></li><li><a href="../integration/choose-a-listener-for-a-committed-event/#worked-example">Worked example</a></li><li><a href="../integration/choose-a-listener-for-a-committed-event/#practice">Practice</a></li><li><a href="../integration/choose-a-listener-for-a-committed-event/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/publish-and-consume-dataverse-events.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Publish and consume Dataverse events</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-publishing-dataverse-events-to-external-services.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Publishing Dataverse Events to External Services</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../integration/resume-a-sync-without-losing-a-change/">Resume a sync without losing a change</a>
+  <details class="article-branch" data-branch="integration/resume-a-sync-without-losing-a-change">
+    <summary aria-label="2 articles for Resume a sync without losing a change">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/resume-a-sync-without-losing-a-change/#core-concepts">Core concepts</a></li><li><a href="../integration/resume-a-sync-without-losing-a-change/#worked-example">Worked example</a></li><li><a href="../integration/resume-a-sync-without-losing-a-change/#practice">Practice</a></li><li><a href="../integration/resume-a-sync-without-losing-a-change/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/implement-synchronization-for-dataverse-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement synchronization for Dataverse data</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-synchronizing-dataverse-with-change-tracking-and-upsert.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Synchronizing Dataverse with Change Tracking and Upsert</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../integration/review-a-connector-contract/">Review a connector contract</a>
+  <details class="article-branch" data-branch="integration/review-a-connector-contract">
+    <summary aria-label="1 article for Review a connector contract">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/review-a-connector-contract/#core-concepts">Core concepts</a></li><li><a href="../integration/review-a-connector-contract/#worked-example">Worked example</a></li><li><a href="../integration/review-a-connector-contract/#practice">Practice</a></li><li><a href="../integration/review-a-connector-contract/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/create-custom-connectors.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create custom connectors</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../integration/adapt-an-azure-function-response/">Adapt an Azure Function response</a>
+  <details class="article-branch" data-branch="integration/adapt-an-azure-function-response">
+    <summary aria-label="1 article for Adapt an Azure Function response">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/adapt-an-azure-function-response/#core-concepts">Core concepts</a></li><li><a href="../integration/adapt-an-azure-function-response/#worked-example">Worked example</a></li><li><a href="../integration/adapt-an-azure-function-response/#practice">Practice</a></li><li><a href="../integration/adapt-an-azure-function-response/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-custom-connectors-with-openapi-policies-and-code.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Custom Connectors with OpenAPI, Policies and Code</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../cases/last-two-headsets/">The last two headsets</a></li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>AB-400</span></summary>
+      <nav aria-label="AB-400 pages"><div class="course-heading">AB-400 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search AB-400 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../design/"><span class="nav-index" aria-hidden="true">01</span><span>Build Microsoft Power Platform solutions</span></a>
+<details class="topic-branch" data-branch="design">
+  <summary aria-label="Topics in Build Microsoft Power Platform solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../design/draw-the-save-boundary/">Draw the save boundary</a>
+  <details class="article-branch" data-branch="design/draw-the-save-boundary">
+    <summary aria-label="3 articles for Draw the save boundary">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/draw-the-save-boundary/#core-concepts">Core concepts</a></li><li><a href="../design/draw-the-save-boundary/#worked-example">Worked example</a></li><li><a href="../design/draw-the-save-boundary/#practice">Practice</a></li><li><a href="../design/draw-the-save-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/design-the-technical-architecture.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design the technical architecture</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-choosing-power-platform-extension-architectures.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Choosing Power Platform Extension Architectures</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-certification-guide-and-the-pl-400-transition.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Certification Guide and the PL-400 Transition</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/restrict-a-regional-booking-desk/">Restrict a regional booking desk</a>
+  <details class="article-branch" data-branch="design/restrict-a-regional-booking-desk">
+    <summary aria-label="1 article for Restrict a regional booking desk">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/restrict-a-regional-booking-desk/#core-concepts">Core concepts</a></li><li><a href="../design/restrict-a-regional-booking-desk/#worked-example">Worked example</a></li><li><a href="../design/restrict-a-regional-booking-desk/#practice">Practice</a></li><li><a href="../design/restrict-a-regional-booking-desk/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-designing-security-and-dataverse-data-boundaries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Designing Security and Dataverse Data Boundaries</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/design-a-reusable-booking-operation/">Design a reusable booking operation</a>
+  <details class="article-branch" data-branch="design/design-a-reusable-booking-operation">
+    <summary aria-label="2 articles for Design a reusable booking operation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/design-a-reusable-booking-operation/#core-concepts">Core concepts</a></li><li><a href="../design/design-a-reusable-booking-operation/#worked-example">Worked example</a></li><li><a href="../design/design-a-reusable-booking-operation/#practice">Practice</a></li><li><a href="../design/design-a-reusable-booking-operation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/design-solution-components.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Design solution components</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-extension-design-and-reliability-review-checklist.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Extension Design and Reliability Review Checklist</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/trace-an-order-across-services/">Trace an order across services</a>
+  <details class="article-branch" data-branch="design/trace-an-order-across-services">
+    <summary aria-label="3 articles for Trace an order across services">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/trace-an-order-across-services/#core-concepts">Core concepts</a></li><li><a href="../design/trace-an-order-across-services/#worked-example">Worked example</a></li><li><a href="../design/trace-an-order-across-services/#practice">Practice</a></li><li><a href="../design/trace-an-order-across-services/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-lab-a-governed-service-request-integration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Lab: A Governed Service Request Integration</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-tracing-failures-across-power-platform-extensions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Tracing Failures Across Power Platform Extensions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-a-skills-roadmap-for-power-platform-developers.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: A Skills Roadmap for Power Platform Developers</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../design/promote-a-solution-without-drift/">Promote a solution without drift</a>
+  <details class="article-branch" data-branch="design/promote-a-solution-without-drift">
+    <summary aria-label="2 articles for Promote a solution without drift">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../design/promote-a-solution-without-drift/#core-concepts">Core concepts</a></li><li><a href="../design/promote-a-solution-without-drift/#worked-example">Worked example</a></li><li><a href="../design/promote-a-solution-without-drift/#practice">Practice</a></li><li><a href="../design/promote-a-solution-without-drift/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/implement-application-lifecycle-management-alm.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement application lifecycle management (ALM)</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-managing-solutions-pipelines-and-build-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Managing Solutions, Pipelines and Build Tools</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../experience/"><span class="nav-index" aria-hidden="true">02</span><span>Extend the user experience</span></a>
+<details class="topic-branch" data-branch="experience">
+  <summary aria-label="Topics in Extend the user experience"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../experience/keep-the-latest-form-selection/">Keep the latest form selection</a>
+  <details class="article-branch" data-branch="experience/keep-the-latest-form-selection">
+    <summary aria-label="2 articles for Keep the latest form selection">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/keep-the-latest-form-selection/#core-concepts">Core concepts</a></li><li><a href="../experience/keep-the-latest-form-selection/#worked-example">Worked example</a></li><li><a href="../experience/keep-the-latest-form-selection/#practice">Practice</a></li><li><a href="../experience/keep-the-latest-form-selection/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/apply-business-logic-in-model-driven-apps-by-using-client-scripting.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Apply business logic in model-driven apps by using client scripting</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-client-scripting-and-commands-in-model-driven-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Client Scripting and Commands in Model-Driven Apps</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/follow-a-pcf-value-through-its-lifecycle/">Follow a PCF value through its lifecycle</a>
+  <details class="article-branch" data-branch="experience/follow-a-pcf-value-through-its-lifecycle">
+    <summary aria-label="2 articles for Follow a PCF value through its lifecycle">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#core-concepts">Core concepts</a></li><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#worked-example">Worked example</a></li><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#practice">Practice</a></li><li><a href="../experience/follow-a-pcf-value-through-its-lifecycle/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/create-pcf-code-components.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create PCF code components</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-building-reusable-pcf-code-components.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Building Reusable PCF Code Components</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/read-the-right-dataverse-contract/">Read the right Dataverse contract</a>
+  <details class="article-branch" data-branch="experience/read-the-right-dataverse-contract">
+    <summary aria-label="2 articles for Read the right Dataverse contract">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/read-the-right-dataverse-contract/#core-concepts">Core concepts</a></li><li><a href="../experience/read-the-right-dataverse-contract/#worked-example">Worked example</a></li><li><a href="../experience/read-the-right-dataverse-contract/#practice">Practice</a></li><li><a href="../experience/read-the-right-dataverse-contract/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/build-power-apps-code-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Build Power Apps code apps</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-navigating-official-developer-documentation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Navigating Official Developer Documentation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/wire-a-code-app-to-a-workflow/">Wire a code app to a workflow</a>
+  <details class="article-branch" data-branch="experience/wire-a-code-app-to-a-workflow">
+    <summary aria-label="1 article for Wire a code app to a workflow">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/wire-a-code-app-to-a-workflow/#core-concepts">Core concepts</a></li><li><a href="../experience/wire-a-code-app-to-a-workflow/#worked-example">Worked example</a></li><li><a href="../experience/wire-a-code-app-to-a-workflow/#practice">Practice</a></li><li><a href="../experience/wire-a-code-app-to-a-workflow/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-building-code-apps-with-dataverse-and-automation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Building Code Apps with Dataverse and Automation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../experience/locate-the-first-failed-browser-step/">Locate the first failed browser step</a>
+  <details class="article-branch" data-branch="experience/locate-the-first-failed-browser-step">
+    <summary aria-label="2 articles for Locate the first failed browser step">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../experience/locate-the-first-failed-browser-step/#core-concepts">Core concepts</a></li><li><a href="../experience/locate-the-first-failed-browser-step/#worked-example">Worked example</a></li><li><a href="../experience/locate-the-first-failed-browser-step/#practice">Practice</a></li><li><a href="../experience/locate-the-first-failed-browser-step/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/deploy-and-manage-power-apps-code-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deploy and manage Power Apps code apps</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-deploying-and-troubleshooting-power-apps-code-apps.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Deploying and Troubleshooting Power Apps Code Apps</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="./" aria-current="page"><span class="nav-index" aria-hidden="true">03</span><span>Extend Microsoft Power Platform</span></a>
+<details class="topic-branch" data-branch="platform" open>
+  <summary aria-label="Topics in Extend Microsoft Power Platform"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="reconstruct-a-partial-update/" data-topic="reconstruct-a-partial-update">Reconstruct a partial update</a>
+  <details class="article-branch" data-branch="platform/reconstruct-a-partial-update">
+    <summary aria-label="2 articles for Reconstruct a partial update">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="reconstruct-a-partial-update/#core-concepts">Core concepts</a></li><li><a href="reconstruct-a-partial-update/#worked-example">Worked example</a></li><li><a href="reconstruct-a-partial-update/#practice">Practice</a></li><li><a href="reconstruct-a-partial-update/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/create-a-dataverse-plug-in.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create a Dataverse plug-in</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-dataverse-plug-ins-and-the-event-execution-pipeline.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Dataverse Plug-ins and the Event Execution Pipeline</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="give-a-custom-api-a-precise-outcome/" data-topic="give-a-custom-api-a-precise-outcome">Give a custom API a precise outcome</a>
+  <details class="article-branch" data-branch="platform/give-a-custom-api-a-precise-outcome">
+    <summary aria-label="1 article for Give a custom API a precise outcome">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="give-a-custom-api-a-precise-outcome/#core-concepts">Core concepts</a></li><li><a href="give-a-custom-api-a-precise-outcome/#worked-example">Worked example</a></li><li><a href="give-a-custom-api-a-precise-outcome/#practice">Practice</a></li><li><a href="give-a-custom-api-a-precise-outcome/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-custom-apis-business-events-and-plug-in-identity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Custom APIs, Business Events and Plug-in Identity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="identify-the-caller-behind-a-data-request/" data-topic="identify-the-caller-behind-a-data-request">Identify the caller behind a data request</a>
+  <details class="article-branch" data-branch="platform/identify-the-caller-behind-a-data-request">
+    <summary aria-label="2 articles for Identify the caller behind a data request">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="identify-the-caller-behind-a-data-request/#core-concepts">Core concepts</a></li><li><a href="identify-the-caller-behind-a-data-request/#worked-example">Worked example</a></li><li><a href="identify-the-caller-behind-a-data-request/#practice">Practice</a></li><li><a href="identify-the-caller-behind-a-data-request/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-dataverse-api-clients-and-oauth-authentication.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Dataverse API Clients and OAuth Authentication</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/perform-operations-by-using-platform-apis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform operations by using platform APIs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="retry-only-the-unfinished-work/" data-topic="retry-only-the-unfinished-work">Retry only the unfinished work</a>
+  <details class="article-branch" data-branch="platform/retry-only-the-unfinished-work">
+    <summary aria-label="1 article for Retry only the unfinished work">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="retry-only-the-unfinished-work/#core-concepts">Core concepts</a></li><li><a href="retry-only-the-unfinished-work/#worked-example">Worked example</a></li><li><a href="retry-only-the-unfinished-work/#practice">Practice</a></li><li><a href="retry-only-the-unfinished-work/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-reliable-dataverse-bulk-and-background-operations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Reliable Dataverse Bulk and Background Operations</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="move-a-long-job-out-of-the-request/" data-topic="move-a-long-job-out-of-the-request">Move a long job out of the request</a>
+  <details class="article-branch" data-branch="platform/move-a-long-job-out-of-the-request">
+    <summary aria-label="2 articles for Move a long job out of the request">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="move-a-long-job-out-of-the-request/#core-concepts">Core concepts</a></li><li><a href="move-a-long-job-out-of-the-request/#worked-example">Worked example</a></li><li><a href="move-a-long-job-out-of-the-request/#practice">Practice</a></li><li><a href="move-a-long-job-out-of-the-request/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/process-workloads-by-using-microsoft-azure-functions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Process workloads by using Microsoft Azure Functions</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-azure-functions-for-power-platform-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Azure Functions for Power Platform Workloads</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="keep-a-failed-flow-visible/" data-topic="keep-a-failed-flow-visible">Keep a failed flow visible</a>
+  <details class="article-branch" data-branch="platform/keep-a-failed-flow-visible">
+    <summary aria-label="2 articles for Keep a failed flow visible">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="keep-a-failed-flow-visible/#core-concepts">Core concepts</a></li><li><a href="keep-a-failed-flow-visible/#worked-example">Worked example</a></li><li><a href="keep-a-failed-flow-visible/#practice">Practice</a></li><li><a href="keep-a-failed-flow-visible/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/configure-power-automate-cloud-flows-and-copilot-studio-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure Power Automate cloud flows and Copilot Studio workflows</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-reliable-cloud-flows-and-copilot-studio-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Reliable Cloud Flows and Copilot Studio Workflows</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="route-a-request-between-agents/" data-topic="route-a-request-between-agents">Route a request between agents</a>
+  <details class="article-branch" data-branch="platform/route-a-request-between-agents">
+    <summary aria-label="2 articles for Route a request between agents">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="route-a-request-between-agents/#core-concepts">Core concepts</a></li><li><a href="route-a-request-between-agents/#worked-example">Worked example</a></li><li><a href="route-a-request-between-agents/#practice">Practice</a></li><li><a href="route-a-request-between-agents/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-integrating-foundry-and-copilot-studio-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Integrating Foundry and Copilot Studio Agents</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/build-microsoft-foundry-agents-by-using-code-that-integrates-with-the-microsoft-power-platform.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Build Microsoft Foundry agents by using code that integrates with the Microsoft Power Platform</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="check-the-evidence-behind-an-agent-reply/" data-topic="check-the-evidence-behind-an-agent-reply">Check the evidence behind an agent reply</a>
+  <details class="article-branch" data-branch="platform/check-the-evidence-behind-an-agent-reply">
+    <summary aria-label="1 article for Check the evidence behind an agent reply">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="check-the-evidence-behind-an-agent-reply/#core-concepts">Core concepts</a></li><li><a href="check-the-evidence-behind-an-agent-reply/#worked-example">Worked example</a></li><li><a href="check-the-evidence-behind-an-agent-reply/#practice">Practice</a></li><li><a href="check-the-evidence-behind-an-agent-reply/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-dataverse-mcp-and-work-iq-access-for-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Dataverse MCP and Work IQ Access for Agents</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../integration/"><span class="nav-index" aria-hidden="true">04</span><span>Develop integrations</span></a>
+<details class="topic-branch" data-branch="integration">
+  <summary aria-label="Topics in Develop integrations"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../integration/choose-a-listener-for-a-committed-event/">Choose a listener for a committed event</a>
+  <details class="article-branch" data-branch="integration/choose-a-listener-for-a-committed-event">
+    <summary aria-label="2 articles for Choose a listener for a committed event">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/choose-a-listener-for-a-committed-event/#core-concepts">Core concepts</a></li><li><a href="../integration/choose-a-listener-for-a-committed-event/#worked-example">Worked example</a></li><li><a href="../integration/choose-a-listener-for-a-committed-event/#practice">Practice</a></li><li><a href="../integration/choose-a-listener-for-a-committed-event/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/publish-and-consume-dataverse-events.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Publish and consume Dataverse events</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-publishing-dataverse-events-to-external-services.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Publishing Dataverse Events to External Services</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../integration/resume-a-sync-without-losing-a-change/">Resume a sync without losing a change</a>
+  <details class="article-branch" data-branch="integration/resume-a-sync-without-losing-a-change">
+    <summary aria-label="2 articles for Resume a sync without losing a change">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/resume-a-sync-without-losing-a-change/#core-concepts">Core concepts</a></li><li><a href="../integration/resume-a-sync-without-losing-a-change/#worked-example">Worked example</a></li><li><a href="../integration/resume-a-sync-without-losing-a-change/#practice">Practice</a></li><li><a href="../integration/resume-a-sync-without-losing-a-change/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/implement-synchronization-for-dataverse-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement synchronization for Dataverse data</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-synchronizing-dataverse-with-change-tracking-and-upsert.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Synchronizing Dataverse with Change Tracking and Upsert</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../integration/review-a-connector-contract/">Review a connector contract</a>
+  <details class="article-branch" data-branch="integration/review-a-connector-contract">
+    <summary aria-label="1 article for Review a connector contract">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/review-a-connector-contract/#core-concepts">Core concepts</a></li><li><a href="../integration/review-a-connector-contract/#worked-example">Worked example</a></li><li><a href="../integration/review-a-connector-contract/#practice">Practice</a></li><li><a href="../integration/review-a-connector-contract/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AB-400/create-custom-connectors.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create custom connectors</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../integration/adapt-an-azure-function-response/">Adapt an Azure Function response</a>
+  <details class="article-branch" data-branch="integration/adapt-an-azure-function-response">
+    <summary aria-label="1 article for Adapt an Azure Function response">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../integration/adapt-an-azure-function-response/#core-concepts">Core concepts</a></li><li><a href="../integration/adapt-an-azure-function-response/#worked-example">Worked example</a></li><li><a href="../integration/adapt-an-azure-function-response/#practice">Practice</a></li><li><a href="../integration/adapt-an-azure-function-response/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ab-400-custom-connectors-with-openapi-policies-and-code.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_sidebar_article__domain_platform" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AB-400: Custom Connectors with OpenAPI, Policies and Code</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../cases/last-two-headsets/">The last two headsets</a></li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../">AB-400</a></nav><span><span class="page-kind">Knowledge domain · </span>14 of 28</span></div>
+    <article class="markdown" aria-labelledby="extend-microsoft-power-platform">
+<h1 id="extend-microsoft-power-platform">Extend Microsoft Power Platform</h1>
+<p>Domain 3 · 35–40% · <a href="#study-resources">Browse readings</a></p>
+<p><strong>What can the application report after a save?</strong> Review plug-in stages, Dataverse messages, throttling, Azure Functions, flow failures and the evidence behind an agent response.</p>
+<p>Start with <a href="reconstruct-a-partial-update/">Reconstruct a partial update</a>.</p>
+<ol>
+<li>Rebuild the proposed record.</li>
+<li>Separate committed work from accepted jobs.</li>
+<li>Test replay and user-specific evidence.</li>
+</ol>
+<h2 id="try-it">Try it</h2>
+<p>A service accepts a job and returns its ID. May an agent promise that delivery is complete?</p>
+<p><strong>Answer.</strong> Report acceptance only. A final delivery record tied to that job is still missing.</p>
+<section id="study-resources" aria-labelledby="explore-by-topic">
+<span id="guides"></span><span id="materials"></span>
+<h2 id="explore-by-topic">Explore by topic</h2>
+<h3 id="reconstruct-a-partial-update">Reconstruct a partial update</h3>
+<p>How can a plug-in compare two dates when an update sends only one? Reconstruct the proposed row from the prior image and the attributes actually supplied.</p>
+<p><a href="reconstruct-a-partial-update/">Practice this decision</a> · 13 min</p>
+<ul>
+<li><a href="https://learningpathx.com/material/AB-400/create-a-dataverse-plug-in.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">Create a Dataverse plug-in</a> <em>Material</em></li>
+<li><a href="https://learningpathx.com/news/ab-400-dataverse-plug-ins-and-the-event-execution-pipeline.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Dataverse Plug-ins and the Event Execution Pipeline</a> <em>Guide</em></li>
+</ul>
+<h3 id="give-a-custom-api-a-precise-outcome">Give a custom API a precise outcome</h3>
+<p>Can callers distinguish a rejected request from a completed reservation? Define a narrow action with typed inputs and return evidence of what the handler actually did.</p>
+<p><a href="give-a-custom-api-a-precise-outcome/">Practice this decision</a> · 11 min</p>
+<ul>
+<li><a href="https://learningpathx.com/news/ab-400-custom-apis-business-events-and-plug-in-identity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Custom APIs, Business Events and Plug-in Identity</a> <em>Guide</em></li>
+</ul>
+<h3 id="identify-the-caller-behind-a-data-request">Identify the caller behind a data request</h3>
+<p>Where should a failed API call be investigated? Find out which identity reached which environment and whether the failure occurred before or after authentication.</p>
+<p><a href="identify-the-caller-behind-a-data-request/">Practice this decision</a> · 9 min</p>
+<ul>
+<li><a href="https://learningpathx.com/news/ab-400-dataverse-api-clients-and-oauth-authentication.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Dataverse API Clients and OAuth Authentication</a> <em>Guide</em></li>
+<li><a href="https://learningpathx.com/material/AB-400/perform-operations-by-using-platform-apis.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">Perform operations by using platform APIs</a> <em>Material</em></li>
+</ul>
+<h3 id="retry-only-the-unfinished-work">Retry only the unfinished work</h3>
+<p>Should an importer repeat an entire batch after a timeout? First establish which operations committed and whether the requested change is safe to repeat.</p>
+<p><a href="retry-only-the-unfinished-work/">Practice this decision</a> · 9 min</p>
+<ul>
+<li><a href="https://learningpathx.com/news/ab-400-reliable-dataverse-bulk-and-background-operations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Reliable Dataverse Bulk and Background Operations</a> <em>Guide</em></li>
+</ul>
+<h3 id="move-a-long-job-out-of-the-request">Move a long job out of the request</h3>
+<p>What keeps a slow conversion from holding a form open? Return a durable job reference and let an event-driven worker process the input.</p>
+<p><a href="move-a-long-job-out-of-the-request/">Practice this decision</a> · 9 min</p>
+<ul>
+<li><a href="https://learningpathx.com/material/AB-400/process-workloads-by-using-microsoft-azure-functions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">Process workloads by using Microsoft Azure Functions</a> <em>Material</em></li>
+<li><a href="https://learningpathx.com/news/ab-400-azure-functions-for-power-platform-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Azure Functions for Power Platform Workloads</a> <em>Guide</em></li>
+</ul>
+<h3 id="keep-a-failed-flow-visible">Keep a failed flow visible</h3>
+<p>Which flow run needs intervention? Evaluate trigger eligibility separately from the outcome of actions inside the run.</p>
+<p><a href="keep-a-failed-flow-visible/">Practice this decision</a> · 11 min</p>
+<ul>
+<li><a href="https://learningpathx.com/material/AB-400/configure-power-automate-cloud-flows-and-copilot-studio-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">Configure Power Automate cloud flows and Copilot Studio workflows</a> <em>Material</em></li>
+<li><a href="https://learningpathx.com/news/ab-400-reliable-cloud-flows-and-copilot-studio-workflows.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Reliable Cloud Flows and Copilot Studio Workflows</a> <em>Guide</em></li>
+</ul>
+<h3 id="route-a-request-between-agents">Route a request between agents</h3>
+<p>When should a Foundry agent call a tool instead of another agent? Use a narrow tool for a well-defined operation. Delegate a conversation when another agent owns a multi-turn task.</p>
+<p><a href="route-a-request-between-agents/">Practice this decision</a> · 7 min</p>
+<ul>
+<li><a href="https://learningpathx.com/news/ab-400-integrating-foundry-and-copilot-studio-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Integrating Foundry and Copilot Studio Agents</a> <em>Guide</em></li>
+<li><a href="https://learningpathx.com/material/AB-400/build-microsoft-foundry-agents-by-using-code-that-integrates-with-the-microsoft-power-platform.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">Build Microsoft Foundry agents by using code that integrates with the Microsoft Power Platform</a> <em>Material</em></li>
+</ul>
+<h3 id="check-the-evidence-behind-an-agent-reply">Check the evidence behind an agent reply</h3>
+<p>What makes a business answer trustworthy? Compare it with a known set of records under the same identity, application context and cutoff.</p>
+<p><a href="check-the-evidence-behind-an-agent-reply/">Practice this decision</a> · 9 min</p>
+<ul>
+<li><a href="https://learningpathx.com/news/ab-400-dataverse-mcp-and-work-iq-access-for-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_domain_reference__platform">AB-400: Dataverse MCP and Work IQ Access for Agents</a> <em>Guide</em></li>
+</ul>
+</section>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../experience/locate-the-first-failed-browser-step/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Locate the first failed browser step</span></a><a class="pager-link next" rel="next" href="reconstruct-a-partial-update/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Reconstruct a partial update</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More AB-400 practice</strong>
+      <a href="https://learningpathx.com/learning-path/AB-400?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_learning_path__domain_platform" target="_blank" rel="noopener">View the AB-400 learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>On LearningPathX, 5 of 15 practice topics are free, with 121 of 308 questions available free. The other 10 practice topics require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#try-it">Try it</a></li><li class="toc-level-2"><a href="#explore-by-topic">Explore by topic</a></li><li class="toc-level-3"><a href="#reconstruct-a-partial-update">Reconstruct a partial update</a></li><li class="toc-level-3"><a href="#give-a-custom-api-a-precise-outcome">Give a custom API a precise outcome</a></li><li class="toc-level-3"><a href="#identify-the-caller-behind-a-data-request">Identify the caller behind a data request</a></li><li class="toc-level-3"><a href="#retry-only-the-unfinished-work">Retry only the unfinished work</a></li><li class="toc-level-3"><a href="#move-a-long-job-out-of-the-request">Move a long job out of the request</a></li><li class="toc-level-3"><a href="#keep-a-failed-flow-visible">Keep a failed flow visible</a></li><li class="toc-level-3"><a href="#route-a-request-between-agents">Route a request between agents</a></li><li class="toc-level-3"><a href="#check-the-evidence-behind-an-agent-reply">Check the evidence behind an agent reply</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../">Certifications</a><a href="../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../">AB-400 study guide</a><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-400" target="_blank" rel="noopener">AB-400 exam guide&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ab-400_study_pack&amp;utm_content=pages_footer__domain_platform" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

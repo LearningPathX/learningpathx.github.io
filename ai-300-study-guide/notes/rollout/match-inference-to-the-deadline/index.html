@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Match inference to the deadline | AI-300</title>
+<meta name="description" content="When should scoring return a job reference? Choose the interface by the time the caller can wait and how it retrieves results.">
+<link rel="canonical" href="https://learningpathx.github.io/ai-300-study-guide/notes/rollout/match-inference-to-the-deadline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Match inference to the deadline | AI-300">
+<meta property="og:description" content="When should scoring return a job reference? Choose the interface by the time the caller can wait and how it retrieves results.">
+<meta property="og:url" content="https://learningpathx.github.io/ai-300-study-guide/notes/rollout/match-inference-to-the-deadline/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Match inference to the deadline | AI-300">
+<meta name="twitter:description" content="When should scoring return a job reference? Choose the interface by the time the caller can wait and how it retrieves results.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Match inference to the deadline", "url": "https://learningpathx.github.io/ai-300-study-guide/notes/rollout/match-inference-to-the-deadline/", "description": "When should scoring return a job reference? Choose the interface by the time the caller can wait and how it retrieves results.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/ai-300-study-guide/notes/rollout/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI-300", "item": "https://learningpathx.github.io/ai-300-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Implement machine learning model lifecycle and operations", "item": "https://learningpathx.github.io/ai-300-study-guide/notes/rollout/"}, {"@type": "ListItem", "position": 4, "name": "Match inference to the deadline", "item": "https://learningpathx.github.io/ai-300-study-guide/notes/rollout/match-inference-to-the-deadline/"}]}, "learningResourceType": "Lesson", "timeRequired": "PT9M", "isAccessibleForFree": true, "about": ["AI-300", "Implement machine learning model lifecycle and operations"], "teaches": "Match inference to the deadline", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../../assets/reading.css">
+<link rel="icon" href="../../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../../assets/navigation.css">
+<script defer src="../../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_header__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../../">Certifications</a><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_header__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="AI-300" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="AI-300 pages"><div class="course-heading">AI-300 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search AI-300 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../workspace/"><span class="nav-index" aria-hidden="true">01</span><span>Design and implement an MLOps infrastructure</span></a>
+<details class="topic-branch" data-branch="workspace">
+  <summary aria-label="Topics in Design and implement an MLOps infrastructure"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../workspace/separate-a-workspace-from-its-data/">Separate a workspace from its data</a>
+  <details class="article-branch" data-branch="workspace/separate-a-workspace-from-its-data">
+    <summary aria-label="4 articles for Separate a workspace from its data">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../workspace/separate-a-workspace-from-its-data/#core-concepts">Core concepts</a></li><li><a href="../../workspace/separate-a-workspace-from-its-data/#worked-example">Worked example</a></li><li><a href="../../workspace/separate-a-workspace-from-its-data/#practice">Practice</a></li><li><a href="../../workspace/separate-a-workspace-from-its-data/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/create-and-manage-resources-in-a-machine-learning-workspace.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create and manage resources in a Machine Learning workspace</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-designing-workspaces-compute-assets-and-registries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Designing Workspaces, Compute, Assets, and Registries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-securing-azure-machine-learning-access-and-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Securing Azure Machine Learning Access and Networks</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-certification-scope-and-the-ai-operations-role.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Certification Scope and the AI Operations Role</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../workspace/rebuild-a-run-from-named-assets/">Rebuild a run from named assets</a>
+  <details class="article-branch" data-branch="workspace/rebuild-a-run-from-named-assets">
+    <summary aria-label="1 article for Rebuild a run from named assets">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../workspace/rebuild-a-run-from-named-assets/#core-concepts">Core concepts</a></li><li><a href="../../workspace/rebuild-a-run-from-named-assets/#worked-example">Worked example</a></li><li><a href="../../workspace/rebuild-a-run-from-named-assets/#practice">Practice</a></li><li><a href="../../workspace/rebuild-a-run-from-named-assets/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/create-and-manage-assets-in-a-machine-learning-workspace.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create and manage assets in a Machine Learning workspace</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../workspace/provision-a-private-workspace-twice/">Provision a private workspace twice</a>
+  <details class="article-branch" data-branch="workspace/provision-a-private-workspace-twice">
+    <summary aria-label="3 articles for Provision a private workspace twice">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../workspace/provision-a-private-workspace-twice/#core-concepts">Core concepts</a></li><li><a href="../../workspace/provision-a-private-workspace-twice/#worked-example">Worked example</a></li><li><a href="../../workspace/provision-a-private-workspace-twice/#practice">Practice</a></li><li><a href="../../workspace/provision-a-private-workspace-twice/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-iac-for-machine-learning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement IaC for Machine Learning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-lab-automating-an-ml-workspace-with-federated-ci.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Lab: Automating an ML Workspace with Federated CI</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-official-documentation-and-learning-resources.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Official Documentation and Learning Resources</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">02</span><span>Implement machine learning model lifecycle and operations</span></a>
+<details class="topic-branch" data-branch="rollout" open>
+  <summary aria-label="Topics in Implement machine learning model lifecycle and operations"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../compare-trials-on-equal-evidence/">Compare trials on equal evidence</a>
+  <details class="article-branch" data-branch="rollout/compare-trials-on-equal-evidence">
+    <summary aria-label="2 articles for Compare trials on equal evidence">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../compare-trials-on-equal-evidence/#core-concepts">Core concepts</a></li><li><a href="../compare-trials-on-equal-evidence/#worked-example">Worked example</a></li><li><a href="../compare-trials-on-equal-evidence/#practice">Practice</a></li><li><a href="../compare-trials-on-equal-evidence/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-and-comparing-training-experiments.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing and Comparing Training Experiments</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/orchestrate-model-training.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Orchestrate model training</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../partition-training-without-duplicating-rows/">Partition training without duplicating rows</a>
+  <details class="article-branch" data-branch="rollout/partition-training-without-duplicating-rows">
+    <summary aria-label="2 articles for Partition training without duplicating rows">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../partition-training-without-duplicating-rows/#core-concepts">Core concepts</a></li><li><a href="../partition-training-without-duplicating-rows/#worked-example">Worked example</a></li><li><a href="../partition-training-without-duplicating-rows/#practice">Practice</a></li><li><a href="../partition-training-without-duplicating-rows/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-building-reproducible-and-distributed-training-pipelines.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Building Reproducible and Distributed Training Pipelines</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-building-an-evidence-based-study-sequence.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Building an Evidence-Based Study Sequence</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../register-the-prediction-contract/">Register the prediction contract</a>
+  <details class="article-branch" data-branch="rollout/register-the-prediction-contract">
+    <summary aria-label="2 articles for Register the prediction contract">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../register-the-prediction-contract/#core-concepts">Core concepts</a></li><li><a href="../register-the-prediction-contract/#worked-example">Worked example</a></li><li><a href="../register-the-prediction-contract/#practice">Practice</a></li><li><a href="../register-the-prediction-contract/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-packaging-and-qualifying-registered-ml-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Packaging and Qualifying Registered ML Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-model-registration-and-versioning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement model registration and versioning</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Match inference to the deadline</a>
+  <details class="article-branch" data-branch="rollout/match-inference-to-the-deadline" open>
+    <summary aria-label="2 articles for Match inference to the deadline">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/deploy-machine-learning-models-for-production-environments.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deploy machine learning models for production environments</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-online-and-batch-inference.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Online and Batch Inference</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../limit-the-cost-of-a-bad-release/">Limit the cost of a bad release</a>
+  <details class="article-branch" data-branch="rollout/limit-the-cost-of-a-bad-release">
+    <summary aria-label="2 articles for Limit the cost of a bad release">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../limit-the-cost-of-a-bad-release/#core-concepts">Core concepts</a></li><li><a href="../limit-the-cost-of-a-bad-release/#worked-example">Worked example</a></li><li><a href="../limit-the-cost-of-a-bad-release/#practice">Practice</a></li><li><a href="../limit-the-cost-of-a-bad-release/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-lab-testing-rolling-out-and-reverting-an-online-model.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Lab: Testing, Rolling Out, and Reverting an Online Model</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-readiness-checklist-for-ai-operations-decisions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Readiness Checklist for AI Operations Decisions</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../separate-drift-from-measured-loss/">Separate drift from measured loss</a>
+  <details class="article-branch" data-branch="rollout/separate-drift-from-measured-loss">
+    <summary aria-label="2 articles for Separate drift from measured loss">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../separate-drift-from-measured-loss/#core-concepts">Core concepts</a></li><li><a href="../separate-drift-from-measured-loss/#worked-example">Worked example</a></li><li><a href="../separate-drift-from-measured-loss/#practice">Practice</a></li><li><a href="../separate-drift-from-measured-loss/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/monitor-and-maintain-machine-learning-models-in-production.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Monitor and maintain machine learning models in production</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-monitoring-drift-actual-performance-and-retraining.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Monitoring Drift, Actual Performance, and Retraining</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../foundry/"><span class="nav-index" aria-hidden="true">03</span><span>Design and implement a GenAIOps infrastructure</span></a>
+<details class="topic-branch" data-branch="foundry">
+  <summary aria-label="Topics in Design and implement a GenAIOps infrastructure"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/trace-an-application-identity/">Trace an application identity</a>
+  <details class="article-branch" data-branch="foundry/trace-an-application-identity">
+    <summary aria-label="3 articles for Trace an application identity">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/trace-an-application-identity/#core-concepts">Core concepts</a></li><li><a href="../../foundry/trace-an-application-identity/#worked-example">Worked example</a></li><li><a href="../../foundry/trace-an-application-identity/#practice">Practice</a></li><li><a href="../../foundry/trace-an-application-identity/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-foundry-environments-and-platform-configuration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement Foundry environments and platform configuration</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-provisioning-foundry-resources-and-projects.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Provisioning Foundry Resources and Projects</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-securing-foundry-identities-and-private-connectivity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Securing Foundry Identities and Private Connectivity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/qualify-a-base-model-replacement/">Qualify a base model replacement</a>
+  <details class="article-branch" data-branch="foundry/qualify-a-base-model-replacement">
+    <summary aria-label="3 articles for Qualify a base model replacement">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/qualify-a-base-model-replacement/#core-concepts">Core concepts</a></li><li><a href="../../foundry/qualify-a-base-model-replacement/#worked-example">Worked example</a></li><li><a href="../../foundry/qualify-a-base-model-replacement/#practice">Practice</a></li><li><a href="../../foundry/qualify-a-base-model-replacement/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/deploy-and-manage-foundation-models-for-production-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deploy and manage foundation models for production workloads</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-foundry-model-deployment-options.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Foundry Model Deployment Options</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-migrating-production-base-models-safely.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Migrating Production Base Models Safely</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/size-capacity-from-a-measured-mix/">Size capacity from a measured mix</a>
+  <details class="article-branch" data-branch="foundry/size-capacity-from-a-measured-mix">
+    <summary aria-label="1 article for Size capacity from a measured mix">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/size-capacity-from-a-measured-mix/#core-concepts">Core concepts</a></li><li><a href="../../foundry/size-capacity-from-a-measured-mix/#worked-example">Worked example</a></li><li><a href="../../foundry/size-capacity-from-a-measured-mix/#practice">Practice</a></li><li><a href="../../foundry/size-capacity-from-a-measured-mix/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-sizing-provisioned-throughput-and-checking-capacity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Sizing Provisioned Throughput and Checking Capacity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/review-a-prompt-like-a-release/">Review a prompt like a release</a>
+  <details class="article-branch" data-branch="foundry/review-a-prompt-like-a-release">
+    <summary aria-label="2 articles for Review a prompt like a release">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/review-a-prompt-like-a-release/#core-concepts">Core concepts</a></li><li><a href="../../foundry/review-a-prompt-like-a-release/#worked-example">Worked example</a></li><li><a href="../../foundry/review-a-prompt-like-a-release/#practice">Practice</a></li><li><a href="../../foundry/review-a-prompt-like-a-release/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-prompt-versioning-and-management-with-source-control.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement prompt versioning and management with source control</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-versioning-prompts-and-comparing-variants-with-git.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Versioning Prompts and Comparing Variants with Git</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../quality/"><span class="nav-index" aria-hidden="true">04</span><span>Implement generative AI quality assurance and observability</span></a>
+<details class="topic-branch" data-branch="quality">
+  <summary aria-label="Topics in Implement generative AI quality assurance and observability"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../quality/map-a-test-row-to-evidence/">Map a test row to evidence</a>
+  <details class="article-branch" data-branch="quality/map-a-test-row-to-evidence">
+    <summary aria-label="2 articles for Map a test row to evidence">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../quality/map-a-test-row-to-evidence/#core-concepts">Core concepts</a></li><li><a href="../../quality/map-a-test-row-to-evidence/#worked-example">Worked example</a></li><li><a href="../../quality/map-a-test-row-to-evidence/#practice">Practice</a></li><li><a href="../../quality/map-a-test-row-to-evidence/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/configure-evaluation-and-validation-for-generative-ai-applications-and-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure evaluation and validation for generative AI applications and agents</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-preparing-evaluation-datasets-and-field-mappings.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Preparing Evaluation Datasets and Field Mappings</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../quality/enforce-independent-release-criteria/">Enforce independent release criteria</a>
+  <details class="article-branch" data-branch="quality/enforce-independent-release-criteria">
+    <summary aria-label="1 article for Enforce independent release criteria">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../quality/enforce-independent-release-criteria/#core-concepts">Core concepts</a></li><li><a href="../../quality/enforce-independent-release-criteria/#worked-example">Worked example</a></li><li><a href="../../quality/enforce-independent-release-criteria/#practice">Practice</a></li><li><a href="../../quality/enforce-independent-release-criteria/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-quality-safety-and-custom-evaluation-gates.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Quality, Safety, and Custom Evaluation Gates</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../quality/attribute-a-latency-increase/">Attribute a latency increase</a>
+  <details class="article-branch" data-branch="quality/attribute-a-latency-increase">
+    <summary aria-label="3 articles for Attribute a latency increase">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../quality/attribute-a-latency-increase/#core-concepts">Core concepts</a></li><li><a href="../../quality/attribute-a-latency-increase/#worked-example">Worked example</a></li><li><a href="../../quality/attribute-a-latency-increase/#practice">Practice</a></li><li><a href="../../quality/attribute-a-latency-increase/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-observability-for-generative-ai-applications-and-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement observability for generative AI applications and agents</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-monitoring-generative-ai-quality-latency-and-cost-drivers.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Monitoring Generative AI Quality, Latency, and Cost Drivers</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-tracing-slow-or-incorrect-generative-ai-responses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Tracing Slow or Incorrect Generative AI Responses</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../tuning/"><span class="nav-index" aria-hidden="true">05</span><span>Optimize generative AI systems and model performance</span></a>
+<details class="topic-branch" data-branch="tuning">
+  <summary aria-label="Topics in Optimize generative AI systems and model performance"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/preserve-an-exact-parcel-code/">Preserve an exact parcel code</a>
+  <details class="article-branch" data-branch="tuning/preserve-an-exact-parcel-code">
+    <summary aria-label="3 articles for Preserve an exact parcel code">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/preserve-an-exact-parcel-code/#core-concepts">Core concepts</a></li><li><a href="../../tuning/preserve-an-exact-parcel-code/#worked-example">Worked example</a></li><li><a href="../../tuning/preserve-an-exact-parcel-code/#practice">Practice</a></li><li><a href="../../tuning/preserve-an-exact-parcel-code/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/optimize-retrieval-augmented-generation-rag-performance-and-accuracy.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize retrieval-augmented generation (RAG) performance and accuracy</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-designing-vector-keyword-and-hybrid-rag-retrieval.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Designing Vector, Keyword, and Hybrid RAG Retrieval</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-selecting-and-adapting-embedding-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Selecting and Adapting Embedding Models</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/score-the-retrieval-change/">Score the retrieval change</a>
+  <details class="article-branch" data-branch="tuning/score-the-retrieval-change">
+    <summary aria-label="1 article for Score the retrieval change">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/score-the-retrieval-change/#core-concepts">Core concepts</a></li><li><a href="../../tuning/score-the-retrieval-change/#worked-example">Worked example</a></li><li><a href="../../tuning/score-the-retrieval-change/#practice">Practice</a></li><li><a href="../../tuning/score-the-retrieval-change/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-lab-comparing-rag-retrieval-configurations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Lab: Comparing RAG Retrieval Configurations</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/choose-the-training-signal/">Choose the training signal</a>
+  <details class="article-branch" data-branch="tuning/choose-the-training-signal">
+    <summary aria-label="3 articles for Choose the training signal">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/choose-the-training-signal/#core-concepts">Core concepts</a></li><li><a href="../../tuning/choose-the-training-signal/#worked-example">Worked example</a></li><li><a href="../../tuning/choose-the-training-signal/#practice">Practice</a></li><li><a href="../../tuning/choose-the-training-signal/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-advanced-fine-tuning-and-model-customization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement advanced fine-tuning and model customization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-supervised-preference-and-reinforcement-fine-tuning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Supervised, Preference, and Reinforcement Fine-Tuning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-qualifying-synthetic-fine-tuning-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Qualifying Synthetic Fine-Tuning Data</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/promote-a-tuned-model-with-a-fallback/">Promote a tuned model with a fallback</a>
+  <details class="article-branch" data-branch="tuning/promote-a-tuned-model-with-a-fallback">
+    <summary aria-label="1 article for Promote a tuned model with a fallback">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#core-concepts">Core concepts</a></li><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#worked-example">Worked example</a></li><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#practice">Practice</a></li><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-promoting-and-operating-fine-tuned-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Promoting and Operating Fine-Tuned Models</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/the-overnight-sorting-line/">The overnight sorting line</a></li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>AI-300</span></summary>
+      <nav aria-label="AI-300 pages"><div class="course-heading">AI-300 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search AI-300 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../workspace/"><span class="nav-index" aria-hidden="true">01</span><span>Design and implement an MLOps infrastructure</span></a>
+<details class="topic-branch" data-branch="workspace">
+  <summary aria-label="Topics in Design and implement an MLOps infrastructure"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../workspace/separate-a-workspace-from-its-data/">Separate a workspace from its data</a>
+  <details class="article-branch" data-branch="workspace/separate-a-workspace-from-its-data">
+    <summary aria-label="4 articles for Separate a workspace from its data">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../workspace/separate-a-workspace-from-its-data/#core-concepts">Core concepts</a></li><li><a href="../../workspace/separate-a-workspace-from-its-data/#worked-example">Worked example</a></li><li><a href="../../workspace/separate-a-workspace-from-its-data/#practice">Practice</a></li><li><a href="../../workspace/separate-a-workspace-from-its-data/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/create-and-manage-resources-in-a-machine-learning-workspace.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create and manage resources in a Machine Learning workspace</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-designing-workspaces-compute-assets-and-registries.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Designing Workspaces, Compute, Assets, and Registries</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-securing-azure-machine-learning-access-and-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Securing Azure Machine Learning Access and Networks</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-certification-scope-and-the-ai-operations-role.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Certification Scope and the AI Operations Role</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../workspace/rebuild-a-run-from-named-assets/">Rebuild a run from named assets</a>
+  <details class="article-branch" data-branch="workspace/rebuild-a-run-from-named-assets">
+    <summary aria-label="1 article for Rebuild a run from named assets">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../workspace/rebuild-a-run-from-named-assets/#core-concepts">Core concepts</a></li><li><a href="../../workspace/rebuild-a-run-from-named-assets/#worked-example">Worked example</a></li><li><a href="../../workspace/rebuild-a-run-from-named-assets/#practice">Practice</a></li><li><a href="../../workspace/rebuild-a-run-from-named-assets/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/create-and-manage-assets-in-a-machine-learning-workspace.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Create and manage assets in a Machine Learning workspace</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../workspace/provision-a-private-workspace-twice/">Provision a private workspace twice</a>
+  <details class="article-branch" data-branch="workspace/provision-a-private-workspace-twice">
+    <summary aria-label="3 articles for Provision a private workspace twice">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../workspace/provision-a-private-workspace-twice/#core-concepts">Core concepts</a></li><li><a href="../../workspace/provision-a-private-workspace-twice/#worked-example">Worked example</a></li><li><a href="../../workspace/provision-a-private-workspace-twice/#practice">Practice</a></li><li><a href="../../workspace/provision-a-private-workspace-twice/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-iac-for-machine-learning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement IaC for Machine Learning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-lab-automating-an-ml-workspace-with-federated-ci.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Lab: Automating an ML Workspace with Federated CI</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-official-documentation-and-learning-resources.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Official Documentation and Learning Resources</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">02</span><span>Implement machine learning model lifecycle and operations</span></a>
+<details class="topic-branch" data-branch="rollout" open>
+  <summary aria-label="Topics in Implement machine learning model lifecycle and operations"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../compare-trials-on-equal-evidence/">Compare trials on equal evidence</a>
+  <details class="article-branch" data-branch="rollout/compare-trials-on-equal-evidence">
+    <summary aria-label="2 articles for Compare trials on equal evidence">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../compare-trials-on-equal-evidence/#core-concepts">Core concepts</a></li><li><a href="../compare-trials-on-equal-evidence/#worked-example">Worked example</a></li><li><a href="../compare-trials-on-equal-evidence/#practice">Practice</a></li><li><a href="../compare-trials-on-equal-evidence/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-and-comparing-training-experiments.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing and Comparing Training Experiments</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/orchestrate-model-training.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Orchestrate model training</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../partition-training-without-duplicating-rows/">Partition training without duplicating rows</a>
+  <details class="article-branch" data-branch="rollout/partition-training-without-duplicating-rows">
+    <summary aria-label="2 articles for Partition training without duplicating rows">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../partition-training-without-duplicating-rows/#core-concepts">Core concepts</a></li><li><a href="../partition-training-without-duplicating-rows/#worked-example">Worked example</a></li><li><a href="../partition-training-without-duplicating-rows/#practice">Practice</a></li><li><a href="../partition-training-without-duplicating-rows/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-building-reproducible-and-distributed-training-pipelines.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Building Reproducible and Distributed Training Pipelines</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-building-an-evidence-based-study-sequence.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Building an Evidence-Based Study Sequence</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../register-the-prediction-contract/">Register the prediction contract</a>
+  <details class="article-branch" data-branch="rollout/register-the-prediction-contract">
+    <summary aria-label="2 articles for Register the prediction contract">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../register-the-prediction-contract/#core-concepts">Core concepts</a></li><li><a href="../register-the-prediction-contract/#worked-example">Worked example</a></li><li><a href="../register-the-prediction-contract/#practice">Practice</a></li><li><a href="../register-the-prediction-contract/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-packaging-and-qualifying-registered-ml-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Packaging and Qualifying Registered ML Models</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-model-registration-and-versioning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement model registration and versioning</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Match inference to the deadline</a>
+  <details class="article-branch" data-branch="rollout/match-inference-to-the-deadline" open>
+    <summary aria-label="2 articles for Match inference to the deadline">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/deploy-machine-learning-models-for-production-environments.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deploy machine learning models for production environments</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-online-and-batch-inference.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Online and Batch Inference</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../limit-the-cost-of-a-bad-release/">Limit the cost of a bad release</a>
+  <details class="article-branch" data-branch="rollout/limit-the-cost-of-a-bad-release">
+    <summary aria-label="2 articles for Limit the cost of a bad release">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../limit-the-cost-of-a-bad-release/#core-concepts">Core concepts</a></li><li><a href="../limit-the-cost-of-a-bad-release/#worked-example">Worked example</a></li><li><a href="../limit-the-cost-of-a-bad-release/#practice">Practice</a></li><li><a href="../limit-the-cost-of-a-bad-release/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-lab-testing-rolling-out-and-reverting-an-online-model.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Lab: Testing, Rolling Out, and Reverting an Online Model</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-readiness-checklist-for-ai-operations-decisions.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Readiness Checklist for AI Operations Decisions</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../separate-drift-from-measured-loss/">Separate drift from measured loss</a>
+  <details class="article-branch" data-branch="rollout/separate-drift-from-measured-loss">
+    <summary aria-label="2 articles for Separate drift from measured loss">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../separate-drift-from-measured-loss/#core-concepts">Core concepts</a></li><li><a href="../separate-drift-from-measured-loss/#worked-example">Worked example</a></li><li><a href="../separate-drift-from-measured-loss/#practice">Practice</a></li><li><a href="../separate-drift-from-measured-loss/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/monitor-and-maintain-machine-learning-models-in-production.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Monitor and maintain machine learning models in production</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-monitoring-drift-actual-performance-and-retraining.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Monitoring Drift, Actual Performance, and Retraining</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../foundry/"><span class="nav-index" aria-hidden="true">03</span><span>Design and implement a GenAIOps infrastructure</span></a>
+<details class="topic-branch" data-branch="foundry">
+  <summary aria-label="Topics in Design and implement a GenAIOps infrastructure"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/trace-an-application-identity/">Trace an application identity</a>
+  <details class="article-branch" data-branch="foundry/trace-an-application-identity">
+    <summary aria-label="3 articles for Trace an application identity">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/trace-an-application-identity/#core-concepts">Core concepts</a></li><li><a href="../../foundry/trace-an-application-identity/#worked-example">Worked example</a></li><li><a href="../../foundry/trace-an-application-identity/#practice">Practice</a></li><li><a href="../../foundry/trace-an-application-identity/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-foundry-environments-and-platform-configuration.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement Foundry environments and platform configuration</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-provisioning-foundry-resources-and-projects.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Provisioning Foundry Resources and Projects</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-securing-foundry-identities-and-private-connectivity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Securing Foundry Identities and Private Connectivity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/qualify-a-base-model-replacement/">Qualify a base model replacement</a>
+  <details class="article-branch" data-branch="foundry/qualify-a-base-model-replacement">
+    <summary aria-label="3 articles for Qualify a base model replacement">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/qualify-a-base-model-replacement/#core-concepts">Core concepts</a></li><li><a href="../../foundry/qualify-a-base-model-replacement/#worked-example">Worked example</a></li><li><a href="../../foundry/qualify-a-base-model-replacement/#practice">Practice</a></li><li><a href="../../foundry/qualify-a-base-model-replacement/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/deploy-and-manage-foundation-models-for-production-workloads.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Deploy and manage foundation models for production workloads</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-foundry-model-deployment-options.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Foundry Model Deployment Options</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-migrating-production-base-models-safely.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Migrating Production Base Models Safely</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/size-capacity-from-a-measured-mix/">Size capacity from a measured mix</a>
+  <details class="article-branch" data-branch="foundry/size-capacity-from-a-measured-mix">
+    <summary aria-label="1 article for Size capacity from a measured mix">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/size-capacity-from-a-measured-mix/#core-concepts">Core concepts</a></li><li><a href="../../foundry/size-capacity-from-a-measured-mix/#worked-example">Worked example</a></li><li><a href="../../foundry/size-capacity-from-a-measured-mix/#practice">Practice</a></li><li><a href="../../foundry/size-capacity-from-a-measured-mix/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-sizing-provisioned-throughput-and-checking-capacity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Sizing Provisioned Throughput and Checking Capacity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../foundry/review-a-prompt-like-a-release/">Review a prompt like a release</a>
+  <details class="article-branch" data-branch="foundry/review-a-prompt-like-a-release">
+    <summary aria-label="2 articles for Review a prompt like a release">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../foundry/review-a-prompt-like-a-release/#core-concepts">Core concepts</a></li><li><a href="../../foundry/review-a-prompt-like-a-release/#worked-example">Worked example</a></li><li><a href="../../foundry/review-a-prompt-like-a-release/#practice">Practice</a></li><li><a href="../../foundry/review-a-prompt-like-a-release/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-prompt-versioning-and-management-with-source-control.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement prompt versioning and management with source control</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-versioning-prompts-and-comparing-variants-with-git.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Versioning Prompts and Comparing Variants with Git</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../quality/"><span class="nav-index" aria-hidden="true">04</span><span>Implement generative AI quality assurance and observability</span></a>
+<details class="topic-branch" data-branch="quality">
+  <summary aria-label="Topics in Implement generative AI quality assurance and observability"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../quality/map-a-test-row-to-evidence/">Map a test row to evidence</a>
+  <details class="article-branch" data-branch="quality/map-a-test-row-to-evidence">
+    <summary aria-label="2 articles for Map a test row to evidence">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../quality/map-a-test-row-to-evidence/#core-concepts">Core concepts</a></li><li><a href="../../quality/map-a-test-row-to-evidence/#worked-example">Worked example</a></li><li><a href="../../quality/map-a-test-row-to-evidence/#practice">Practice</a></li><li><a href="../../quality/map-a-test-row-to-evidence/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/configure-evaluation-and-validation-for-generative-ai-applications-and-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure evaluation and validation for generative AI applications and agents</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-preparing-evaluation-datasets-and-field-mappings.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Preparing Evaluation Datasets and Field Mappings</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../quality/enforce-independent-release-criteria/">Enforce independent release criteria</a>
+  <details class="article-branch" data-branch="quality/enforce-independent-release-criteria">
+    <summary aria-label="1 article for Enforce independent release criteria">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../quality/enforce-independent-release-criteria/#core-concepts">Core concepts</a></li><li><a href="../../quality/enforce-independent-release-criteria/#worked-example">Worked example</a></li><li><a href="../../quality/enforce-independent-release-criteria/#practice">Practice</a></li><li><a href="../../quality/enforce-independent-release-criteria/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-quality-safety-and-custom-evaluation-gates.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Quality, Safety, and Custom Evaluation Gates</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../quality/attribute-a-latency-increase/">Attribute a latency increase</a>
+  <details class="article-branch" data-branch="quality/attribute-a-latency-increase">
+    <summary aria-label="3 articles for Attribute a latency increase">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../quality/attribute-a-latency-increase/#core-concepts">Core concepts</a></li><li><a href="../../quality/attribute-a-latency-increase/#worked-example">Worked example</a></li><li><a href="../../quality/attribute-a-latency-increase/#practice">Practice</a></li><li><a href="../../quality/attribute-a-latency-increase/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-observability-for-generative-ai-applications-and-agents.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement observability for generative AI applications and agents</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-monitoring-generative-ai-quality-latency-and-cost-drivers.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Monitoring Generative AI Quality, Latency, and Cost Drivers</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-tracing-slow-or-incorrect-generative-ai-responses.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Tracing Slow or Incorrect Generative AI Responses</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../tuning/"><span class="nav-index" aria-hidden="true">05</span><span>Optimize generative AI systems and model performance</span></a>
+<details class="topic-branch" data-branch="tuning">
+  <summary aria-label="Topics in Optimize generative AI systems and model performance"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/preserve-an-exact-parcel-code/">Preserve an exact parcel code</a>
+  <details class="article-branch" data-branch="tuning/preserve-an-exact-parcel-code">
+    <summary aria-label="3 articles for Preserve an exact parcel code">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/preserve-an-exact-parcel-code/#core-concepts">Core concepts</a></li><li><a href="../../tuning/preserve-an-exact-parcel-code/#worked-example">Worked example</a></li><li><a href="../../tuning/preserve-an-exact-parcel-code/#practice">Practice</a></li><li><a href="../../tuning/preserve-an-exact-parcel-code/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/optimize-retrieval-augmented-generation-rag-performance-and-accuracy.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Optimize retrieval-augmented generation (RAG) performance and accuracy</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-designing-vector-keyword-and-hybrid-rag-retrieval.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Designing Vector, Keyword, and Hybrid RAG Retrieval</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-selecting-and-adapting-embedding-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Selecting and Adapting Embedding Models</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/score-the-retrieval-change/">Score the retrieval change</a>
+  <details class="article-branch" data-branch="tuning/score-the-retrieval-change">
+    <summary aria-label="1 article for Score the retrieval change">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/score-the-retrieval-change/#core-concepts">Core concepts</a></li><li><a href="../../tuning/score-the-retrieval-change/#worked-example">Worked example</a></li><li><a href="../../tuning/score-the-retrieval-change/#practice">Practice</a></li><li><a href="../../tuning/score-the-retrieval-change/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-lab-comparing-rag-retrieval-configurations.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Lab: Comparing RAG Retrieval Configurations</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/choose-the-training-signal/">Choose the training signal</a>
+  <details class="article-branch" data-branch="tuning/choose-the-training-signal">
+    <summary aria-label="3 articles for Choose the training signal">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/choose-the-training-signal/#core-concepts">Core concepts</a></li><li><a href="../../tuning/choose-the-training-signal/#worked-example">Worked example</a></li><li><a href="../../tuning/choose-the-training-signal/#practice">Practice</a></li><li><a href="../../tuning/choose-the-training-signal/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/AI-300/implement-advanced-fine-tuning-and-model-customization.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Implement advanced fine-tuning and model customization</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-choosing-supervised-preference-and-reinforcement-fine-tuning.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Choosing Supervised, Preference, and Reinforcement Fine-Tuning</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-qualifying-synthetic-fine-tuning-data.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Qualifying Synthetic Fine-Tuning Data</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../tuning/promote-a-tuned-model-with-a-fallback/">Promote a tuned model with a fallback</a>
+  <details class="article-branch" data-branch="tuning/promote-a-tuned-model-with-a-fallback">
+    <summary aria-label="1 article for Promote a tuned model with a fallback">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#core-concepts">Core concepts</a></li><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#worked-example">Worked example</a></li><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#practice">Practice</a></li><li><a href="../../tuning/promote-a-tuned-model-with-a-fallback/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/ai-300-promoting-and-operating-fine-tuned-models.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_sidebar_article__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">AI-300: Promoting and Operating Fine-Tuned Models</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/the-overnight-sorting-line/">The overnight sorting line</a></li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../../">AI-300</a> <span aria-hidden="true">/</span> <a href="../">Implement machine learning model lifecycle and operations</a></nav><span><span class="page-kind">Self-study lesson · </span>10 of 27</span></div>
+    <article class="markdown" aria-labelledby="match-inference-to-the-deadline">
+<h1 id="match-inference-to-the-deadline">Match inference to the deadline</h1>
+<p>Practice lesson · 9 min</p>
+<p><strong>When should scoring return a job reference?</strong> Choose the interface by the time the caller can wait and how it retrieves results.</p>
+<p><a href="#lab-213-detect-an-incomplete-batch">Lab 2.13</a></p>
+<h2 id="core-concepts">Core concepts</h2>
+<p>Managed online inference serves individual requests synchronously. A batch endpoint starts an asynchronous job against inputs and writes outputs. Test the schema and preprocessing with a known sample before interpreting latency.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A kiosk needs a routing decision before its belt advances. A nightly recount of closed shipments can finish in an output folder by dawn.</p>
+<h2 id="practice">Practice</h2>
+<p>A mobile app needs one immediate result. Finance sends 90 files overnight. The app test sends a string where the signature expects a number. Choose the two routes and first diagnostic.</p>
+<details class="answer"><summary>Check your answer</summary>
+<p>Use online serving for the app and a batch job for the files. Replay a known valid numeric input against the selected deployment, then compare the rejected payload with the signature and scoring logs. Scaling out cannot correct a type.</p>
+<p class="answer-reading">Review on LearningPathX · Material<br><a href="https://learningpathx.com/material/AI-300/deploy-machine-learning-models-for-production-environments.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_practice_continue__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener">Deploy machine learning models for production environments&nbsp;<span aria-hidden="true">↗</span></a></p></details><h3 id="lab-213-detect-an-incomplete-batch">Lab 2.13 Detect an incomplete batch</h3>
+<p><strong>Your turn.</strong> A batch accepts 90 files but writes 89 outputs under a one-output-per-file rule. Can finance close?</p>
+<details class="answer lab-answer"><summary>Check lab 2.13 answer</summary>
+<p>Reconcile input keys with successful outputs and inspect the missing item. Job acceptance cannot attest to complete results.</p>
+</details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learningpathx.com/material/AI-300/deploy-machine-learning-models-for-production-environments.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_lesson_reference__match-inference-to-the-deadline">Deploy machine learning models for production environments</a> <em>Material</em></li>
+<li><a href="https://learningpathx.com/news/ai-300-choosing-online-and-batch-inference.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_lesson_reference__match-inference-to-the-deadline">AI-300: Choosing Online and Batch Inference</a> <em>Guide</em></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../register-the-prediction-contract/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Register the prediction contract</span></a><a class="pager-link next" rel="next" href="../limit-the-cost-of-a-bad-release/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Limit the cost of a bad release</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More AI-300 practice</strong>
+      <a href="https://learningpathx.com/learning-path/AI-300?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_learning_path__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener">View the AI-300 learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>On the separate LearningPathX path, 4 of 14 practice topics are free. The remaining 10 require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#core-concepts">Core concepts</a></li><li class="toc-level-2"><a href="#worked-example">Worked example</a></li><li class="toc-level-2"><a href="#practice">Practice</a></li><li class="toc-level-3"><a href="#lab-213-detect-an-incomplete-batch">Lab 2.13 Detect an incomplete batch</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../../">Certifications</a><a href="../../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../../">AI-300 study guide</a><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300" target="_blank" rel="noopener">AI-300 exam guide&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-300_study_pack&amp;utm_content=pages_footer__lesson_match-inference-to-the-deadline" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

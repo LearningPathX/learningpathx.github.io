@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Choose a discriminating test | HPE6-A86</title>
+<meta name="description" content="What can a failed ping prove? Match each diagnostic to the question it can answer.">
+<link rel="canonical" href="https://learningpathx.github.io/hpe6-a86-study-guide/notes/support/choose-a-discriminating-test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearningPathX">
+<meta property="og:title" content="Choose a discriminating test | HPE6-A86">
+<meta property="og:description" content="What can a failed ping prove? Match each diagnostic to the question it can answer.">
+<meta property="og:url" content="https://learningpathx.github.io/hpe6-a86-study-guide/notes/support/choose-a-discriminating-test/">
+<meta property="og:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta property="og:image:alt" content="LearningPathX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Choose a discriminating test | HPE6-A86">
+<meta name="twitter:description" content="What can a failed ping prove? Match each diagnostic to the question it can answer.">
+<meta name="twitter:image" content="https://learningpathx.github.io/assets/learningpathx-logo.png">
+<meta name="twitter:image:alt" content="LearningPathX">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "name": "Choose a discriminating test", "url": "https://learningpathx.github.io/hpe6-a86-study-guide/notes/support/choose-a-discriminating-test/", "description": "What can a failed ping prove? Match each diagnostic to the question it can answer.", "inLanguage": "en", "isPartOf": {"@type": "CollectionPage", "url": "https://learningpathx.github.io/hpe6-a86-study-guide/notes/support/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Study guides", "item": "https://learningpathx.github.io/"}, {"@type": "ListItem", "position": 2, "name": "HPE6-A86", "item": "https://learningpathx.github.io/hpe6-a86-study-guide/"}, {"@type": "ListItem", "position": 3, "name": "Troubleshoot, operate, and maintain HPE Aruba Networking solutions", "item": "https://learningpathx.github.io/hpe6-a86-study-guide/notes/support/"}, {"@type": "ListItem", "position": 4, "name": "Choose a discriminating test", "item": "https://learningpathx.github.io/hpe6-a86-study-guide/notes/support/choose-a-discriminating-test/"}]}, "learningResourceType": "Lesson", "timeRequired": "PT7M", "isAccessibleForFree": true, "about": ["HPE6-A86", "Troubleshoot, operate, and maintain HPE Aruba Networking solutions"], "teaches": "Choose a discriminating test", "publisher": {"@type": "Organization", "name": "LearningPathX", "url": "https://learningpathx.com/"}}</script>
+<link rel="stylesheet" href="../../../../assets/reading.css">
+<link rel="icon" href="../../../../assets/favicon.ico">
+<link rel="stylesheet" href="../../../../assets/lesson.css">
+<link rel="stylesheet" href="../../../../assets/navigation.css">
+<script defer src="../../../../assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="../../../../" aria-label="LearningPathX study guides">
+      <img class="brand-logo" src="../../../../assets/learningpathx-logo.png" alt="LearningPathX" width="1125" height="195">
+    </a>
+    <a class="course-tab library-tab" href="../../../../">Certifications</a>
+    <nav class="course-switcher" aria-label="Study guides"><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a></nav>
+    <nav class="site-links" aria-label="LearningPathX sites"><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_header__lesson_choose-a-discriminating-test" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></nav>
+    <button class="site-menu-button" type="button" popovertarget="site-menu" aria-label="More navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="site-menu" popover aria-label="More navigation">
+      <a href="../../../../">Certifications</a><a class="course-tab" href="../../../../#providers">Providers</a><a class="course-tab" href="../../../../#featured">Featured</a><a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_header__lesson_choose-a-discriminating-test" target="_blank" rel="noopener">LearningPathX.com&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="frame layout">
+  <aside class="sidebar" data-course="HPE6-A86" aria-label="Course navigation">
+    <nav class="sidebar-desktop" aria-label="HPE6-A86 pages"><div class="course-heading">HPE6-A86 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search HPE6-A86 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../fundamentals/"><span class="nav-index" aria-hidden="true">01</span><span>Foundational networking architectures and technologies</span></a>
+<details class="topic-branch" data-branch="fundamentals">
+  <summary aria-label="Topics in Foundational networking architectures and technologies"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/start-at-the-physical-boundary/">Start at the physical boundary</a>
+  <details class="article-branch" data-branch="fundamentals/start-at-the-physical-boundary">
+    <summary aria-label="3 articles for Start at the physical boundary">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/start-at-the-physical-boundary/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/start-at-the-physical-boundary/#worked-example">Worked example</a></li><li><a href="../../fundamentals/start-at-the-physical-boundary/#practice">Practice</a></li><li><a href="../../fundamentals/start-at-the-physical-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-explain-the-osi-model.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and explain the OSI Model.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-explain-the-most-common-layer-media-layer-1.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and explain the most common layer media (Layer 1).</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-following-an-ethernet-packet-through-the-network-layers.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Following an Ethernet Packet Through the Network Layers</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/predict-a-broadcast-boundary/">Predict a broadcast boundary</a>
+  <details class="article-branch" data-branch="fundamentals/predict-a-broadcast-boundary">
+    <summary aria-label="2 articles for Predict a broadcast boundary">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/predict-a-broadcast-boundary/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/predict-a-broadcast-boundary/#worked-example">Worked example</a></li><li><a href="../../fundamentals/predict-a-broadcast-boundary/#practice">Practice</a></li><li><a href="../../fundamentals/predict-a-broadcast-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-the-basics-of-layer-2-ethernet-including-broadcast-domains.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe the basics of Layer 2 Ethernet, including broadcast domains.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-describe-and-explain-vlans.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify, describe, and explain VLANs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/choose-the-next-mac-address/">Choose the next MAC address</a>
+  <details class="article-branch" data-branch="fundamentals/choose-the-next-mac-address">
+    <summary aria-label="2 articles for Choose the next MAC address">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/choose-the-next-mac-address/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/choose-the-next-mac-address/#worked-example">Worked example</a></li><li><a href="../../fundamentals/choose-the-next-mac-address/#practice">Practice</a></li><li><a href="../../fundamentals/choose-the-next-mac-address/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-the-basics-of-layer-3-addressing-including-subnetting-arp-and-routing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe the basics of Layer 3 addressing, including subnetting, ARP, and routing.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-ipv4-subnetting-arp-and-the-next-hop-decision.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: IPv4 Subnetting, ARP and the Next-Hop Decision</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/protect-a-voice-queue/">Protect a voice queue</a>
+  <details class="article-branch" data-branch="fundamentals/protect-a-voice-queue">
+    <summary aria-label="3 articles for Protect a voice queue">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/protect-a-voice-queue/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/protect-a-voice-queue/#worked-example">Worked example</a></li><li><a href="../../fundamentals/protect-a-voice-queue/#practice">Practice</a></li><li><a href="../../fundamentals/protect-a-voice-queue/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/define-and-recognize-the-purpose-and-interaction-of-layer-4-transport-protocols-in-an-ip-network.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Define and recognize the purpose and interaction of Layer 4 (Transport) protocols in an IP network.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-and-describe-the-concept-of-qos-and-explain-its-significance-in-converged-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify and describe the concept of QoS and explain its significance in converged networks.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-applying-qos-reasoning-to-converged-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Applying QoS Reasoning to Converged Networks</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/separate-management-from-forwarding/">Separate management from forwarding</a>
+  <details class="article-branch" data-branch="fundamentals/separate-management-from-forwarding">
+    <summary aria-label="3 articles for Separate management from forwarding">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/separate-management-from-forwarding/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/separate-management-from-forwarding/#worked-example">Worked example</a></li><li><a href="../../fundamentals/separate-management-from-forwarding/#practice">Practice</a></li><li><a href="../../fundamentals/separate-management-from-forwarding/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-the-role-of-various-network-management-protocols-such-as-tftp-sftp-ftp-telnet-and-snmpv2.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the role of various network management protocols such as TFTP, SFTP, FTP, Telnet, and SNMPv2</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-explain-the-basic-network-security-setup-on-hpe-aruba-networking-switches.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and explain the basic network security setup on HPE Aruba Networking switches.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-separating-management-security-from-traffic-access-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Separating Management Security from Traffic Access Controls</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/preserve-a-loop-free-topology/">Preserve a loop-free topology</a>
+  <details class="article-branch" data-branch="fundamentals/preserve-a-loop-free-topology">
+    <summary aria-label="2 articles for Preserve a loop-free topology">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/preserve-a-loop-free-topology/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/preserve-a-loop-free-topology/#worked-example">Worked example</a></li><li><a href="../../fundamentals/preserve-a-loop-free-topology/#practice">Practice</a></li><li><a href="../../fundamentals/preserve-a-loop-free-topology/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-layer-2-redundancy-technologies-such-as-stp-rstp-and-vsf-including-their-benefits.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe Layer 2 redundancy technologies such as STP/RSTP and VSF, including their benefits.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-designing-and-validating-a-cx-6300-vsf-stack.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Designing and Validating a CX 6300 VSF Stack</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/estimate-aggregate-throughput/">Estimate aggregate throughput</a>
+  <details class="article-branch" data-branch="fundamentals/estimate-aggregate-throughput">
+    <summary aria-label="2 articles for Estimate aggregate throughput">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/estimate-aggregate-throughput/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/estimate-aggregate-throughput/#worked-example">Worked example</a></li><li><a href="../../fundamentals/estimate-aggregate-throughput/#practice">Practice</a></li><li><a href="../../fundamentals/estimate-aggregate-throughput/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-apply-link-aggregation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and apply link aggregation.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-building-and-validating-lacp-link-aggregation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Building and Validating LACP Link Aggregation</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../selection/"><span class="nav-index" aria-hidden="true">02</span><span>HPE Aruba Networking products and solution capabilities</span></a>
+<details class="topic-branch" data-branch="selection">
+  <summary aria-label="Topics in HPE Aruba Networking products and solution capabilities"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../selection/qualify-a-switch-feature/">Qualify a switch feature</a>
+  <details class="article-branch" data-branch="selection/qualify-a-switch-feature">
+    <summary aria-label="4 articles for Qualify a switch feature">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../selection/qualify-a-switch-feature/#core-concepts">Core concepts</a></li><li><a href="../../selection/qualify-a-switch-feature/#worked-example">Worked example</a></li><li><a href="../../selection/qualify-a-switch-feature/#practice">Practice</a></li><li><a href="../../selection/qualify-a-switch-feature/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-basic-features-and-management-options-for-hpe-aruba-networking-wired-products.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify basic features and management options for HPE Aruba Networking wired products</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-the-software-capabilities-and-differentiators-in-the-hpe-networking-switching-product-line.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the software capabilities and differentiators in the HPE Networking switching product line</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-selecting-aos-cx-switch-hardware-and-software-capabilities.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Selecting AOS-CX Switch Hardware and Software Capabilities</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-choosing-official-study-and-product-documentation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Choosing Official Study and Product Documentation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../selection/reserve-enough-power/">Reserve enough power</a>
+  <details class="article-branch" data-branch="selection/reserve-enough-power">
+    <summary aria-label="1 article for Reserve enough power">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../selection/reserve-enough-power/#core-concepts">Core concepts</a></li><li><a href="../../selection/reserve-enough-power/#worked-example">Worked example</a></li><li><a href="../../selection/reserve-enough-power/#practice">Practice</a></li><li><a href="../../selection/reserve-enough-power/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-the-hardware-capabilities-and-differentiators-in-the-hpe-networking-switching-product-line.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the hardware capabilities and differentiators in the HPE Networking switching product line</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../selection/choose-a-management-surface/">Choose a management surface</a>
+  <details class="article-branch" data-branch="selection/choose-a-management-surface">
+    <summary aria-label="2 articles for Choose a management surface">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../selection/choose-a-management-surface/#core-concepts">Core concepts</a></li><li><a href="../../selection/choose-a-management-surface/#worked-example">Worked example</a></li><li><a href="../../selection/choose-a-management-surface/#practice">Practice</a></li><li><a href="../../selection/choose-a-management-surface/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-and-describe-available-tool-sets-for-managing-hpe-aruba-networking-products-cli-based-web-scripted-snmp-aruba-c.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify and describe available tool sets for managing HPE Aruba Networking products (CLI-based, web, scripted, SNMP, Aruba Central, mobile app, and API).</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-choosing-cli-web-central-and-api-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Choosing CLI, Web, Central and API Management</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../validation/"><span class="nav-index" aria-hidden="true">03</span><span>Install, configure, set up, and validate wired network solutions</span></a>
+<details class="topic-branch" data-branch="validation">
+  <summary aria-label="Topics in Install, configure, set up, and validate wired network solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../validation/keep-a-recovery-path-during-setup/">Keep a recovery path during setup</a>
+  <details class="article-branch" data-branch="validation/keep-a-recovery-path-during-setup">
+    <summary aria-label="2 articles for Keep a recovery path during setup">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/keep-a-recovery-path-during-setup/#core-concepts">Core concepts</a></li><li><a href="../../validation/keep-a-recovery-path-during-setup/#worked-example">Worked example</a></li><li><a href="../../validation/keep-a-recovery-path-during-setup/#practice">Practice</a></li><li><a href="../../validation/keep-a-recovery-path-during-setup/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/configure-basic-features-on-hpe-aruba-networking-switches-including-initial-settings-and-management-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure basic features on HPE Aruba Networking switches, including initial settings and management access.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-establishing-initial-configuration-and-secure-management-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Establishing Initial Configuration and Secure Management Access</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../validation/check-a-campus-uplink/">Check a campus uplink</a>
+  <details class="article-branch" data-branch="validation/check-a-campus-uplink">
+    <summary aria-label="3 articles for Check a campus uplink">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/check-a-campus-uplink/#core-concepts">Core concepts</a></li><li><a href="../../validation/check-a-campus-uplink/#worked-example">Worked example</a></li><li><a href="../../validation/check-a-campus-uplink/#practice">Practice</a></li><li><a href="../../validation/check-a-campus-uplink/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/configure-hpe-aruba-networking-switches-with-layer-2-technologies-such-as-rstp-mstp-link-aggregation-vlans-and-lldp.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure HPE Aruba Networking switches with Layer 2 technologies such as RSTP/MSTP, link aggregation, VLANs, and LLDP.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-configuring-vlan-membership-802-1q-tagging-and-lldp-validation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Configuring VLAN Membership, 802.1Q Tagging and LLDP Validation</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-configuring-mstp-and-validating-loop-prevention.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Configuring MSTP and Validating Loop Prevention</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../validation/verify-a-return-route/">Verify a return route</a>
+  <details class="article-branch" data-branch="validation/verify-a-return-route">
+    <summary aria-label="3 articles for Verify a return route">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/verify-a-return-route/#core-concepts">Core concepts</a></li><li><a href="../../validation/verify-a-return-route/#worked-example">Worked example</a></li><li><a href="../../validation/verify-a-return-route/#practice">Practice</a></li><li><a href="../../validation/verify-a-return-route/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/configure-hpe-aruba-networking-switches-with-layer-3-technologies-including-ip-addressing-routing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure HPE Aruba Networking switches with Layer 3 technologies including IP addressing, routing</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-implementing-inter-vlan-and-static-routing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Implementing Inter-VLAN and Static Routing</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-understanding-and-validating-single-area-ospf.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Understanding and Validating Single-Area OSPF</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../validation/verify-a-switch-handoff/">Verify a switch handoff</a>
+  <details class="article-branch" data-branch="validation/verify-a-switch-handoff">
+    <summary aria-label="2 articles for Verify a switch handoff">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/verify-a-switch-handoff/#core-concepts">Core concepts</a></li><li><a href="../../validation/verify-a-switch-handoff/#worked-example">Worked example</a></li><li><a href="../../validation/verify-a-switch-handoff/#practice">Practice</a></li><li><a href="../../validation/verify-a-switch-handoff/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/validate-the-installed-solution-via-show-commands.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Validate the installed solution via show commands.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-validating-a-small-campus-switching-lab.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Validating a Small Campus Switching Lab</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">04</span><span>Troubleshoot, operate, and maintain HPE Aruba Networking solutions</span></a>
+<details class="topic-branch" data-branch="support" open>
+  <summary aria-label="Topics in Troubleshoot, operate, and maintain HPE Aruba Networking solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../find-the-first-missing-observation/">Find the first missing observation</a>
+  <details class="article-branch" data-branch="support/find-the-first-missing-observation">
+    <summary aria-label="2 articles for Find the first missing observation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../find-the-first-missing-observation/#core-concepts">Core concepts</a></li><li><a href="../find-the-first-missing-observation/#worked-example">Worked example</a></li><li><a href="../find-the-first-missing-observation/#practice">Practice</a></li><li><a href="../find-the-first-missing-observation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/troubleshoot-switched-and-routed-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Troubleshoot switched and routed networks.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-troubleshooting-switched-and-routed-connectivity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Troubleshooting Switched and Routed Connectivity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Choose a discriminating test</a>
+  <details class="article-branch" data-branch="support/choose-a-discriminating-test" open>
+    <summary aria-label="2 articles for Choose a discriminating test">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/use-general-troubleshooting-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use general troubleshooting tools.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-building-a-skills-based-switching-learning-roadmap.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Building a Skills-Based Switching Learning Roadmap</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../management/"><span class="nav-index" aria-hidden="true">05</span><span>Manage and monitor HPE Aruba Networking solutions</span></a>
+<details class="topic-branch" data-branch="management">
+  <summary aria-label="Topics in Manage and monitor HPE Aruba Networking solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../management/close-a-maintenance-window/">Close a maintenance window</a>
+  <details class="article-branch" data-branch="management/close-a-maintenance-window">
+    <summary aria-label="5 articles for Close a maintenance window">5</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../management/close-a-maintenance-window/#core-concepts">Core concepts</a></li><li><a href="../../management/close-a-maintenance-window/#worked-example">Worked example</a></li><li><a href="../../management/close-a-maintenance-window/#practice">Practice</a></li><li><a href="../../management/close-a-maintenance-window/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/perform-network-management-and-administrative-tasks-according-to-best-practices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform network management and administrative tasks according to best practices.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-monitoring-switch-health-and-management-protocols.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Monitoring Switch Health and Management Protocols</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-maintaining-configurations-and-planning-software-changes.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Maintaining Configurations and Planning Software Changes</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-a-switching-operations-review-checklist.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: A Switching Operations Review Checklist</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-switching-associate-certification-scope-and-requirements.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Switching Associate Certification Scope and Requirements</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/the-silent-rehearsal-room/">The silent rehearsal room</a></li></ol>
+</details>
+</li></ol></nav>
+    <details class="sidebar-mobile">
+      <summary>Knowledge domains <span>HPE6-A86</span></summary>
+      <nav aria-label="HPE6-A86 pages"><div class="course-heading">HPE6-A86 study guide</div>
+<div class="tree-search" role="search" hidden>
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.4 4.4"/></svg>
+    <input type="search" aria-label="Search HPE6-A86 domains, topics and articles" placeholder="Search this guide" autocomplete="off" spellcheck="false" maxlength="180">
+    <button type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tree-actions" role="group" aria-label="Directory branches">
+    <button type="button" data-tree-action="expand">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      Expand all
+    </button>
+    <button type="button" data-tree-action="collapse">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 2 4 4 4-4M4 14l4-4 4 4"/></svg>
+      Collapse all
+    </button>
+  </div>
+  <div class="search-status" role="status" aria-atomic="true"></div>
+</div>
+<a class="nav-item" href="../../../">Overview</a>
+<p class="nav-caption">Knowledge domains</p>
+<ol class="domain-list" role="list"><li class="branch">
+<a class="nav-item domain-link" href="../../fundamentals/"><span class="nav-index" aria-hidden="true">01</span><span>Foundational networking architectures and technologies</span></a>
+<details class="topic-branch" data-branch="fundamentals">
+  <summary aria-label="Topics in Foundational networking architectures and technologies"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/start-at-the-physical-boundary/">Start at the physical boundary</a>
+  <details class="article-branch" data-branch="fundamentals/start-at-the-physical-boundary">
+    <summary aria-label="3 articles for Start at the physical boundary">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/start-at-the-physical-boundary/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/start-at-the-physical-boundary/#worked-example">Worked example</a></li><li><a href="../../fundamentals/start-at-the-physical-boundary/#practice">Practice</a></li><li><a href="../../fundamentals/start-at-the-physical-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-explain-the-osi-model.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and explain the OSI Model.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-explain-the-most-common-layer-media-layer-1.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and explain the most common layer media (Layer 1).</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-following-an-ethernet-packet-through-the-network-layers.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Following an Ethernet Packet Through the Network Layers</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/predict-a-broadcast-boundary/">Predict a broadcast boundary</a>
+  <details class="article-branch" data-branch="fundamentals/predict-a-broadcast-boundary">
+    <summary aria-label="2 articles for Predict a broadcast boundary">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/predict-a-broadcast-boundary/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/predict-a-broadcast-boundary/#worked-example">Worked example</a></li><li><a href="../../fundamentals/predict-a-broadcast-boundary/#practice">Practice</a></li><li><a href="../../fundamentals/predict-a-broadcast-boundary/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-the-basics-of-layer-2-ethernet-including-broadcast-domains.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe the basics of Layer 2 Ethernet, including broadcast domains.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-describe-and-explain-vlans.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify, describe, and explain VLANs</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/choose-the-next-mac-address/">Choose the next MAC address</a>
+  <details class="article-branch" data-branch="fundamentals/choose-the-next-mac-address">
+    <summary aria-label="2 articles for Choose the next MAC address">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/choose-the-next-mac-address/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/choose-the-next-mac-address/#worked-example">Worked example</a></li><li><a href="../../fundamentals/choose-the-next-mac-address/#practice">Practice</a></li><li><a href="../../fundamentals/choose-the-next-mac-address/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-the-basics-of-layer-3-addressing-including-subnetting-arp-and-routing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe the basics of Layer 3 addressing, including subnetting, ARP, and routing.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-ipv4-subnetting-arp-and-the-next-hop-decision.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: IPv4 Subnetting, ARP and the Next-Hop Decision</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/protect-a-voice-queue/">Protect a voice queue</a>
+  <details class="article-branch" data-branch="fundamentals/protect-a-voice-queue">
+    <summary aria-label="3 articles for Protect a voice queue">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/protect-a-voice-queue/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/protect-a-voice-queue/#worked-example">Worked example</a></li><li><a href="../../fundamentals/protect-a-voice-queue/#practice">Practice</a></li><li><a href="../../fundamentals/protect-a-voice-queue/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/define-and-recognize-the-purpose-and-interaction-of-layer-4-transport-protocols-in-an-ip-network.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Define and recognize the purpose and interaction of Layer 4 (Transport) protocols in an IP network.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-and-describe-the-concept-of-qos-and-explain-its-significance-in-converged-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify and describe the concept of QoS and explain its significance in converged networks.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-applying-qos-reasoning-to-converged-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Applying QoS Reasoning to Converged Networks</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/separate-management-from-forwarding/">Separate management from forwarding</a>
+  <details class="article-branch" data-branch="fundamentals/separate-management-from-forwarding">
+    <summary aria-label="3 articles for Separate management from forwarding">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/separate-management-from-forwarding/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/separate-management-from-forwarding/#worked-example">Worked example</a></li><li><a href="../../fundamentals/separate-management-from-forwarding/#practice">Practice</a></li><li><a href="../../fundamentals/separate-management-from-forwarding/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-the-role-of-various-network-management-protocols-such-as-tftp-sftp-ftp-telnet-and-snmpv2.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the role of various network management protocols such as TFTP, SFTP, FTP, Telnet, and SNMPv2</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-explain-the-basic-network-security-setup-on-hpe-aruba-networking-switches.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and explain the basic network security setup on HPE Aruba Networking switches.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-separating-management-security-from-traffic-access-controls.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Separating Management Security from Traffic Access Controls</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/preserve-a-loop-free-topology/">Preserve a loop-free topology</a>
+  <details class="article-branch" data-branch="fundamentals/preserve-a-loop-free-topology">
+    <summary aria-label="2 articles for Preserve a loop-free topology">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/preserve-a-loop-free-topology/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/preserve-a-loop-free-topology/#worked-example">Worked example</a></li><li><a href="../../fundamentals/preserve-a-loop-free-topology/#practice">Practice</a></li><li><a href="../../fundamentals/preserve-a-loop-free-topology/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-layer-2-redundancy-technologies-such-as-stp-rstp-and-vsf-including-their-benefits.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe Layer 2 redundancy technologies such as STP/RSTP and VSF, including their benefits.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-designing-and-validating-a-cx-6300-vsf-stack.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Designing and Validating a CX 6300 VSF Stack</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../fundamentals/estimate-aggregate-throughput/">Estimate aggregate throughput</a>
+  <details class="article-branch" data-branch="fundamentals/estimate-aggregate-throughput">
+    <summary aria-label="2 articles for Estimate aggregate throughput">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../fundamentals/estimate-aggregate-throughput/#core-concepts">Core concepts</a></li><li><a href="../../fundamentals/estimate-aggregate-throughput/#worked-example">Worked example</a></li><li><a href="../../fundamentals/estimate-aggregate-throughput/#practice">Practice</a></li><li><a href="../../fundamentals/estimate-aggregate-throughput/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/describe-and-apply-link-aggregation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Describe and apply link aggregation.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-building-and-validating-lacp-link-aggregation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Building and Validating LACP Link Aggregation</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../selection/"><span class="nav-index" aria-hidden="true">02</span><span>HPE Aruba Networking products and solution capabilities</span></a>
+<details class="topic-branch" data-branch="selection">
+  <summary aria-label="Topics in HPE Aruba Networking products and solution capabilities"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../selection/qualify-a-switch-feature/">Qualify a switch feature</a>
+  <details class="article-branch" data-branch="selection/qualify-a-switch-feature">
+    <summary aria-label="4 articles for Qualify a switch feature">4</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../selection/qualify-a-switch-feature/#core-concepts">Core concepts</a></li><li><a href="../../selection/qualify-a-switch-feature/#worked-example">Worked example</a></li><li><a href="../../selection/qualify-a-switch-feature/#practice">Practice</a></li><li><a href="../../selection/qualify-a-switch-feature/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-basic-features-and-management-options-for-hpe-aruba-networking-wired-products.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify basic features and management options for HPE Aruba Networking wired products</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-the-software-capabilities-and-differentiators-in-the-hpe-networking-switching-product-line.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the software capabilities and differentiators in the HPE Networking switching product line</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-selecting-aos-cx-switch-hardware-and-software-capabilities.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Selecting AOS-CX Switch Hardware and Software Capabilities</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-choosing-official-study-and-product-documentation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Choosing Official Study and Product Documentation</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../selection/reserve-enough-power/">Reserve enough power</a>
+  <details class="article-branch" data-branch="selection/reserve-enough-power">
+    <summary aria-label="1 article for Reserve enough power">1</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../selection/reserve-enough-power/#core-concepts">Core concepts</a></li><li><a href="../../selection/reserve-enough-power/#worked-example">Worked example</a></li><li><a href="../../selection/reserve-enough-power/#practice">Practice</a></li><li><a href="../../selection/reserve-enough-power/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-the-hardware-capabilities-and-differentiators-in-the-hpe-networking-switching-product-line.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify the hardware capabilities and differentiators in the HPE Networking switching product line</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../selection/choose-a-management-surface/">Choose a management surface</a>
+  <details class="article-branch" data-branch="selection/choose-a-management-surface">
+    <summary aria-label="2 articles for Choose a management surface">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../selection/choose-a-management-surface/#core-concepts">Core concepts</a></li><li><a href="../../selection/choose-a-management-surface/#worked-example">Worked example</a></li><li><a href="../../selection/choose-a-management-surface/#practice">Practice</a></li><li><a href="../../selection/choose-a-management-surface/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/identify-and-describe-available-tool-sets-for-managing-hpe-aruba-networking-products-cli-based-web-scripted-snmp-aruba-c.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Identify and describe available tool sets for managing HPE Aruba Networking products (CLI-based, web, scripted, SNMP, Aruba Central, mobile app, and API).</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-choosing-cli-web-central-and-api-management.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Choosing CLI, Web, Central and API Management</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../validation/"><span class="nav-index" aria-hidden="true">03</span><span>Install, configure, set up, and validate wired network solutions</span></a>
+<details class="topic-branch" data-branch="validation">
+  <summary aria-label="Topics in Install, configure, set up, and validate wired network solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../validation/keep-a-recovery-path-during-setup/">Keep a recovery path during setup</a>
+  <details class="article-branch" data-branch="validation/keep-a-recovery-path-during-setup">
+    <summary aria-label="2 articles for Keep a recovery path during setup">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/keep-a-recovery-path-during-setup/#core-concepts">Core concepts</a></li><li><a href="../../validation/keep-a-recovery-path-during-setup/#worked-example">Worked example</a></li><li><a href="../../validation/keep-a-recovery-path-during-setup/#practice">Practice</a></li><li><a href="../../validation/keep-a-recovery-path-during-setup/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/configure-basic-features-on-hpe-aruba-networking-switches-including-initial-settings-and-management-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure basic features on HPE Aruba Networking switches, including initial settings and management access.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-establishing-initial-configuration-and-secure-management-access.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Establishing Initial Configuration and Secure Management Access</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../validation/check-a-campus-uplink/">Check a campus uplink</a>
+  <details class="article-branch" data-branch="validation/check-a-campus-uplink">
+    <summary aria-label="3 articles for Check a campus uplink">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/check-a-campus-uplink/#core-concepts">Core concepts</a></li><li><a href="../../validation/check-a-campus-uplink/#worked-example">Worked example</a></li><li><a href="../../validation/check-a-campus-uplink/#practice">Practice</a></li><li><a href="../../validation/check-a-campus-uplink/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/configure-hpe-aruba-networking-switches-with-layer-2-technologies-such-as-rstp-mstp-link-aggregation-vlans-and-lldp.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure HPE Aruba Networking switches with Layer 2 technologies such as RSTP/MSTP, link aggregation, VLANs, and LLDP.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-configuring-vlan-membership-802-1q-tagging-and-lldp-validation.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Configuring VLAN Membership, 802.1Q Tagging and LLDP Validation</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-configuring-mstp-and-validating-loop-prevention.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Configuring MSTP and Validating Loop Prevention</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../validation/verify-a-return-route/">Verify a return route</a>
+  <details class="article-branch" data-branch="validation/verify-a-return-route">
+    <summary aria-label="3 articles for Verify a return route">3</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/verify-a-return-route/#core-concepts">Core concepts</a></li><li><a href="../../validation/verify-a-return-route/#worked-example">Worked example</a></li><li><a href="../../validation/verify-a-return-route/#practice">Practice</a></li><li><a href="../../validation/verify-a-return-route/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/configure-hpe-aruba-networking-switches-with-layer-3-technologies-including-ip-addressing-routing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Configure HPE Aruba Networking switches with Layer 3 technologies including IP addressing, routing</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-implementing-inter-vlan-and-static-routing.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Implementing Inter-VLAN and Static Routing</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-understanding-and-validating-single-area-ospf.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Understanding and Validating Single-Area OSPF</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="../../validation/verify-a-switch-handoff/">Verify a switch handoff</a>
+  <details class="article-branch" data-branch="validation/verify-a-switch-handoff">
+    <summary aria-label="2 articles for Verify a switch handoff">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../validation/verify-a-switch-handoff/#core-concepts">Core concepts</a></li><li><a href="../../validation/verify-a-switch-handoff/#worked-example">Worked example</a></li><li><a href="../../validation/verify-a-switch-handoff/#practice">Practice</a></li><li><a href="../../validation/verify-a-switch-handoff/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/validate-the-installed-solution-via-show-commands.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Validate the installed solution via show commands.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-validating-a-small-campus-switching-lab.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Validating a Small Campus Switching Lab</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../"><span class="nav-index" aria-hidden="true">04</span><span>Troubleshoot, operate, and maintain HPE Aruba Networking solutions</span></a>
+<details class="topic-branch" data-branch="support" open>
+  <summary aria-label="Topics in Troubleshoot, operate, and maintain HPE Aruba Networking solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../find-the-first-missing-observation/">Find the first missing observation</a>
+  <details class="article-branch" data-branch="support/find-the-first-missing-observation">
+    <summary aria-label="2 articles for Find the first missing observation">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="../find-the-first-missing-observation/#core-concepts">Core concepts</a></li><li><a href="../find-the-first-missing-observation/#worked-example">Worked example</a></li><li><a href="../find-the-first-missing-observation/#practice">Practice</a></li><li><a href="../find-the-first-missing-observation/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/troubleshoot-switched-and-routed-networks.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Troubleshoot switched and routed networks.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-troubleshooting-switched-and-routed-connectivity.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Troubleshooting Switched and Routed Connectivity</span></a></li></ol>
+  </details>
+</li><li class="topic-entry">
+  <a class="topic-link" href="./" aria-current="location">Choose a discriminating test</a>
+  <details class="article-branch" data-branch="support/choose-a-discriminating-test" open>
+    <summary aria-label="2 articles for Choose a discriminating test">2</summary>
+    <ol class="lesson-links" role="list"><li><a href="#core-concepts">Core concepts</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#practice">Practice</a></li><li><a href="#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/use-general-troubleshooting-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Use general troubleshooting tools.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-building-a-skills-based-switching-learning-roadmap.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Building a Skills-Based Switching Learning Roadmap</span></a></li></ol>
+  </details>
+</li></ol>
+</details>
+</li><li class="branch">
+<a class="nav-item domain-link" href="../../management/"><span class="nav-index" aria-hidden="true">05</span><span>Manage and monitor HPE Aruba Networking solutions</span></a>
+<details class="topic-branch" data-branch="management">
+  <summary aria-label="Topics in Manage and monitor HPE Aruba Networking solutions"></summary>
+  <ol class="topic-list" role="list"><li class="topic-entry">
+  <a class="topic-link" href="../../management/close-a-maintenance-window/">Close a maintenance window</a>
+  <details class="article-branch" data-branch="management/close-a-maintenance-window">
+    <summary aria-label="5 articles for Close a maintenance window">5</summary>
+    <ol class="lesson-links" role="list"><li><a href="../../management/close-a-maintenance-window/#core-concepts">Core concepts</a></li><li><a href="../../management/close-a-maintenance-window/#worked-example">Worked example</a></li><li><a href="../../management/close-a-maintenance-window/#practice">Practice</a></li><li><a href="../../management/close-a-maintenance-window/#references">References</a></li></ol>
+    <ol class="article-list" role="list"><li class="article-entry"><a class="article-link" href="https://learningpathx.com/material/HPE6-A86/perform-network-management-and-administrative-tasks-according-to-best-practices.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Material</span><span class="article-name">Perform network management and administrative tasks according to best practices.</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-monitoring-switch-health-and-management-protocols.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Monitoring Switch Health and Management Protocols</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-maintaining-configurations-and-planning-software-changes.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Maintaining Configurations and Planning Software Changes</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-a-switching-operations-review-checklist.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: A Switching Operations Review Checklist</span></a></li><li class="article-entry"><a class="article-link" href="https://learningpathx.com/news/hpe6-a86-switching-associate-certification-scope-and-requirements.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_sidebar_article__lesson_choose-a-discriminating-test" target="_blank" rel="noopener"><span class="article-type">Guide</span><span class="article-name">HPE6-A86: Switching Associate Certification Scope and Requirements</span></a></li></ol>
+  </details>
+</li><li class="practice-entry"><a class="nav-item exercise-link" href="../../../cases/the-silent-rehearsal-room/">The silent rehearsal room</a></li></ol>
+</details>
+</li></ol></nav>
+    </details>
+  </aside>
+  <main id="main-content" class="reading" tabindex="-1">
+    <div class="article-meta"><nav aria-label="Breadcrumb"><a href="../../../../">Study guides</a> <span aria-hidden="true">/</span> <a href="../../../">HPE6-A86</a> <span aria-hidden="true">/</span> <a href="../">Troubleshoot, operate, and maintain HPE Aruba Networking solutions</a></nav><span><span class="page-kind">Self-study lesson · </span>21 of 24</span></div>
+    <article class="markdown" aria-labelledby="choose-a-discriminating-test">
+<h1 id="choose-a-discriminating-test">Choose a discriminating test</h1>
+<p>Practice lesson · 7 min</p>
+<p><strong>What can a failed ping prove?</strong> Match each diagnostic to the question it can answer.</p>
+<h2 id="core-concepts">Core concepts</h2>
+<p>A reachability probe tests one protocol from one source. A route trace can suggest where replies stop. LLDP identifies adjacent devices. Counter deltas measure a particular interval. Application behavior still needs its own test.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A destination responds to the application while echo requests receive no reply. Treating a missing echo as a broken service would misclassify this case.</p>
+<h2 id="practice">Practice</h2>
+<p>A branch reports brief audio gaps. Lifetime drop counters are large. What should be measured during a reproduction?</p>
+<details class="answer"><summary>Check your answer</summary>
+<p>Record time-aligned before and after counters on the correct path, queue drops, utilization and endpoint jitter. Compare a quiet period and a working branch. A historical counter or a single ping cannot date a loss event.</p>
+<p class="answer-reading">Review on LearningPathX · Material<br><a href="https://learningpathx.com/material/HPE6-A86/use-general-troubleshooting-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_practice_continue__lesson_choose-a-discriminating-test" target="_blank" rel="noopener">Use general troubleshooting tools.&nbsp;<span aria-hidden="true">↗</span></a></p></details>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learningpathx.com/material/HPE6-A86/use-general-troubleshooting-tools.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_lesson_reference__choose-a-discriminating-test">Use general troubleshooting tools.</a> <em>Material</em></li>
+<li><a href="https://learningpathx.com/news/hpe6-a86-building-a-skills-based-switching-learning-roadmap.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_lesson_reference__choose-a-discriminating-test">HPE6-A86: Building a Skills-Based Switching Learning Roadmap</a> <em>Guide</em></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next pages"><a class="pager-link prev" rel="prev" href="../find-the-first-missing-observation/">
+<span class="pager-direction"><span aria-hidden="true">←</span> Previous</span>
+<span class="pager-title">Find the first missing observation</span></a><a class="pager-link next" rel="next" href="../../management/">
+<span class="pager-direction"><span aria-hidden="true">→</span> Next</span>
+<span class="pager-title">Manage and monitor HPE Aruba Networking solutions</span></a></nav>
+    <aside class="continue-study" aria-label="Additional practice">
+      <strong>More HPE6-A86 practice</strong>
+      <a href="https://learningpathx.com/learning-path/HPE6-A86?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_learning_path__lesson_choose-a-discriminating-test" target="_blank" rel="noopener">View the HPE6-A86 learning path&nbsp;<span aria-hidden="true">↗</span></a>
+      <p>On the separate LearningPathX path, 8 of 22 practice topics are free. The remaining 14 require an exam subscription.</p>
+    </aside>
+  </main>
+  <nav class="toc" aria-label="On this page">
+    <p class="nav-caption">On this page</p>
+    <ul role="list"><li class="toc-level-2"><a href="#core-concepts">Core concepts</a></li><li class="toc-level-2"><a href="#worked-example">Worked example</a></li><li class="toc-level-2"><a href="#practice">Practice</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul>
+  </nav>
+</div>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="../../../../" class="footer-brand">Learning<span>PathX</span></a>
+        <p>Independent study materials by LearningPathX. Certification providers do not sponsor or endorse these guides.</p>
+      </div>
+      <nav aria-label="Study library"><strong>Study library</strong>
+        <a href="../../../../">Certifications</a><a href="../../../../#providers">Browse by provider</a>
+      </nav>
+      <nav aria-label="Resources"><strong>Resources</strong>
+        <a href="../../../">HPE6-A86 study guide</a><a href="https://certification-learning.hpe.com/tr/datacard/Exam/HPE6-A86" target="_blank" rel="noopener">HPE6-A86 exam guide&nbsp;<span aria-hidden="true">↗</span></a>
+        <a href="../../../../LICENSE.txt">Usage terms</a>
+      </nav>
+      <nav aria-label="More from LearningPathX"><strong>LearningPathX</strong>
+        <a href="https://learningpathx.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hpe6-a86_study_pack&amp;utm_content=pages_footer__lesson_choose-a-discriminating-test" target="_blank" rel="noopener">Main site&nbsp;<span aria-hidden="true">↗</span></a><a href="https://github.com/LearningPathX" target="_blank" rel="noopener">GitHub organization&nbsp;<span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 LearningPathX</span>
+      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
